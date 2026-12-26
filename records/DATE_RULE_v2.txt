@@ -1,0 +1,6 @@
+DATE RULE version 2, 25 Dec 2026. Written AFTER the first count and after the first asteroid tests (so it is not blind to them). DATE_RULE.txt stays as the first version. Changes only:
+A. Before step 1, plates whose recorded time cannot be right are taken out of the order test and get the verdict 'impossible time': the Sun is higher than -6 deg at the middle of the exposure at the recorded site, for the three sites (site from the series: New Mexico, Bloemfontein, Oak Ridge). Reason: fa12933 (17:57 UT, daylight) made the rule call fa12934-12938 'early'; Pallas on fa12938 stands at the RECORDED day.
+B. 'by other cameras' is no longer a decision, only a hint: the verdict is 'unclear' and the hint is written down. Reason: kh00085 was called 'late' this way, but Saturn fits the recorded day better.
+C. The noon pattern (3c) is used before the vote, because Mars confirmed it (ka01539, ka01520, kc00712, ai42432, ai42471).
+Everything else is unchanged.
+Correction the same hour: pz and adh also stood at Bloemfontein (record: location); with the wrong site they had looked like daylight plates. Now treated as Bloemfontein series.

@@ -1,0 +1,14 @@
+FOURTH SKY, written and hashed before it was run (version 6.2, Kitty 17:46 point 8, orders of the lead 24/25 December)
+What it tests: limit.py (X, X5) and the placing of the hidden flashes by hide.plan, on invented surveys whose truth is known. Not tested: the search itself, the viewers, the slope, the Palomar rate.
+World: sky4.json. The loss after the automatic steps depends on brightness (half as good at the limit as 1.1 magnitudes above it) and on the site (New Mexico 0.6, Oak Ridge 1.1 times); limits of the pairs wrong by 0.2 magnitudes, the common brightness scale by 0.1; model stars found 1.7 times too easily; exposure of New Mexico doubled and of Oak Ridge halved; found share different from pair to pair (45%) and night to night (20%); 40 to 100% of a pair on both scans; viewers as in the rehearsal.
+Runs: python3 sky.py four 1000 4262 600 1500 2100     (1,000 surveys each, seed 4262, slopes 0.30 and 0.43, 80 hidden flashes of each main kind)
+Developed on: worlds dev and dev2 (seeds 1, 7, 8), 600 pairs only. The numbers of world four have not been used before.
+MARK. Passed if, over the 18 lines (3 sizes x 2 slopes x 3 kinds):
+ a) X5 <= truth in at least 95.0% of all surveys, all lines together, and in no single line below 93.6% (95% less two errors of 0.7 points);
+ b) mean X / truth between 0.93 and 1.05 in every line;
+ c) the stated 95% limit holds in at least 95.0% for every true share 0.05, 0.1, 0.2, 1/3, 0.5, 1 in every line.
+Whatever comes out is reported. If the mark is missed, nothing is changed without telling the lead first, and the rules say so.
+limit.py  f20c12ec81f0e223e22dcc910f11614e921e08e39a4ccc3404332d7b87ff0e73
+hide.py   fc29f8d90691d73d71b445e79e8e995b0ce41964d1d9176e75061fe9fc662db3
+sky.py    5a926bfe6c7972243ad4c07296af00f2d84f94275ba2c39cd496c707ad17266c
+sky4.json c8e2010fc97f6ed3c0ba17815e09b506d14514e35fd22185cf5163c72bcf8a39

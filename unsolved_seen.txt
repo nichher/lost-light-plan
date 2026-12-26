@@ -1,0 +1,19 @@
+pairs T001 to T240 without a saved record for both plates: 17
+solved by the archive: plates 431, with a result in our search 431; share of spots where our refit works, middle (10 to 90%): 0.62 (0.18 to 0.96); depth 10.62 (9.12 to 12.88); distance from the stars 14.00 (3.13 to 25.27) arcsec; share of plates with refit on less than half of the spots 0.36
+never solved: plates 15, with a result in our search 15; share of spots where our refit works, middle (10 to 90%): 0.17 (0.00 to 0.49); depth 9.88 (9.18 to 11.98); distance from the stars 29.58 (14.46 to 72.93) arcsec; share of plates with refit on less than half of the spots 0.87
+pairs with both plates solved: 208, with a result 208; with a plate never solved: 15, with a result 15
+  never solved: T026 ax04551 refit works for 0.31 of the spots, depth 12.38, 13.8 arcsec, 108395 spots
+  never solved: T049 bi04472 refit works for 0.17 of the spots, depth 9.12, 32.8 arcsec, 80798 spots
+  never solved: T054 bi05148 refit works for 0.00 of the spots, depth 10.38, 86.3 arcsec, 51225 spots
+  never solved: T089 ke00358 refit works for 0.05 of the spots, depth 9.62, 41.1 arcsec, 21560 spots
+  never solved: T102 ka01387 refit works for 0.00 of the spots, depth nan, 72.2 arcsec, 48331 spots
+  never solved: T111 ai42894 refit works for 0.80 of the spots, depth 9.38, 22.5 arcsec, 46661 spots
+  never solved: T115 am25855 refit works for 0.39 of the spots, depth 12.38, 9.0 arcsec, 72184 spots
+  never solved: T134 bi03776 refit works for 0.43 of the spots, depth 10.12, 26.4 arcsec, 32730 spots
+  never solved: T147 ka01675 refit works for 0.00 of the spots, depth nan, 73.4 arcsec, 17090 spots
+  never solved: T164 ka01353 refit works for 0.31 of the spots, depth 9.62, 28.0 arcsec, 41117 spots
+  never solved: T165 bi04483 refit works for 0.14 of the spots, depth 9.38, 29.6 arcsec, 60117 spots
+  never solved: T169 bi03926 refit works for 0.54 of the spots, depth 9.88, 15.5 arcsec, 39651 spots
+  never solved: T198 bi02909 refit works for 0.41 of the spots, depth 9.88, 23.7 arcsec, 37334 spots
+  never solved: T201 ka01711 refit works for 0.09 of the spots, depth 10.38, 36.4 arcsec, 24803 spots
+  never solved: T225 ka01471 refit works for 0.03 of the spots, depth 8.38, 45.2 arcsec, 18243 spots

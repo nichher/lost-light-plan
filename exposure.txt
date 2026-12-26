@@ -1,0 +1,48 @@
+1. THE FOUR CORNERS, same pairs. outline = sky shared by both plates x shared hours; usable = as credited; flashes = expected finds if a third is real, 7% failed pairs taken off
+                                   | 226 seen pairs: outline, usable | 2,100 pairs: outline, usable (million) | flashes at 0.43 S / U / F | at 0.30 S / U / F
+version 5                          |   441781   197747 | 3.211 1.745 | 7.28 / 7.02 / 6.65 | 142.6 / 135.5 / 130.8
+border mended alone                |   441781   175785 | 3.211 1.586 | 6.55 / 6.29 / 5.97 | 128.5 / 121.2 / 117.7
+plate sizes mended alone           |   426399   197747 | 3.060 1.698 | 7.57 / 7.30 / 6.91 | 147.5 / 140.2 / 135.4
+both (version 6)                   |   426399   175785 | 3.060 1.545 | 6.80 / 6.54 / 6.21 | 132.9 / 125.4 / 121.7
+bridge, slope 0.43, star copies: border 0.899 x sizes 1.039 = 0.935. Usable: border 0.909 x sizes 0.975 = 0.886
+  why they differ: the flash numbers are scaled to what 226 seen pairs really gave, and there flashes off the scan had always counted as lost. Only the step from the old rules to the new ones (9 pairs) had left them out. So the border lowers flashes by the loss on those 9 pairs, weighted by expected finds, and usable area by the loss on all 226, weighted by area.
+  The sizes: the change of the outline weighted by area x time is 0.967, weighted by expected finds at 0.43 1.053. The pairs that carry most finds gained outline, wide pairs with few finds lost it: {'rb+am': 'finds 20%, area 4%, outline x 1.03', 'am+bi': 'finds 20%, area 13%, outline x 1.08', 'rb+bi': 'finds 14%, area 5%, outline x 1.01', 'rh+ac': 'finds 13%, area 2%, outline x 1.16', 'ac+ai': 'finds 10%, area 9%, outline x 1.05', 'rb+ax': 'finds 3%, area 1%, outline x 1.07', 'ka+ai': 'finds 2%, area 6%, outline x 0.87', 'kf+ka': 'finds 2%, area 6%, outline x 0.91'}
+
+2. WHERE PLANTED FLASHES END. Nine seen pairs, 550 each, whole numbers. One flash is one row, so there are no doubles
+all but star copies
+pair                                T073  T074  T081  T085  T186  T202  T111  T177  T194   sum
+planted                              450   450   450   450   450   450   450   450   450  4050
+off a scan                            54     0    48    60    69     7   126     0    44   408
+no star to copy, or off a scan         0     0     0     0     0     0     0     0     0     0
+not found on both plates              52    65    47    44    41    66    37    69    43   464
+found, fainter than the limit used    44    90    65    60    33    91   106   172    42   703
+found, wrong size or length          114    84   104    97    85   126    44    73   131   858
+listed star too near                  45    20    47    50    40    26    19     6    23   276
+places do not agree                    1     6     1     2     0     6     7    59     2    84
+out by star light, galaxy, glow        3     4     2     1     3     3     4     7     1    28
+LEFT after the automatic checks      137   181   136   136   179   125   107    64   164  1229
+star copies
+pair                                T073  T074  T081  T085  T186  T202  T111  T177  T194  sum
+planted                              100   100   100   100   100   100   100   100   100  900
+off a scan                             0     0     0     0     0     0     0     0     0    0
+no star to copy, or off a scan        19     0    17     8    20     2    33     0     6  105
+not found on both plates              23    35    21    27    13    43    40    57    12  271
+found, fainter than the limit used     5    13     7    10     5    16    24    33     7  120
+found, wrong size or length           21    11     9    11    15    16     1     0    23  107
+listed star too near                   7     2     8     8     8     2     0     0     3   38
+places do not agree                    0     0     1     0     0     0     0     0     0    1
+out by star light, galaxy, glow        0     1     0     1     0     0     1     0     0    3
+LEFT after the automatic checks       25    38    37    35    39    21     1    10    49  255
+
+3. EVERY PAIR: usable <= shared outline <= each plate (own sizes)
+2,100 pairs: shared outline / smaller plate: middle 0.742, largest 1.0000, above 1: 0. Usable is measured only when a pair is searched; the model uses at most 0.63 of the outline; summary.py prints the largest ratio and stops above 1.05
+change of the shared outline, 2,100 pairs: net -4.7%, sum of all gains +2.9%, sum of all losses -7.6%
+
+4. PLATE SIZES
+plates with a size 1760, per series 80 to 80. Area of one scan against the middle of its series, 10% to 90%: {'a': (0.34, 1.08), 'ac': (0.99, 1.01), 'ai': (0.87, 1.01), 'am': (0.99, 1.01), 'ax': (0.99, 1.0), 'b': (1.0, 1.0), 'bi': (0.97, 1.0), 'fa': (0.94, 1.01), 'ir': (0.99, 1.0), 'ka': (0.79, 1.1), 'kb': (0.93, 1.09), 'kc': (0.98, 1.0), 'kd': (0.99, 1.01), 'ke': (0.91, 1.02), 'kf': (0.96, 1.01), 'kg': (0.91, 1.01), 'kh': (0.94, 1.01), 'mc': (0.99, 1.0), 'mf': (0.99, 1.0), 'rb': (1.0, 1.0), 'rh': (0.99, 1.0), 'rl': (0.68, 1.01)}
+area of the scan / area in the old table: {'a': 0.97, 'ac': 1.03, 'ai': 0.98, 'am': 1.03, 'ax': 1.08, 'b': 0.89, 'bi': 1.04, 'fa': 1.01, 'ir': 1.11, 'ka': 0.81, 'kb': 0.82, 'kc': 0.93, 'kd': 0.99, 'ke': 0.91, 'kf': 1.03, 'kg': 1.11, 'kh': 1.06, 'mc': 0.99, 'mf': 0.92, 'rb': 1.0, 'rh': 1.05, 'rl': 0.96}
+
+5. ORDER OF THE LIST with the right sizes
+kept list 2,100: 1965 pairs chosen again. First 600: 501 are in the new first 600, 596 in the new 2,100
+  first 600: usable area x time kept list 570459, new order 510649 (-10.5%); expected flashes new order against kept list, 0.43 +13.8%, 0.30 +12.7%
+  first 2100: usable area x time kept list 1545082, new order 1528366 (-1.1%); expected flashes new order against kept list, 0.43 +2.1%, 0.30 +2.2%

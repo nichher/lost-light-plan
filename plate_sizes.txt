@@ -1,0 +1,20 @@
+model set by 226 seen pairs: archive limit too deep by 2.90 (two stations) 2.86 (one site); usable share of area 0.40 0.69; measured/model {0.16: np.float64(1.73), 0.3: np.float64(2.09), 0.43: np.float64(2.55), 0.6: np.float64(3.23)}
+226 seen check of the old table: listed area / mine 1.000 | new/old area: sum over list 0.959, middle 1.009, 5-95% [0.83 1.16]
+5,466 check of the old table: listed area / mine 1.001 | new/old area: sum over list 0.973, middle 0.986, 5-95% [0.45 1.93]
+2,100: area x listed time 0.953 pairs changed by more than 20%: 460, more than 50%: 55
+c        am+bi   rb+am  rb+bi   ac+ai  fa+ai   kb+ka   rh+ac   ka+ai  kf+ka  ka+fa  kb+ai  rh+ai  ke+ai  kh+ai  ke+ka  rb+ax  kf+kb  kf+ke  kd+ai  kc+ai  am+ax  kh+ka  kd+fa  kd+kc
+size    378.00  291.00  176.0  171.00  135.0  131.00  127.00  101.00  85.00  47.00  43.00  39.00  38.00  30.00  27.00  26.00  25.00  23.00  22.00  18.00  17.00  14.00  13.00  12.00
+median    1.05    1.04    1.0    1.04    1.0    0.78    1.24    0.88   0.91   0.93   0.89   1.05   0.91   1.27   0.87   1.07   0.92   1.03   0.96   0.94   1.12   0.89   1.06   0.98
+share of planted flashes that fell on film, 226 seen pairs, by number of large lenses:
+    size   mean  median
+0   203  0.883   0.925
+1     1  0.765   0.765
+2    10  0.571   0.562
+weighted by area x time: 0.889; two stations 0.883, one site 0.894
+measured area / shared area of the outlines (new sizes), by number of large lenses: as measured {0: 0.68, 1: 1.21, 2: 1.65}  x on film {0: 0.64, 1: 0.92, 2: 0.89}
+as in version 5        usable share {True: np.float64(0.4), False: np.float64(0.7)} | area x time {600: 657539, 1500: 1374679, 2100: 1744777, 5466: 2740563} | star copies before the position rule {0.3: [np.float64(64.592), np.float64(125.103), np.float64(141.842)], 0.43: [np.float64(3.26), np.float64(6.313), np.float64(7.151)]}
+new sizes              usable share {True: np.float64(0.42), False: np.float64(0.69)} | area x time {600: 628452, 1500: 1327775, 2100: 1698277, 5466: 2738412} | star copies before the position rule {0.3: [np.float64(66.271), np.float64(129.272), np.float64(146.736)], 0.43: [np.float64(3.366), np.float64(6.559), np.float64(7.434)]}
+new sizes, only film   usable share {True: np.float64(0.37), False: np.float64(0.63)} | area x time {600: 570459, 1500: 1207582, 2100: 1545082, 5466: 2499259} | star copies before the position rule {0.3: [np.float64(66.427), np.float64(129.79), np.float64(147.364)], 0.43: [np.float64(3.373), np.float64(6.584), np.float64(7.463)]}
+rows that qualify 13943
+walk again with the old sizes: same first 2,100 pairs 2100
+with the new sizes: 1965 of 2,100 pairs the same; 3940 of 4,200 plates; first 600: 501

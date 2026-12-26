@@ -1,0 +1,12 @@
+T073 one site, fine factor 1.25: flashes with both spots seen 52, agree within 15 42, within 30 52; shifted matches left after the checks near by, 999 shifts: 1, 8
+T074 two stations, coarse factor 2.5: flashes with both spots seen 54, agree within 15 37, within 30 53; shifted matches left after the checks near by, 999 shifts: 4, 7
+T081 one site, fine factor 1.25: flashes with both spots seen 43, agree within 15 40, within 30 43; shifted matches left after the checks near by, 999 shifts: 0, 0
+T085 one site, fine factor 1.25: flashes with both spots seen 44, agree within 15 38, within 30 44; shifted matches left after the checks near by, 999 shifts: 0, 6
+T111 two stations, coarse factor 2.5: flashes with both spots seen 26, agree within 15 12, within 30 24; shifted matches left after the checks near by, 999 shifts: 0, 0
+T177 one site, coarse factor 2.5: flashes with both spots seen 16, agree within 15 4, within 30 9; shifted matches left after the checks near by, 999 shifts: 0, 0
+T186 one site, fine factor 1.25: flashes with both spots seen 57, agree within 15 51, within 30 57; shifted matches left after the checks near by, 999 shifts: 1, 1
+T194 one site, fine factor 1.25: flashes with both spots seen 62, agree within 15 50, within 30 62; shifted matches left after the checks near by, 999 shifts: 0, 0
+T202 two stations, coarse factor 2.0: flashes with both spots seen 42, agree within 15 27, within 30 40; shifted matches left after the checks near by, 999 shifts: 0, 0
+ALL one site, fine: pairs 5; flashes 221 and 258 of 258; shifted matches 2 and 15
+ALL two stations, coarse: pairs 3; flashes 76 and 117 of 122; shifted matches 4 and 7
+ALL one site, coarse: pairs 1; flashes 4 and 9 of 16; shifted matches 0 and 0

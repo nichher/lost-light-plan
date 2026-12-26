@@ -1,0 +1,93 @@
+FIRST SKY, before any change:
+30 skies, 300 pairs, 1,500 hidden flashes of each kind: X / truth
+  S slope 0.30: mean 1.007 +- 0.011, scatter of one sky 0.062; X5 / truth mean 0.869, X5 above the truth in 0%
+  S slope 0.43: mean 1.007 +- 0.012, scatter of one sky 0.066; X5 / truth mean 0.845, X5 above the truth in 0%
+  U slope 0.30: mean 1.035 +- 0.008, scatter of one sky 0.043; X5 / truth mean 0.891, X5 above the truth in 0%
+  U slope 0.43: mean 1.034 +- 0.009, scatter of one sky 0.048; X5 / truth mean 0.858, X5 above the truth in 0%
+  F slope 0.30: mean 1.022 +- 0.013, scatter of one sky 0.069; X5 / truth mean 0.884, X5 above the truth in 0%
+  F slope 0.43: mean 1.020 +- 0.014, scatter of one sky 0.076; X5 / truth mean 0.851, X5 above the truth in 0%
+30 skies, 300 pairs, 1,500 hidden flashes of each kind: X / truth
+  S slope 0.30: mean 0.982 +- 0.013, scatter of one sky 0.071; X5 / truth mean 0.842, X5 above the truth in 0%
+  S slope 0.43: mean 0.981 +- 0.014, scatter of one sky 0.075; X5 / truth mean 0.820, X5 above the truth in 0%
+  U slope 0.30: mean 1.034 +- 0.008, scatter of one sky 0.046; X5 / truth mean 0.888, X5 above the truth in 0%
+  U slope 0.43: mean 1.032 +- 0.010, scatter of one sky 0.055; X5 / truth mean 0.858, X5 above the truth in 0%
+  F slope 0.30: mean 1.005 +- 0.012, scatter of one sky 0.068; X5 / truth mean 0.867, X5 above the truth in 3%
+  F slope 0.43: mean 0.997 +- 0.013, scatter of one sky 0.073; X5 / truth mean 0.835, X5 above the truth in 0%
+30 skies, 300 pairs, 1,500 hidden flashes of each kind: X / truth
+  S slope 0.30: mean 0.998 +- 0.011, scatter of one sky 0.061; X5 / truth mean 0.857, X5 above the truth in 0%
+  S slope 0.43: mean 0.999 +- 0.012, scatter of one sky 0.064; X5 / truth mean 0.837, X5 above the truth in 0%
+  U slope 0.30: mean 1.012 +- 0.010, scatter of one sky 0.057; X5 / truth mean 0.868, X5 above the truth in 0%
+  U slope 0.43: mean 1.009 +- 0.011, scatter of one sky 0.062; X5 / truth mean 0.840, X5 above the truth in 0%
+  F slope 0.30: mean 1.024 +- 0.012, scatter of one sky 0.066; X5 / truth mean 0.875, X5 above the truth in 0%
+  F slope 0.43: mean 1.026 +- 0.014, scatter of one sky 0.074; X5 / truth mean 0.849, X5 above the truth in 0%
+FIRST SKY, after change 1 (weights of shallow pairs), seeds 21, 22:
+40 skies, 300 pairs, 1,500 hidden flashes of each kind: X / truth
+  S slope 0.30: mean 0.981 +- 0.009, scatter of one sky 0.057; X5 / truth mean 0.842, X5 above the truth in 0%
+  S slope 0.43: mean 0.980 +- 0.010, scatter of one sky 0.062; X5 / truth mean 0.821, X5 above the truth in 0%
+  U slope 0.30: mean 0.989 +- 0.010, scatter of one sky 0.064; X5 / truth mean 0.846, X5 above the truth in 0%
+  U slope 0.43: mean 0.986 +- 0.010, scatter of one sky 0.065; X5 / truth mean 0.818, X5 above the truth in 0%
+  F slope 0.30: mean 1.004 +- 0.008, scatter of one sky 0.051; X5 / truth mean 0.862, X5 above the truth in 0%
+  F slope 0.43: mean 1.000 +- 0.008, scatter of one sky 0.053; X5 / truth mean 0.833, X5 above the truth in 0%
+ALL OK
+40 skies, 300 pairs, 1,500 hidden flashes of each kind: X / truth
+  S slope 0.30: mean 0.974 +- 0.010, scatter of one sky 0.062; X5 / truth mean 0.833, X5 above the truth in 0%
+  S slope 0.43: mean 0.975 +- 0.011, scatter of one sky 0.067; X5 / truth mean 0.812, X5 above the truth in 0%
+  U slope 0.30: mean 0.994 +- 0.010, scatter of one sky 0.063; X5 / truth mean 0.851, X5 above the truth in 0%
+  U slope 0.43: mean 0.992 +- 0.011, scatter of one sky 0.068; X5 / truth mean 0.824, X5 above the truth in 0%
+  F slope 0.30: mean 0.994 +- 0.009, scatter of one sky 0.059; X5 / truth mean 0.852, X5 above the truth in 0%
+  F slope 0.43: mean 0.989 +- 0.011, scatter of one sky 0.070; X5 / truth mean 0.822, X5 above the truth in 0%
+ALL OK
+SECOND SKY, seeds 31, 32 (truth without factor c; star copies show the fault mended by change 2):
+40 skies, 300 pairs, 1,500 hidden flashes of each kind: X / truth
+  S slope 0.30: mean 0.918 +- 0.010, scatter of one sky 0.066; X5 / truth mean 0.746, X5 above the truth in 0%
+  S slope 0.43: mean 0.915 +- 0.011, scatter of one sky 0.070; X5 / truth mean 0.728, X5 above the truth in 0%
+  U slope 0.30: mean 0.917 +- 0.015, scatter of one sky 0.096; X5 / truth mean 0.738, X5 above the truth in 0%
+  U slope 0.43: mean 0.918 +- 0.017, scatter of one sky 0.104; X5 / truth mean 0.716, X5 above the truth in 0%
+  F slope 0.30: mean 0.883 +- 0.014, scatter of one sky 0.089; X5 / truth mean 0.718, X5 above the truth in 0%
+  F slope 0.43: mean 0.883 +- 0.017, scatter of one sky 0.105; X5 / truth mean 0.696, X5 above the truth in 0%
+40 skies, 300 pairs, 1,500 hidden flashes of each kind: X / truth
+  S slope 0.30: mean 0.933 +- 0.013, scatter of one sky 0.084; X5 / truth mean 0.767, X5 above the truth in 0%
+  S slope 0.43: mean 0.931 +- 0.014, scatter of one sky 0.086; X5 / truth mean 0.749, X5 above the truth in 0%
+  U slope 0.30: mean 0.894 +- 0.012, scatter of one sky 0.076; X5 / truth mean 0.722, X5 above the truth in 0%
+  U slope 0.43: mean 0.890 +- 0.012, scatter of one sky 0.078; X5 / truth mean 0.698, X5 above the truth in 0%
+  F slope 0.30: mean 0.887 +- 0.013, scatter of one sky 0.082; X5 / truth mean 0.719, X5 above the truth in 0%
+  F slope 0.43: mean 0.888 +- 0.015, scatter of one sky 0.094; X5 / truth mean 0.697, X5 above the truth in 0%
+SECOND SKY, seeds 41, 42, with F alone:
+14 skies, 300 pairs, 1,500 hidden flashes of each kind: X / truth
+  S slope 0.30: mean 0.952 +- 0.019, scatter of one sky 0.073; X5 / truth mean 0.776, X5 above the truth in 0%
+  S slope 0.43: mean 0.950 +- 0.019, scatter of one sky 0.072; X5 / truth mean 0.757, X5 above the truth in 0%
+  U slope 0.30: mean 0.897 +- 0.021, scatter of one sky 0.078; X5 / truth mean 0.723, X5 above the truth in 0%
+  U slope 0.43: mean 0.885 +- 0.023, scatter of one sky 0.087; X5 / truth mean 0.694, X5 above the truth in 0%
+  F slope 0.30: mean 0.887 +- 0.022, scatter of one sky 0.083; X5 / truth mean 0.711, X5 above the truth in 0%
+  F slope 0.43: mean 0.884 +- 0.023, scatter of one sky 0.085; X5 / truth mean 0.686, X5 above the truth in 0%
+  loss after the automatic steps, F / truth: S 0.955 +- 0.021 (one sky 0.079), U 1.019 +- 0.023 (one sky 0.084), F 0.989 +- 0.030 (one sky 0.112)
+X IS WRONG
+14 skies, 300 pairs, 1,500 hidden flashes of each kind: X / truth
+  S slope 0.30: mean 0.944 +- 0.017, scatter of one sky 0.064; X5 / truth mean 0.777, X5 above the truth in 0%
+  S slope 0.43: mean 0.943 +- 0.018, scatter of one sky 0.068; X5 / truth mean 0.761, X5 above the truth in 0%
+  U slope 0.30: mean 0.951 +- 0.027, scatter of one sky 0.100; X5 / truth mean 0.767, X5 above the truth in 0%
+  U slope 0.43: mean 0.961 +- 0.028, scatter of one sky 0.105; X5 / truth mean 0.747, X5 above the truth in 0%
+  F slope 0.30: mean 0.929 +- 0.026, scatter of one sky 0.099; X5 / truth mean 0.753, X5 above the truth in 0%
+  F slope 0.43: mean 0.932 +- 0.031, scatter of one sky 0.117; X5 / truth mean 0.732, X5 above the truth in 0%
+  loss after the automatic steps, F / truth: S 0.945 +- 0.016 (one sky 0.060), U 1.034 +- 0.028 (one sky 0.106), F 1.009 +- 0.022 (one sky 0.083)
+X IS WRONG
+THIRD SKY, after change 2, seeds 61, 62, truth with c:
+40 skies, 300 pairs, 1,500 hidden flashes of each kind: X / truth
+  S slope 0.30: mean 1.019 +- 0.022, scatter of one sky 0.136; X5 / truth mean 0.771, X5 above the truth in 0%
+  S slope 0.43: mean 1.012 +- 0.023, scatter of one sky 0.144; X5 / truth mean 0.741, X5 above the truth in 0%
+  U slope 0.30: mean 0.991 +- 0.021, scatter of one sky 0.132; X5 / truth mean 0.756, X5 above the truth in 2%
+  U slope 0.43: mean 0.993 +- 0.025, scatter of one sky 0.156; X5 / truth mean 0.717, X5 above the truth in 2%
+  F slope 0.30: mean 1.008 +- 0.017, scatter of one sky 0.110; X5 / truth mean 0.800, X5 above the truth in 0%
+  F slope 0.43: mean 1.011 +- 0.022, scatter of one sky 0.140; X5 / truth mean 0.758, X5 above the truth in 0%
+  loss after the automatic steps, F / truth: S 1.032 +- 0.021 (one sky 0.133), U 0.996 +- 0.017 (one sky 0.108), F 1.011 +- 0.014 (one sky 0.088)
+ALL OK
+40 skies, 300 pairs, 1,500 hidden flashes of each kind: X / truth
+  S slope 0.30: mean 0.983 +- 0.017, scatter of one sky 0.106; X5 / truth mean 0.736, X5 above the truth in 0%
+  S slope 0.43: mean 0.981 +- 0.018, scatter of one sky 0.112; X5 / truth mean 0.709, X5 above the truth in 0%
+  U slope 0.30: mean 0.999 +- 0.024, scatter of one sky 0.151; X5 / truth mean 0.764, X5 above the truth in 5%
+  U slope 0.43: mean 0.995 +- 0.027, scatter of one sky 0.169; X5 / truth mean 0.723, X5 above the truth in 5%
+  F slope 0.30: mean 1.025 +- 0.018, scatter of one sky 0.116; X5 / truth mean 0.811, X5 above the truth in 2%
+  F slope 0.43: mean 1.029 +- 0.021, scatter of one sky 0.132; X5 / truth mean 0.771, X5 above the truth in 2%
+  loss after the automatic steps, F / truth: S 0.986 +- 0.017 (one sky 0.106), U 0.996 +- 0.021 (one sky 0.133), F 1.019 +- 0.015 (one sky 0.095)
+ALL OK
+VERSION 6.2 (limit.py, hidden flashes drawn by hide.plan), whole of summary.py, 8 skies each, first and third sky, seeds 71, 73: all lines within 2 errors of 1 (0.97 to 1.05, errors 0.02 to 0.05)

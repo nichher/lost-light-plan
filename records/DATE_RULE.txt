@@ -1,0 +1,13 @@
+DATE RULE, written 25 Dec 2026 before counting with it (records only; an earlier rough look had shown the two patterns, so the rule is not blind to the data).
+Idea: in one camera plates are numbered in the order of exposure. Start = recorded middle minus half the exposure.
+1. Plates of a camera since June 1944 (New Mexico: since June 1948) in number order, one row per plate (first exposure), exposures over 10 h left out. Plates at exactly local midnight (NM 07:00:00 UT) are PLACEHOLDER TIME: marked, and left out of the order test.
+2. Cuts: 'step back' = next plate starts more than 10 min before the previous one ends; 'new night' = more than 10 h forward. A segment is what lies between two cuts (a night or part of one).
+3. Step back of 10 to 30 h (start to start): one of the two segments has a wrong day. E = the later segment S2 is dated one day EARLY; L = the earlier segment S1 is dated one day LATE.
+   a) E is impossible if S2 + 24 h runs into the next segment (10 min grace), L is impossible if S1 - 24 h runs into the segment before. Exactly one possible: decided 'by order'. For this test neighbours count as recorded, unless already decided by order (repeat until nothing changes).
+   b) Both possible: vote of the other cameras of the site: how many plates of the segment start within 2 min of a plate of another camera, with the day moved, minus as recorded. Only plates in segments without any step back vote. E or L wins with a lead of 2 or more: 'by other cameras'.
+   c) Still open, and S2 begins at or after 12:00 UT in New Mexico: E, 'by noon pattern'.
+   d) Otherwise UNCLEAR, both segments. Both impossible: UNCLEAR.
+4. Step back of less than 10 h or over 30 h, or a row in conflict after correction: UNCLEAR TIME for the two plates next to the cut only.
+5. Verdict: ok (no contradiction; a whole night dated wrong in every camera cannot be seen) / early / late / unclear.
+6. Pair: both fine / both wrong the same way / one-sided (corrections differ) / unclear. For unclear pairs it is noted if both plates stand on the same side (both S1 or both S2 of a step back on that night): then they are probably still simultaneous.
+False alarms: the same program on all plates of am, bi, rb, ax (Bloemfontein) since 1945.

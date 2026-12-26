@@ -1,0 +1,12 @@
+pair   sources within 10 arcmin at the true place | shifted minus true, in %: mean, 16% to 84% of places and shifts, whole-shift means lowest and highest of 20 | the same for the unlisted spots, the only ones that can match | W
+T073     4.9 |  -1.3     -61 to   +41    -2.8 to  -0.2 | unlisted spots within 1 degree 0.60, shifted -0.2% (-2.0 to +1.9) | W 1.16
+T074     0.9 |  -3.2    -118 to  +118    -9.2 to  +2.4 | unlisted spots within 1 degree 0.12, shifted +2.4% (-6.5 to +13.5) | W 1.08
+T081     5.7 |  +0.3     -35 to   +35    -1.3 to  +3.2 | unlisted spots within 1 degree 0.43, shifted +0.9% (-2.5 to +4.2) | W 1.18
+T085     5.0 |  +0.1     -40 to   +40    -1.7 to  +1.9 | unlisted spots within 1 degree 0.57, shifted +0.3% (-1.7 to +2.0) | W 1.15
+T186     3.8 |  +0.8     -52 to   +52    -0.7 to  +2.4 | unlisted spots within 1 degree 0.35, shifted +0.0% (-3.5 to +2.4) | W 1.09
+T202     1.3 | -10.1     -79 to   +79   -15.1 to  -3.5 | unlisted spots within 1 degree 0.70, shifted -6.6% (-14.8 to -0.2) | W 1.12
+T111     1.2 |  +0.0     -81 to   +81    -4.7 to  +3.8 | unlisted spots within 1 degree 0.23, shifted -5.4% (-24.9 to +10.2) | W 1.11
+T177     0.8 |  -7.4    -130 to  +130   -32.5 to +15.0 | unlisted spots within 1 degree 0.04, shifted -35.0% (-100.0 to +0.0) | W 1.04
+T194     3.4 |  -2.1     -59 to   +59    -4.7 to  +0.1 | unlisted spots within 1 degree 2.00, shifted +1.4% (-4.4 to +7.0) | W 1.07
+all: mean difference -2.54%, scatter from pair to pair 3.80%
+unlisted spots: mean difference -4.68%, scatter from pair to pair 11.78%

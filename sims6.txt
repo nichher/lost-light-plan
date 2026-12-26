@@ -1,0 +1,11 @@
+LAP_SIMS6, written and hashed before the first piece was made (version 6.2, Kitty 17:46 points 3 and 4)
+Question: how often does the statistic alone (p by rank, p by weights, the larger one, 3 pairs at least) say p <= 0.0075 when there are chance matches only?
+Program null62.py, seeds 62,000,000 + 100 x setting + piece (inside the program). 144 settings: W as in the plan or W = 1; 600, 900, 1,200, 1,500, 1,800, 2,100 pairs; 0.03, 0.05, 0.1, 0.3, 1, 3 times the expected chance matches; shifts linked, or shifts, nights and cameras linked at once. In each: an excess of 1, 1.025, 1.05 and 1.10 at the true places that no shift can see. 480,000 lists a line.
+W: the program of the contest measures W on every pair and uses that value plus two errors; no pair is left out because of W. Only this simulation needs W beforehand. It takes it from plate records and star counts by a line through the 9 measured pairs (w2100.py; measured range 1.039 to 1.177). Pairs that the line puts above 1.177 get 1.177, because a smaller W gives a larger false rate. None is put below 1.039; the scatter can carry a pair down to 1, never below. The lines with W = 1 are the bound for the case that the line is wrong.
+MARK, excess 1 (no unseen excess): the 95% end of every line is at most 0.75%, for both kinds of W. If one line misses it, the limit for p goes down to 0.0069 or lower until all lines hold, and the lead is told first.
+EXCESS: no pass or fail. Reported: the largest of the tried excesses at which every line still has its 95% end at or below 0.75%, once for the plan's W and once for W = 1. The rules then say "holds up to this excess" and nothing stronger; and that at a larger one the false rate is as printed.
+null62.py         ce9be21b84dcd018add576ab934ada413a451542ac1c280173f95cd80d2d8f1a
+w2100.csv         7c887e8b2126b9c631836f58dca74f97da0635da871a502f50c8fdf26b14413d
+null_w_inputs.npz 7da179932e13bc1933f7fdadb575d4ff4c74b072f935814e617724ca5be08565
+stats.py          d7c62af97a21d78a65402de20cadf83fc6f1985bdade6e52802c580fd7048db3
+settings.py       2f17a57aa528ad88e4cd9789d852cedbb84aafcf610f0a9698073dea77529ac3  (the short one in the bundle)

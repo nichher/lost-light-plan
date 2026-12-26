@@ -1,0 +1,14 @@
+"""test_void.py DRYFOLDER [CODEFOLDER] : not in the frozen list. 'More than 10 failed pairs = void' in practice.py collect, with an invented plan: 5 real pairs of the dry run and invented ones that failed. 10 failed: goes on. 11 failed: void, no items. A pair that failed twice is no failed pair but 'not finished'. Failed three times but with a result: not counted."""
+import os,sys,shutil,subprocess,tempfile
+S=os.path.abspath(sys.argv[1]); C=os.path.abspath(sys.argv[2] if len(sys.argv)>2 else os.path.dirname(os.path.abspath(__file__))); D=tempfile.mkdtemp(dir='/dev/shm')+'/'
+def run(code):
+    p=subprocess.run([sys.executable,'-B',D+'c/practice.py','collect'],capture_output=True,text=True,cwd=D+'c',env={**os.environ,'HP_HOME':D+'o/','HP_KEYS':D+'k','PRACTICE_DRY':'4,24,300'}); t=p.stdout+p.stderr; assert (p.returncode!=0)==code,t[-900:]; return t
+try:
+    os.makedirs(D+'c'); [shutil.copy(C+'/'+f,D+'c') for f in os.listdir(C) if os.path.isfile(C+'/'+f) and not f.startswith('plan_sim')]; [shutil.copy(S+'/code/'+f,D+'c') for f in('practice_pairs.csv','practice_reserve.csv','practice_run.csv')]; shutil.copytree(S+'/out',D+'o'); shutil.copytree(S+'/keys',D+'k'); shutil.rmtree(D+'o/practice',ignore_errors=True); os.path.exists(D+'k/practice_key.enc') and os.remove(D+'k/practice_key.enc')
+    q="import os,sys; sys.path.insert(0,sys.argv[1]); import seal; K=sys.argv[2]; k=seal.key(K+'/hidden','hide.key'); f=K+'/hidden/plan.enc'; P=seal.get(f,k); P.update({f'XZ{i:02d}':dict(pair=f'Z{i}',flashes=[],avoid=[],chance=dict(seed=1,n=5)) for i in range(12)}); seal.put(P,f,k)"; subprocess.run([sys.executable,'-B','-c',q,D+'c',D+'k'],check=True)
+    h=open(D+'c/practice_run.csv').readline().strip(); main=open(D+'c/practice_run.csv').read(); open(D+'c/practice_run_reserve.csv','w').write(h+',scans_\n'); row=lambda i: f'XZ{i:02d}'+','*h.count(',')+'\n'; fail=lambda n,extra='': open(D+'o/failed.txt','w').write(''.join(f'{t} XZ{i:02d} e\n' for t in range(3) for i in range(n))+extra)
+    def put(n): open(D+'c/practice_run.csv','w').write(main+''.join(map(row,range(n))))
+    put(11); fail(11); t=run(True); assert 'given up after three failures: 11' in t and 'VOID: more than 10 pairs failed' in t and not os.path.exists(D+'o/practice/items.bin') and not os.path.exists(D+'k/practice_key.enc'); print('11 failed pairs: void, no items, no key')
+    X=sorted(f for f in os.listdir(D+'o/res') if f.startswith('X'))[0][:-4]; put(11); fail(10,'0 XZ10 e\n1 XZ10 e\n'); t=run(True); assert 'not finished' in t and 'VOID' not in t; print('10 failed, one failed only twice: not finished, no void')
+    put(10); fail(10,''.join(f'{k} {X} e\n' for k in range(3))); t=run(False); assert 'given up after three failures: 10' in t and 'VOID' not in t and os.path.exists(D+'o/practice/items.bin'); print('10 failed (and one with three failures but a result): goes on, items taken'); print('ALL OK')
+finally: shutil.rmtree(D,ignore_errors=True)

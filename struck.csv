@@ -1,0 +1,779 @@
+name,place_old,A,B,reason,detail
+N0001,581,kh00029,ka02301,different days,one day early / ok
+N0005,433,am27741,bi05029,never solved,bi05029
+N0009,563,a27282,mf39119,class,- LG
+N0027,157,kf00373,ka02143,never solved,ka02143
+N0037,352,kb01054,ka01351,never solved,ka01351
+N0054,325,kg00128,ai43158,placeholder,
+N0056,407,rb14884,am26032,never solved,rb14884
+N0063,168,kb00845,ka01151,never solved,ka01151
+N0069,538,ka01469,ai42466,never solved,ka01469
+N0076,112,am25958,bi03264,never solved,am25958
+N0078,148,kf00088,ka01768,never solved,ka01768
+N0087,476,kb01881,ka02296,class,P L
+N0091,30,am26900,bi04436,never solved,bi04436
+N0095,18,kb01364,ka01701,class,P P
+N0097,10,kb01811,ka02206,never solved,ka02206
+N0100,52,ka02611,ai43374,never solved,ka02611
+N0107,405,am27020,bi04515,never solved,bi04515
+N0108,243,kf00285,ka02034,never solved,kf00285 ka02034
+N0111,466,kb01136,ka01412,never solved,ka01412
+N0112,204,ka01438,ai42439,never solved,ka01438
+N0113,429,kf00486,ka02263,never solved,ka02263
+N0119,119,kb01045,ka01343,never solved,ka01343
+N0125,163,kb01138,ai42396,never solved,kb01138 ai42396
+N0126,562,kb01015,ka01316,never solved,ka01316
+N0127,273,am27394,bi04751,never solved,bi04751
+N0128,487,am26149,bi03500,never solved,bi03500
+N0129,590,ka02011,ai42856,never solved,ka02011
+N0132,461,kb01894,ka02330,class,P L
+N0133,166,am26825,bi04380,never solved,bi04380
+N0143,285,kf00127,ka01816,never solved,ka01816
+N0149,456,kb01014,ka01315,date unclear,ok / unclear
+N0159,367,kb01114,ka01388,never solved,ka01388
+N0162,215,kb01195,ka01449,never solved,ka01449
+N0164,365,kb01810,ka02205,never solved,kb01810 ka02205
+N0167,385,ke00368,ai42890,date unclear,unclear / ok
+N0171,417,am27533,bi04865,never solved,bi04865
+N0173,20,kb01392,ka01749,never solved,ka01749
+N0174,364,kb01146,ka01420,never solved,ka01420
+N0177,402,ka01551,ai42518,never solved,ka01551
+N0179,556,kb01799,ka02193,never solved,kb01799 ka02193
+N0186,525,am26972,bi04485,never solved,bi04485
+N0195,13,kf00164,ka01871,never solved,kf00164 ka01871
+N0202,392,kf00403,ka02176,never solved,ka02176
+N0205,539,am28132,bi05344,never solved,bi05344
+N0206,491,kf00265,ka02008,never solved,ka02008
+N0211,131,am27873,ax04633,never solved,ax04633
+N0229,25,am28046,bi05280,never solved,bi05280
+N0230,182,am27962,bi05210,never solved,bi05210
+N0246,55,kb01037,ka01339,never solved,ka01339
+N0247,256,kb01115,ka01389,never solved,kb01115 ka01389
+N0252,146,am25000,bi02351,never solved,bi02351
+N0256,68,ka01525,fa11730,never solved,ka01525
+N0259,262,kb01784,ka02179,never solved,kb01784
+N0262,6,ax04637,bi05158,never solved,bi05158
+N0270,535,kb00860,ka01168,never solved,ka01168
+N0273,421,ka02597,ai43360,never solved,ka02597
+N0282,551,kb01060,ka01350,never solved,ka01350
+N0283,373,kf00283,ka02032,never solved,ka02032
+N0286,515,ax04552,bi04512,never solved,bi04512
+N0287,492,am27329,ax04567,never solved,am27329
+N0290,153,kb00728,ka01044,never solved,ka01044
+N0300,140,kf00221,ka01960,never solved,ka01960
+N0301,5,kf00248,ka01991,never solved,ka01991
+N0303,196,kb01190,ka01439,time clash,ok / unclear time
+N0312,343,kf00430,ka02203,date unclear,unclear / ok
+N0314,599,kf00446,ka02219,never solved,ka02219
+N0318,195,am26983,bi04490,never solved,bi04490
+N0320,436,kf00048,kb01371,time clash,unclear time / ok
+N0324,75,kb00863,ka01171,never solved,ka01171
+N0328,360,am25094,bi02429,never solved,bi02429
+N0329,113,kf00216,ka01953,never solved,ka01953
+N0330,271,kf00280,ka02029,never solved,ka02029
+N0340,507,kb00935,ka01230,never solved,ka01230
+N0342,587,am27997,bi05236,never solved,bi05236
+N0344,171,fa11628,ai42422,class,PCR PCR
+N0345,290,ke00364,ai42886,never solved,ke00364
+N0350,302,am25834,bi03065,never solved,bi03065
+N0351,588,ka01961,ai42810,never solved,ka01961
+N0353,366,kf00253,ka01996,never solved,ka01996
+N0356,89,kf00485,ka02262,never solved,kf00485 ka02262
+N0368,508,am27915,bi05172,never solved,bi05172
+N0373,226,fa11632,ai42425,never solved,fa11632
+N0375,313,ka04003,ai43396,time clash,unclear time / ok
+N0378,512,am28050,bi05284,time clash,unclear time / ok
+N0379,420,am27918,ax04641,never solved,ax04641
+N0388,338,ka02026,ai42866,never solved,ka02026
+N0391,19,kf00073,ka01752,never solved,ka01752
+N0394,100,kh00005,ka02276,never solved,ka02276
+N0399,134,kb01463,ka01830,never solved,kb01463 ka01830
+N0407,459,ka02456,ai43225,never solved,ka02456 ai43225
+N0408,577,ka01927,ai42781,never solved,ka01927
+N0412,2,am27047,bi04529,time clash,unclear time / ok
+N0414,7,ke00379,ai42896,never solved,ai42896
+N0418,77,kf00443,ka02216,never solved,kf00443
+N0421,147,ka02154,fa12370,never solved,ka02154
+N0423,465,kb00829,ka01138,never solved,ka01138
+N0432,375,am27041,bi04526,never solved,bi04526
+N0435,506,am27949,bi05200,never solved,bi05200
+N0436,513,kf00444,ka02217,never solved,ka02217
+N0438,110,kf00244,ka01987,never solved,ka01987
+N0457,383,kh00201,ai43289,time clash,unclear time / ok
+N0462,36,kb00862,ka01170,never solved,ka01170
+N0467,294,rb15612,am26759,time clash,unclear time / ok
+N0469,288,kg00113,ai43147,placeholder,
+N0479,175,am25861,bi03119,never solved,bi03119
+N0496,141,ke00366,fa12280,date unclear,unclear / ok
+N0500,265,ka02321,fa12528,never solved,ka02321
+N0505,311,fa11624,ai42418,class,PCR PCR
+N0512,296,ac40466,ai41294,never solved,ai41294
+N0516,87,kb00790,ka01101,never solved,ka01101
+N0518,520,am27530,bi04863,never solved,bi04863
+N0530,401,am24963,bi02303,never solved,bi02303
+N0535,47,ka01516,fa11721,never solved,fa11721
+N0536,281,ka01524,fa11729,date unclear,unclear / ok
+N0538,139,ka02659,ai43446,never solved,ka02659
+N0542,21,ka01926,ai42780,never solved,ai42780
+N0545,216,ka02600,ai43363,never solved,ka02600
+N0547,485,kb00815,ka01126,never solved,kb00815 ka01126
+N0548,444,kb01441,ka01798,never solved,kb01441
+N0553,326,am26936,bi04463,never solved,bi04463
+N0563,327,ke00396,ai42912,never solved,ai42912
+N0564,435,rb16468,bi04990,never solved,bi04990
+N0566,323,kb01120,ai42382,never solved,kb01120 ai42382
+N0572,568,ka01918,ai42773,never solved,ka01918 ai42773
+N0573,227,fa12427,ai43025,date unclear,unclear / ok
+N0579,106,am27083,bi04545,time clash,ok / unclear time
+N0580,96,am27479,bi04819,never solved,bi04819
+N0585,185,rb15854,bi04524,never solved,bi04524
+N0586,527,rb15866,bi04533,time clash,unclear time / ok
+N0592,391,rb16210,bi04746,never solved,bi04746
+N0597,542,rb16333,bi04857,never solved,bi04857
+N0598,379,rb16342,bi04866,never solved,bi04866
+N0600,221,rb16378,bi04904,never solved,bi04904
+N0603,603,rb16449,bi04972,never solved,bi04972
+N0604,604,rb16465,bi04987,never solved,bi04987
+N0611,611,rb16668,bi05185,never solved,bi05185
+N0612,612,rb16696,bi05211,never solved,bi05211
+N0617,617,rb16783,bi05296,never solved,bi05296
+N0618,618,rb16793,bi05301,never solved,bi05301
+N0629,629,am27710,bi05003,never solved,bi05003
+N0636,636,fa12686,ai43526,date unclear,unclear / ok
+N0639,639,fa12430,ai43028,date unclear,unclear / ok
+N0642,642,rb15744,bi04452,never solved,bi04452
+N0646,646,ka01451,ai42447,never solved,ka01451
+N0647,647,kb00818,ka01129,never solved,kb00818
+N0655,655,kf00465,ka02240,never solved,kf00465
+N0656,656,kb01807,ka02202,date unclear,unclear / ok
+N0658,658,ke00025,kb01346,date unclear,ok / unclear
+N0660,660,ka01942,fa12161,never solved,ka01942
+N0664,664,kb00705,ka01018,never solved,ka01018
+N0668,668,kb00836,ka01144,never solved,ka01144
+N0670,670,kg00121,ai43152,placeholder,
+N0674,674,kb00816,ka01127,never solved,kb00816 ka01127
+N0698,698,ke00413,ka02108,different days,ok / one day early
+N0701,701,kb00796,ka01113,never solved,kb00796 ka01113
+N0702,702,kb01026,ka01327,never solved,ka01327
+N0705,705,kb00931,ka01226,never solved,ka01226
+N0707,707,kb01030,ka01331,never solved,ka01331
+N0722,722,kb00837,ka01145,never solved,ka01145
+N0723,723,ka02336,fa12543,never solved,ka02336
+N0725,725,kb01809,ka02204,date unclear,unclear / ok
+N0730,730,kb00817,ka01128,never solved,kb00817
+N0735,735,ka02555,ai43313,never solved,ka02555
+N0748,748,kf00456,ka02229,class,L Mi
+N0750,750,rb16323,bi04849,never solved,bi04849
+N0753,753,kb01024,ka01325,never solved,ka01325
+N0756,756,ka02350,fa12557,never solved,ka02350
+N0759,759,ka02458,ai43227,never solved,ka02458
+N0760,760,kb01749,ka02137,never solved,ka02137
+N0770,770,kh00027,ka02305,never solved,ka02305
+N0772,772,ka02299,fa12506,time clash,ok / unclear time
+N0774,774,kb00906,ka01197,never solved,ka01197
+N0776,776,kb00957,ka01253,date unclear,ok / unclear
+N0778,778,rb16138,bi04676,never solved,bi04676
+N0779,779,kb01027,ka01328,never solved,ka01328
+N0780,780,ka01921,ai42776,never solved,ka01921
+N0781,781,fa11697,ai42476,never solved,fa11697
+N0786,786,ka01862,ai42740,never solved,ka01862
+N0795,795,kb00882,ka01187,never solved,kb00882
+N0796,796,kb01019,ka01319,never solved,ka01319
+N0806,806,kb01016,ka01317,never solved,ka01317
+N0810,810,am26303,bi03766,never solved,bi03766
+N0814,814,ke00039,ka01684,time clash,unclear time / ok
+N0820,820,ka01867,ai42747,never solved,ka01867
+N0833,833,ke00417,ai42929,never solved,ai42929
+N0842,842,ke00038,ka01683,never solved,ka01683
+N0850,850,ac40005,ai40694,never solved,ai40694
+N0855,855,kb01055,ai42315,class,PCR PCR
+N0859,859,rh14125,ac39920,never solved,ac39920
+N0864,864,am24891,bi02199,never solved,bi02199
+N0872,872,kb00827,ka01136,never solved,kb00827 ka01136
+N0890,890,kb01730,ka02123,never solved,ka02123
+N0894,894,ac40371,ai41153,never solved,ac40371
+N0909,909,rb16939,bi05433,never solved,bi05433
+N0910,910,ka02354,fa12562,never solved,ka02354
+N0911,911,ka01360,ai42348,class,PC PC
+N0913,913,kb00713,ka01026,class,P L
+N0915,915,kf00389,ke00459,never solved,kf00389 ke00459
+N0918,918,kb01191,ka01440,time clash,ok / unclear time
+N0919,919,kb00691,ka00983,never solved,ka00983
+N0920,920,rb16349,bi04875,never solved,bi04875
+N0931,931,am24555,bi01928,never solved,bi01928
+N0942,942,am24381,bi01821,never solved,bi01821
+N0945,945,am25026,bi02385,never solved,bi02385
+N0949,949,am25989,bi03306,never solved,bi03306
+N0952,952,am26363,bi03848,time clash,unclear time / ok
+N0979,979,rb14354,am25437,time clash,ok / unclear time
+N0983,983,am27551,bi04879,never solved,bi04879
+N0986,986,rl04695,ac41018,time clash,unclear time / ok
+N0995,995,ac40485,ai41319,never solved,ai41319
+N1000,1000,ke00024,kb01345,date unclear,ok / unclear
+N1006,1006,rb16184,bi04720,never solved,bi04720
+N1014,1014,ke00367,ai42889,never solved,ke00367
+N1025,1025,ka02607,ai43370,never solved,ka02607
+N1034,1034,kb00904,ka01195,never solved,ka01195
+N1036,1036,kb00958,ka01254,date unclear,ok / unclear
+N1041,1041,kf00059,ka01723,never solved,ka01723
+N1052,1052,kb00795,ka01112,never solved,ka01112
+N1061,1061,kf00126,ke00162,never solved,kf00126
+N1062,1062,am26283,bi03734,never solved,bi03734
+N1065,1065,am27300,bi04663,never solved,bi04663
+N1066,1066,rb16605,bi05125,never solved,bi05125
+N1090,1090,ke00059,ka01703,never solved,ka01703
+N1123,1123,rb16041,am27239,time clash,ok / unclear time
+N1125,1125,rb15211,am26340,time clash,unclear time / ok
+N1131,1131,kb01751,ka02138,placeholder,
+N1132,1132,ac39223,ai39750,never solved,ac39223
+N1134,1134,am27209,bi04586,never solved,bi04586
+N1138,1138,ka02554,ai43312,never solved,ka02554
+N1148,1148,kb00714,ka01027,class,P L
+N1150,1150,kb00689,ka00981,never solved,ka00981
+N1151,1151,rb16870,bi05373,never solved,bi05373
+N1186,1186,kb01061,ka01354,different days,ok / one day early
+N1193,1193,am25361,bi02540,never solved,bi02540
+N1196,1196,kb00879,ka01182,never solved,ka01182
+N1206,1206,rb15749,bi04456,never solved,bi04456
+N1207,1207,rb16344,bi04869,never solved,bi04869
+N1217,1217,ka02020,ai42862,never solved,ka02020
+N1234,1234,ka02021,ai42863,never solved,ai42863
+N1239,1239,kh00006,ka02277,never solved,ka02277
+N1262,1262,kf01000,ka02014,never solved,ka02014
+N1280,1280,kb00825,ka01134,never solved,kb00825 ka01134
+N1283,1283,kf00219,ka01956,never solved,ka01956
+N1294,1294,ac40029,ai40722,never solved,ai40722
+N1317,1317,ka01522,fa11727,never solved,ka01522
+N1330,1330,rb16672,bi05189,never solved,bi05189
+N1338,1338,ka01981,fa12200,never solved,ka01981
+N1352,1352,kb01062,ai42322,class,PCR PCR
+N1368,1368,ke00165,ka01807,time clash,ok / unclear time
+N1374,1374,kb01147,ka01421,never solved,kb01147 ka01421
+N1381,1381,ac39824,ai40448,never solved,ai40448
+N1389,1389,am24384,bi01822,never solved,am24384
+N1390,1390,kb00690,ka00982,never solved,kb00690
+N1392,1392,kb01464,ka01831,time clash,ok / unclear time
+N1410,1410,am24767,bi02083,never solved,bi02083
+N1418,1418,kb00925,ka01220,never solved,ka01220
+N1422,1422,ka00900,ai41855,placeholder,
+N1449,1449,ka01521,fa11726,never solved,fa11726
+N1451,1451,rb16153,bi04690,never solved,bi04690
+N1456,1456,ka02466,ai43233,never solved,ai43233
+N1457,1457,kf00202,ka01934,never solved,ka01934
+N1458,1458,kg00102,ai43145,placeholder,
+N1477,1477,kf00271,ka02015,never solved,ka02015
+N1480,1480,fa11608,ai42403,date unclear,ok / unclear
+N1482,1482,am26670,bi04111,time clash,ok / unclear time
+N1490,1490,kd00719,ka01396,never solved,ka01396
+N1492,1492,kb00028,ai40563,never solved,kb00028
+N1496,1496,kh00002,ka02269,never solved,ka02269
+N1499,1499,kd00230,ai41870,never solved,ai41870
+N1500,1500,rb16664,bi05181,never solved,bi05181
+N1511,1511,ka02162,ai42978,never solved,ka02162
+N1519,1519,ac39899,ai40538,never solved,ai40538
+N1525,1525,ac39291,ai39830,never solved,ac39291
+N1530,1530,kf00315,ke00387,never solved,kf00315 ke00387
+N1541,1541,ka02569,ai43336,never solved,ka02569
+N1542,1542,am27653,bi04956,never solved,bi04956
+N1550,1550,fa11612,ai42407,date unclear,one day early / unclear
+N1556,1556,kh00212,ai43299,time clash,ok / unclear time
+N1557,1557,kc00690,kb01163,never solved,kb01163
+N1559,1559,ka02603,ai43366,never solved,ka02603
+N1563,1563,kf00213,ka01949,never solved,ka01949
+N1571,1571,fa12336,ai42937,never solved,ai42937
+N1572,1572,ka01527,fa11732,date unclear,unclear / one day early
+N1575,1575,kf00181,ka01913,never solved,kf00181
+N1577,1577,ac39791,ai40412,never solved,ai40412
+N1589,1589,kf00410,ke00479,never solved,kf00410
+N1602,1602,ke00071,ka01715,never solved,ka01715
+N1607,1607,ke00112,ka01756,never solved,ke00112
+N1614,1614,am24874,bi02187,never solved,bi02187
+N1618,1618,am26152,bi03505,never solved,bi03505
+N1622,1622,kf00406,ke00475,never solved,kf00406
+N1624,1624,rb16887,bi05387,never solved,bi05387
+N1642,1642,kf00484,ka02260,time clash,ok / unclear time
+N1643,1643,rb16230,bi04767,never solved,bi04767
+N1647,1647,fa11516,ai42321,class,PCR L
+N1658,1658,kc00568,kb01041,never solved,kb01041
+N1666,1666,am26400,bi03895,never solved,bi03895
+N1668,1668,rb15549,bi04131,never solved,bi04131
+N1669,1669,rb16033,am27240,time clash,ok / unclear time
+N1673,1673,ke00369,fa12283,never solved,ke00369
+N1681,1681,ke00551,kb01859,never solved,kb01859
+N1682,1682,kc00674,fa11609,date unclear,unclear / ok
+N1689,1689,kg00137,ai43168,placeholder,
+N1696,1696,ac39693,ai40295,never solved,ai40295
+N1699,1699,ac39783,ai40402,time clash,unclear time / ok
+N1706,1706,kd00500,fa11352,never solved,fa11352
+N1717,1717,ac39852,ai40480,never solved,ai40480
+N1724,1724,ka01517,fa11722,never solved,fa11722
+N1729,1729,kd00717,kb01122,never solved,kb01122
+N1732,1732,am26991,bi04496,never solved,bi04496
+N1742,1742,kg00120,kh00084,placeholder,
+N1763,1763,ke00533,ai43042,never solved,ai43042
+N1777,1777,kf00015,kb01339,never solved,kf00015
+N1778,1778,fa12417,ai43015,date unclear,ok / unclear
+N1780,1780,kb00057,ai40590,never solved,kb00057 ai40590
+N1801,1801,kd00521,fa11373,class,L F
+N1810,1810,kd00649,kc00591,time clash,unclear time / ok
+N1825,1825,ac39148,ai39662,never solved,ai39662
+N1830,1830,kb01447,ka01804,never solved,ka01804
+N1832,1832,fa12428,ai43026,date unclear,unclear / ok
+N1833,1833,fa12429,ai43027,date unclear,unclear / ok
+N1838,1838,fa12416,ai43014,date unclear,ok / unclear
+N1839,1839,ac40375,ai41160,never solved,ai41160
+N1841,1841,rb15071,bi03528,never solved,bi03528
+N1845,1845,kd00739,ka01417,class,L PCR
+N1850,1850,ac39864,ai40495,never solved,ai40495
+N1883,1883,am24559,bi01930,never solved,bi01930
+N1889,1889,am26898,bi04434,never solved,bi04434
+N1899,1899,kc00514,ai42248,never solved,ai42248
+N1906,1906,ka01400,fa11591,never solved,ka01400 fa11591
+N1907,1907,kb01144,ai42401,never solved,ai42401
+N1908,1908,kf00300,ke00365,date unclear,ok / unclear
+N1923,1923,kd00734,ka01410,never solved,ka01410
+N1925,1925,kd00499,fa11351,never solved,fa11351
+N1928,1928,am27888,bi05149,never solved,bi05149
+N1934,1934,ka01842,ai42728,never solved,ka01842
+N1936,1936,rb16549,am27790,never solved,am27790
+N1944,1944,kf00185,ka01917,never solved,ka01917
+N1948,1948,ke00164,ka01806,time clash,ok / unclear time
+N1953,1953,ac39115,ai39626,never solved,ai39626
+N1954,1954,kf00195,ka01928,never solved,ka01928
+N1962,1962,rb13957,am24973,never solved,rb13957
+N1987,1987,ka02019,fa12239,never solved,ka02019
+N1996,1996,ac39788,ai40409,time clash,unclear time / ok
+N1997,1997,rh13234,ac39181,time clash,unclear time / ok
+N1999,1999,ke00415,fa12327,never solved,ke00415
+N2000,2000,ac39690,ai40292,never solved,ai40292
+N2006,2006,ke00070,ka01714,never solved,ka01714
+N2017,2017,ka02606,ai43368,time clash,unclear time / ok
+N2019,2019,kd00716,kb01121,never solved,kb01121
+N2020,2020,ac39341,ai39888,never solved,ai39888
+N2024,2024,am26097,bi03416,never solved,bi03416
+N2027,2027,am25701,bi02926,never solved,bi02926
+N2032,2032,ac39264,ai39794,never solved,ai39794
+N2038,2038,kf00065,ke00101,never solved,ke00101
+N2041,2041,am27638,bi04944,never solved,bi04944
+N2046,2046,ka01514,fa11719,never solved,fa11719
+N2049,2049,rb14662,am25793,never solved,rb14662
+N2052,2052,kh00213,ai43300,time clash,ok / unclear time
+N2055,2055,ke00049,ai42613,class,F L
+N2081,2081,fa12312,ai42915,never solved,ai42915
+N2085,2085,ka04006,ai43399,never solved,ka04006
+N2089,2089,ka01555,ai42522,never solved,ka01555
+N2096,2096,rb16183,bi04719,never solved,bi04719
+N2097,2097,ka02163,fa12380,never solved,ka02163
+N2109,,mf40618,am28518,class,L2G L
+N2114,,am25334,bi02510,never solved,bi02510
+N2132,,kg00089,kh00054,placeholder,
+N2142,,am27928,bi05184,never solved,bi05184
+N2153,,kb01405,ka01761,class,L P
+N2166,,kf00109,ka01785,never solved,kf00109
+N2178,,ka02655,ai43443,never solved,ai43443
+N2180,,ac40596,ai41476,never solved,ai41476
+N2187,,ka02148,fa12365,never solved,ka02148
+N2193,,kd00788,kb01185,never solved,kb01185
+N2196,,ac38908,ai39392,never solved,ai39392
+N2209,,rb16337,bi04861,never solved,bi04861
+N2216,,ka02401,ai43175,never solved,ka02401
+N2224,,am27792,bi05070,never solved,bi05070
+N2233,,a26038,ax04529,never solved,ax04529
+N2238,,ka02463,ai43230,never solved,ai43230
+N2241,,kd00637,kc00576,class,PCR2 L
+N2243,,rh14915,ac41053,time clash,ok / unclear time
+N2244,,kc00711,fa11647,date unclear,ok / unclear
+N2251,,kg00080,ai43115,placeholder,
+N2254,,ac39785,ai40404,never solved,ac39785
+N2255,,am27924,bi05180,never solved,bi05180
+N2256,,kd00520,fa11372,class,L F
+N2268,,am27894,bi05156,never solved,bi05156
+N2269,,ka01507,fa11715,class,PC L
+N2274,,kg00023,ka02286,time clash,ok / unclear time
+N2275,,mf35828,am25903,class,P L
+N2276,,mf40622,am28521,class,L2G L
+N2280,,am24687,bi02043,never solved,am24687
+N2283,,ac39863,ai40494,never solved,ai40494
+N2284,,ka01943,ai42796,never solved,ka01943
+N2298,,ka01386,fa11577,never solved,ka01386
+N2318,,kb01946,ka02427,class,P L
+N2334,,kb01150,ka01429,never solved,kb01150 ka01429
+N2340,,fa12319,ai42921,never solved,ai42921
+N2343,,kf00116,ke00152,never solved,ke00152
+N2344,,kg00079,kh00050,placeholder,
+N2348,,kf00261,ai42849,never solved,ai42849
+N2361,,kd00757,kb01158,never solved,kb01158
+N2368,,kg00051,ai43021,class,Mi L
+N2371,,ac40493,ai41331,never solved,ai41331
+N2377,,fa11340,ai50017,placeholder,
+N2385,,kc00124,ai41878,never solved,ai41878
+N2387,,rh13831,ai40119,class,S L
+N2405,,rb16606,am27862,never solved,am27862
+N2409,,b75329,am27912,class,LG L
+N2433,,kf00200,ka01932,never solved,ka01932
+N2438,,mf39173,am27985,class,LG L
+N2442,,kc00602,ai42330,never solved,ai42330
+N2448,,kb01199,ai42449,never solved,kb01199
+N2453,,ka02618,ai43389,never solved,ka02618
+N2459,,kd00517,fa11369,class,L F
+N2474,,rh14513,ai41633,never solved,ai41633
+N2487,,kc00645,fa11598,time clash,ok / unclear time
+N2498,,a24632,ax04348,never solved,ax04348
+N2504,,ka02174,fa12382,placeholder,time in daylight
+N2508,,ka01150,fa11301,never solved,ka01150
+N2518,,kf00223,ka01962,never solved,kf00223
+N2524,,rb15527,bi04112,time clash,ok / unclear time
+N2534,,a27087,ax04638,class,L2G L
+N2535,,kf00351,ka02118,never solved,ka02118
+N2563,,am25354,bi02530,never solved,bi02530
+N2575,,kd00263,ai41920,never solved,ai41920
+N2579,,am27082,bi04544,never solved,bi04544
+N2583,,ka00901,ai41856,time clash,unclear time / ok
+N2584,,am26970,bi04484,never solved,bi04484
+N2592,,am26277,bi03724,never solved,bi03724
+N2598,,am27744,bi05032,never solved,bi05032
+N2599,,kd00522,fa11374,class,L F
+N2603,,am27355,bi04712,never solved,bi04712
+N2604,,kb01232,fa11701,time clash,ok / unclear time
+N2610,,fa12816,ai43626,time clash,unclear time / ok
+N2614,,ka02133,ai42952,never solved,ka02133
+N2620,,kf00192,ka01925,never solved,ka01925
+N2655,,ac40056,ai40759,never solved,ai40759
+N2656,,rb16787,bi05298,never solved,bi05298
+N2660,,ka01556,ai42523,never solved,ka01556
+N2665,,ka01511,fa11716,class,PC L
+N2668,,kg00037,ka02300,never solved,ka02300
+N2669,,rb16570,bi05090,never solved,bi05090
+N2701,,ka01560,ai42527,never solved,ka01560
+N2711,,kd00651,kc00593,class,PCR2 PCR
+N2713,,rh13965,ac39726,class,L P
+N2720,,rb16714,bi05229,never solved,bi05229
+N2725,,b70200,bi01871,never solved,bi01871
+N2744,,b71720,bi02713,never solved,bi02713
+N2771,,b72582,bi03476,never solved,bi03476
+N2823,,kd00258,ai41912,never solved,ai41912
+N2874,,fa11607,ai42397,never solved,fa11607
+N2878,,am27783,bi05064,time clash,ok / unclear time
+N2891,,rb16657,am27917,class,P L
+N2892,,am24982,bi02335,never solved,bi02335
+N2893,,kd00434,ai42088,never solved,ai42088
+N2898,,rb14336,bi02591,never solved,bi02591
+N2916,,kd00457,ka01157,never solved,ka01157
+N2922,,ac38933,ai39424,never solved,ai39424
+N2924,,am27831,bi05103,never solved,bi05103
+N2926,,j01631,rh14314,date unclear,not tested / ok
+N2933,,rb16535,bi05056,never solved,bi05056
+N2937,,ka01322,fa11482,never solved,ka01322
+N2941,,ka01523,fa11728,time clash,unclear / unclear time
+N2948,,b70952,bi02204,never solved,bi02204
+N2953,,kg00038,ai43097,different days,ok / one day early
+N2955,,kd00655,kc00597,class,L2 PCR (M)
+N2959,,kf00210,ka01944,never solved,ka01944
+N2962,,kb00847,ka01153,time clash,ok / unclear time
+N2965,,ke00026,ka01670,never solved,ka01670
+N2970,,kf00151,ai42737,never solved,ai42737
+N2983,,ac39772,ai40388,never solved,ac39772
+N2988,,rb15214,bi03829,different days,one day late / ok
+N3041,,rb16216,bi04752,never solved,bi04752
+N3045,,b73024,bi03888,never solved,bi03888
+N3051,,ka02429,ai43184,never solved,ka02429
+N3056,,kb01177,fa11634,date unclear,one day early / unclear
+N3062,,kd00518,fa11370,class,L F
+N3070,,kf00349,ka02116,never solved,ka02116
+N3104,,kf00328,ke00399,never solved,kf00328
+N3109,,mf40299,am28373,class,LG L
+N3110,,mf40296,am28372,class,LG L
+N3114,,ac40635,ai41534,never solved,ai41534
+N3126,,rb15753,bi04460,never solved,bi04460
+N3132,,mf40191,am28338,class,L2G L
+N3148,,ka02433,ai43187,never solved,ka02433
+N3154,,am27345,bi04702,never solved,bi04702
+N3163,,kd00819,fa11672,never solved,fa11672
+N3168,,rh13992,ai40371,never solved,ai40371
+N3170,,ac39162,ai39680,never solved,ai39680
+N3172,,rb16827,bi05331,never solved,bi05331
+N3188,,kf00190,ka01922,never solved,ka01922
+N3212,,kd00656,fa11522,time clash,ok / unclear time
+N3235,,am26727,bi04206,never solved,bi04206
+N3236,,mf40226,am28345,class,L2G L
+N3250,,ka01268,fa11428,never solved,ka01268
+N3268,,rh13160,ai39659,time clash,unclear time / ok
+N3273,,b71963,bi02941,never solved,bi02941
+N3285,,kd00750,kb01145,different days,one day early / ok
+N3287,,am25365,bi02547,time clash,unclear time / ok
+N3304,,ac39049,ai39558,never solved,ai39558
+N3308,,ac39733,ai40342,class,P L
+N3324,,rb15325,am26472,time clash,ok / unclear time
+N3345,,ac40591,ai41469,never solved,ai41469
+N3348,,ka01898,fa12113,never solved,ka01898
+N3367,,ac39452,ai40011,never solved,ai40011
+N3379,,ac39227,ai39754,never solved,ai39754
+N3385,,kd00287,kc00197,placeholder,
+N3387,,a24801,rb13613,time clash,unclear time / ok
+N3391,,b72737,bi03610,never solved,bi03610
+N3413,,ka01321,fa11481,never solved,ka01321
+N3421,,kc00641,fa11599,placeholder,
+N3424,,kd00752,kb01152,date unclear,unclear / ok
+N3441,,ka01333,fa11484,never solved,ka01333
+N3442,,rb16728,bi05242,never solved,bi05242
+N3444,,ac39680,ai40282,never solved,ai40282
+N3458,,ka02314,ai43101,never solved,ka02314
+N3460,,mf40650,am28534,class,L2G L
+N3461,,ac40683,ai41608,never solved,ai41608
+N3473,,ac40441,ai41264,never solved,ai41264
+N3475,,ac39758,ai40373,never solved,ai40373
+N3500,,mf37316,am26879,never solved,am26879
+N3506,,am27527,bi04860,time clash,unclear time / ok
+N3517,,kb01009,ka01303,different days,ok / one day late
+N3537,,kc00631,kb01123,never solved,kb01123
+N3549,,ka02468,ai43235,never solved,ai43235
+N3550,,ke00450,ka02144,never solved,ka02144
+N3557,,b74122,am27110,never solved,am27110
+N3571,,ac40557,ai41415,never solved,ai41415
+N3588,,kd00333,ai41994,never solved,ai41994
+N3591,,mf40601,am28509,class,L2G L
+N3594,,kf00335,ke00406,never solved,kf00335
+N3611,,kd00744,kc00673,date unclear,ok / unclear
+N3614,,ac40624,ai41523,never solved,ai41523
+N3630,,kf00250,ai42839,never solved,ai42839
+N3635,,a24633,ax04349,never solved,ax04349
+N3645,,b73476,bi04255,never solved,bi04255
+N3652,,ac40550,ai41407,never solved,ai41407
+N3656,,ac39877,ai40509,never solved,ai40509
+N3659,,kd00666,kc00603,class,PCR L
+N3702,,ke00109,ai42656,never solved,ke00109
+N3705,,ke00135,ka01777,never solved,ka01777
+N3716,,ac39830,ai40454,never solved,ai40454
+N3722,,b71809,bi02792,never solved,bi02792
+N3728,,ac40500,ai41339,never solved,ai41339
+N3734,,ac40321,ai41087,never solved,ai41087
+N3744,,ac38885,ai39367,never solved,ai39367
+N3780,,kd00679,ai42340,class,L2 PC
+N3794,,mf40224,am28344,class,L2G L
+N3798,,kb01728,ai42940,class,P P
+N3806,,b71513,bi02543,never solved,bi02543
+N3817,,ac39808,ai40427,never solved,ai40427
+N3819,,kf00338,ke00412,never solved,kf00338
+N3831,,kc00126,ai41880,never solved,ai41880
+N3835,,kf00110,ka01786,never solved,kf00110
+N3852,,kc00525,kb01002,never solved,kb01002
+N3880,,ka01314,fa11474,never solved,ka01314
+N3897,,kb01432,ai42689,never solved,ai42689
+N3901,,ka01264,fa11416,date unclear,unclear / ok
+N3947,,kc00127,ai41881,never solved,ai41881
+N3950,,b70592,bi01987,never solved,bi01987
+N3951,,b71106,bi02357,never solved,bi02357
+N3953,,kd00747,kc00677,date unclear,ok / unclear
+N3965,,mf40346,am28387,class,LG L
+N3969,,b70285,bi01899,never solved,bi01899
+N3975,,b73150,bi04008,never solved,bi04008
+N3983,,rb16892,bi05392,never solved,bi05392
+N3985,,am26359,bi03840,never solved,bi03840
+N4014,,b72913,bi03775,never solved,bi03775
+N4016,,ac39816,ai40439,never solved,ai40439
+N4023,,mf36143,am26110,class,P L
+N4047,,b70946,bi02198,never solved,bi02198
+N4067,,b71709,bi02702,never solved,bi02702
+N4088,,b72149,bi03127,never solved,bi03127
+N4094,,b72275,bi03244,never solved,bi03244
+N4095,,b72291,bi03260,never solved,bi03260
+N4112,,b72530,bi03424,never solved,b72530
+N4134,,b72798,bi03664,never solved,bi03664
+N4137,,b72817,bi03680,never solved,bi03680
+N4141,,b72860,bi03723,never solved,bi03723
+N4146,,b72933,bi03796,never solved,bi03796
+N4148,,b73016,bi03880,never solved,bi03880
+N4149,,b73047,bi03911,never solved,bi03911
+N4151,,b73067,bi03931,never solved,bi03931
+N4164,,b73554,bi04334,never solved,bi04334
+N4187,,ac39365,ai39915,never solved,ai39915
+N4191,,ka01335,fa11486,never solved,ka01335
+N4197,,b72780,bi03652,never solved,bi03652
+N4203,,kd00749,kc00679,date unclear,ok / unclear
+N4206,,kc00649,ai42387,never solved,ai42387
+N4207,,kh00152,ai43224,never solved,ai43224
+N4218,,kc00363,ai42109,never solved,ai42109
+N4219,,ka01256,fa11408,date unclear,unclear / ok
+N4220,,ac39396,ai39951,never solved,ai39951
+N4222,,kc00682,kb01153,never solved,kb01153
+N4232,,b72566,bi03460,never solved,bi03460
+N4236,,ka01296,fa11454,never solved,ka01296
+N4260,,b73158,bi04016,never solved,bi04016
+N4267,,rh14035,ai40435,never solved,ai40435
+N4290,,kd00642,kc00585,class,PCR2 PCR
+N4297,,am27577,bi04899,never solved,bi04899
+N4299,,a25802,rb15080,time clash,unclear time / ok
+N4324,,kd00677,ai42335,time clash,unclear time / ok
+N4331,,kc00635,ai42386,never solved,ai42386
+N4357,,mf35545,bi02896,never solved,bi02896
+N4363,,rh14249,ai40877,never solved,ai40877
+N4370,,mf38859,am27880,class,LG L
+N4387,,mf37344,bi04432,never solved,bi04432
+N4390,,b71874,bi02852,never solved,bi02852
+N4406,,rb16237,bi04773,never solved,bi04773
+N4407,,kd00755,kb01155,date unclear,unclear / ok
+N4409,,ac40283,ai41045,never solved,ai41045
+N4415,,a26384,am26981,class,L1G L
+N4429,,kd00519,fa11371,class,L F
+N4454,,ac39273,ai39807,never solved,ai39807
+N4458,,ka01976,fa12195,time clash,ok / unclear time
+N4461,,mf39650,bi05446,class,LG L
+N4469,,ac39384,ai39938,time clash,ok / unclear time
+N4472,,mf35773,bi03131,never solved,bi03131
+N4474,,mc37453,ac42466,time clash,unclear time / ok
+N4484,,b72855,bi03718,never solved,bi03718
+N4487,,am24670,bi02015,never solved,bi02015
+N4490,,ke00382,fa12296,class,L P
+N4491,,b70663,bi02022,never solved,bi02022
+N4497,,mf35145,am25325,never solved,am25325
+N4509,,j01523,ac40252,date unclear,not tested / ok
+N4518,,rh13177,ai39678,never solved,ai39678
+N4520,,kd00670,kc00605,class,PCR L
+N4521,,ac39133,ai39644,never solved,ai39644
+N4525,,ka01278,fa11432,never solved,ka01278
+N4527,,b72794,bi03660,never solved,bi03660
+N4558,,rb15309,bi03954,never solved,bi03954
+N4562,,ac39277,ai39811,never solved,ai39811
+N4563,,am27978,bi05221,never solved,bi05221
+N4569,,ax04818,pz00082,never solved,pz00082
+N4574,,ac39559,ai40134,never solved,ai40134
+N4583,,kd00753,kc00683,date unclear,unclear / ok
+N4594,,ac39561,ai40136,never solved,ai40136
+N4597,,j02444,ac40839,date unclear,not tested / ok
+N4598,,mf35895,bi03247,never solved,bi03247
+N4602,,b71081,bi02332,never solved,bi02332
+N4603,,ac38884,ai39366,never solved,ai39366
+N4620,,mf40614,am28515,class,L2G L
+N4621,,kd00759,kc00686,date unclear,unclear / one day early
+N4640,,ac40165,ai40900,never solved,ai40900
+N4643,,b71641,bi02648,class,D L
+N4662,,kf00350,ai42936,never solved,ai42936
+N4666,,ka01352,fa11523,never solved,ka01352
+N4683,,ac40320,ai41086,time clash,ok / unclear time
+N4686,,ax04732,pz00028,never solved,ax04732
+N4694,,ac40409,ai41214,never solved,ai41214
+N4700,,ac39723,ai40328,never solved,ai40328
+N4704,,kd00748,kc00678,date unclear,ok / unclear
+N4707,,kd00743,kc00672,date unclear,ok / unclear
+N4708,,kd00337,ai41998,never solved,ai41998
+N4717,,ac40648,ai41554,never solved,ai41554
+N4729,,rh14477,ai41586,never solved,ai41586
+N4736,,b72838,bi03701,never solved,bi03701
+N4742,,am26249,bi03674,never solved,bi03674
+N4761,,kh00062,ai43128,never solved,ai43128
+N4765,,ac40435,ai41255,never solved,ai41255
+N4771,,b75819,bi05397,never solved,bi05397
+N4781,,rh14284,ai40990,never solved,ai40990
+N4783,,j04040,ac42381,date unclear,not tested / ok
+N4785,,kb00848,ka01154,time clash,ok / unclear time
+N4801,,kf00337,ai42923,never solved,kf00337
+N4816,,kd00306,ai41965,never solved,ai41965
+N4824,,b70962,bi02214,never solved,bi02214
+N4835,,kd00756,kb01157,never solved,kb01157
+N4850,,am24978,bi02331,never solved,bi02331
+N4855,,kf00203,ai42790,never solved,kf00203 ai42790
+N4856,,kd00616,fa11485,date unclear,unclear / ok
+N4861,,am25186,bi02462,never solved,bi02462
+N4870,,mf35724,bi03075,never solved,bi03075
+N4872,,a26240,bi04339,class,L1G L
+N4885,,ke00465,ka02164,never solved,ka02164
+N4887,,ac40382,ai41172,never solved,ai41172
+N4890,,rh14019,ai40415,never solved,ai40415
+N4895,,kc00178,ai41933,never solved,ai41933
+N4897,,ka01269,fa11429,date unclear,unclear / ok
+N4911,,kc00181,ai41936,never solved,ai41936
+N4917,,ac40164,ai40899,never solved,ai40899
+N4930,,ac39213,ai39734,never solved,ai39734
+N4931,,ke00436,ka02127,never solved,ka02127
+N4940,,rb15940,am27139,never solved,am27139
+N4941,,kb01740,ai42949,never solved,kb01740
+N4942,,kc00370,ai42116,never solved,ai42116
+N4957,,rh14290,ai41023,never solved,ai41023
+N4970,,rh13968,ai40338,never solved,ai40338
+N4971,,kc00049,ai41734,class,L Mi
+N4981,,kc00048,ai41733,class,L Mi
+N4984,,am24431,bi01854,never solved,bi01854
+N4988,,ax04777,pz00056,never solved,ax04777
+N4992,,mf40249,am28358,never solved,am28358
+N4996,,kd00758,kb01159,never solved,kb01159
+N4999,,rh13829,ai40116,class,S L
+N5003,,ka01251,fa11412,never solved,ka01251 fa11412
+N5011,,kd00751,kb01151,date unclear,unclear / ok
+N5013,,mf40596,am28506,class,L2G L
+N5015,,ac39902,kb03005,date unclear,ok / unclear
+N5016,,am28502,pz00126,never solved,pz00126
+N5026,,ka01323,fa11483,never solved,ka01323
+N5051,,mf34664,bi02354,never solved,bi02354
+N5056,,kd00314,ai41972,never solved,ai41972
+N5063,,ax04738,pz00034,never solved,ax04738
+N5070,,b75344,bi05175,never solved,bi05175
+N5076,,mf39020,am27927,class,LG L
+N5081,,ac40031,ai40724,never solved,ai40724
+N5088,,mf35054,am25250,never solved,am25250
+N5092,,kb01788,fa12391,never solved,kb01788
+N5106,,ac40200,ai40945,never solved,ai40945
+N5117,,rb16587,bi05107,never solved,bi05107
+N5121,,rb16621,bi05141,never solved,bi05141
+N5129,,ac39022,ai39531,never solved,ai39531
+N5132,,ac40289,ai41054,never solved,ai41054
+N5136,,kc00043,ai41729,class,L Mi
+N5140,,kc00045,ai41731,class,L Mi
+N5142,,ac40501,ai41340,never solved,ai41340
+N5145,,rb16372,bi04898,never solved,bi04898
+N5149,,ax04734,pz00030,never solved,ax04734
+N5154,,kc00042,ai41728,class,L Mi
+N5161,,a25110,am25066,never solved,a25110
+N5163,,kc00046,ai41732,class,L Mi
+N5170,,a25457,bi02927,never solved,bi02927
+N5178,,ac38937,ai39428,never solved,ai39428
+N5182,,ac39366,ai39916,never solved,ai39916
+N5184,,a25589,bi03233,class,L1G L
+N5188,,rb16968,bi05461,never solved,bi05461
+N5195,,j01315,ai40746,date unclear,not tested / ok
+N5241,,kb00791,ai42058,never solved,kb00791
+N5246,,ac39002,ai39505,never solved,ai39505
+N5251,,ac39676,ai40276,never solved,ai40276
+N5260,,b75769,bi05377,never solved,bi05377
+N5262,,mf40612,am28513,class,L2G L
+N5266,,ac40233,ai40979,never solved,ai40979
+N5275,,ac39728,ai40335,class,P L
+N5276,,mc36044,ac40750,never solved,ac40750
+N5279,,ac40128,ai40854,never solved,ai40854
+N5282,,ac39166,ai39685,never solved,ai39685
+N5285,,ke00139,ka01781,never solved,ka01781
+N5297,,a26252,bi04361,class,L1G L
+N5305,,mf38750,am27788,never solved,am27788
+N5307,,kg00114,ka02368,placeholder,
+N5310,,mf40600,am28508,class,L2G L
+N5313,,kf00365,ka02134,never solved,ka02134
+N5316,,kb01087,ai42349,never solved,kb01087
+N5317,,a26253,bi04369,class,L1G L
+N5319,,mf40643,am28530,class,LG L
+N5328,,ac40706,ai41642,never solved,ai41642
+N5342,,kd00635,fa11504,class,L2 PCR
+N5344,,ir08951,ai40383,never solved,ai40383
+N5346,,ac40655,ai41565,never solved,ai41565
+N5347,,a26123,rb15544,class,L1G L
+N5358,,a26181,bi04228,class,L1G L
+N5366,,rh14197,ai40719,never solved,ai40719
+N5370,,ir07885,ai39676,never solved,ai39676
+N5376,,j01193,kb00059,date unclear,not tested / ok
+N5387,,j00354,ai39601,date unclear,not tested / ok
+N5388,,mf38866,rb16626,class,L2G L
+N5392,,kg00090,ka02345,placeholder,
+N5393,,ke00140,ka01782,never solved,ka01782
+N5400,,kg00134,ka02392,placeholder,
+N5406,,mf40595,am28505,class,L2G L
+N5413,,j01293,ai40709,date unclear,not tested / ok
+N5415,,j01160,kb00029,date unclear,not tested / ok
+N5419,,am28497,pz00122,never solved,pz00122
+N5422,,ac39666,ai40267,never solved,ai40267
+N5427,,ac39610,ai40200,never solved,ai40200
+N5435,,ac39522,ai40086,never solved,ai40086
+N5452,,ir08953,ai40384,never solved,ai40384
+N5458,,mf33756,bi01870,never solved,bi01870
+N5459,,mf40592,pz00124,class,L2G L2
+N5460,,a26462,am27033,class,LG L
+N5463,,mf39666,bi05454,class,L2G L
+N5464,,mc34207,ai39736,never solved,ai39736
+N5466,,j00487,ai39701,date unclear,not tested / ok

@@ -1,0 +1,12 @@
+THE RULE FOR THE VIEWERS (fixed before the practice and before the search; the same text for both)
+
+You see small pictures of single spots on old photographic plates. Each picture shows one plate only. You do not know which pictures belong together, which are real and which are planted or chance. Somebody else looks at the other half. Do not talk to that person or read anything of theirs.
+
+One question for every picture: IS THERE ONE COMPACT SPOT IN THE MIDDLE, LIKE THE IMAGE OF A STAR?
+
+yes  one spot, its middle near the middle of the picture (within a third of the way to the grey edge), brightest inside and fading to all sides. It may be round or a little long (up to about 2 to 1, smooth and without corners). It may be faint, if you would still point to it without being told.
+no   a line or scratch; a sharp corner, hook, ring or jagged edge; two or more spots of like brightness; a cloud that fills the picture; only noise; a spot clearly off the middle.
+If you are not sure: no.
+
+WHAT TO DO
+The pictures are on the sheets sheet_01.png, sheet_02.png ... with their number in the corner (the same pictures are in the folder 'pictures', one file each, if you want to see one larger). Look at the sheets yourself, with your eyes; do not write a program that judges the pictures or measures them. In answers.csv write yes or no after every number. Read nothing outside this folder. Go through them once, in order. Do not go back. Some pictures come twice. Do not try to make your answers fit a number.

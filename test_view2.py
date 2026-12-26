@@ -1,0 +1,22 @@
+"""test_view2.py : the second viewing list. Eight copies of seen pairs, without network (lookups answer 'nothing there'). Two spots of chance matches of the main viewing must come again for every hidden one (or all there are), and nothing in the folder may tell them apart (names, times, sizes of the pictures)."""
+import os,sys,tempfile,shutil,json,numpy as np
+if len(sys.argv)>2: sys.argv=['later.py',*sys.argv[1:3]]; exec(compile(open('later.py').read(),'later.py','exec'),dict(__name__='__main__',__file__=os.path.abspath('later.py'))); sys.exit()
+if len(sys.argv)>1:
+    s=open('later.py').read(); a="if step=='copies':"; assert s.count(a)==1; s=s.replace(a,"def lookups(sets,CH):\n    for p,q,M in sets:\n        for m in M: m[4]='' if m[4] in(None,'?') else m[4]\n    return 0\n"+a); sys.argv=['later.py',sys.argv[1],'copies']; exec(compile(s,'later.py','exec'),dict(__name__='__main__',__file__=os.path.abspath('later.py'))); sys.exit()
+import subprocess,seal; C=os.path.dirname(os.path.abspath(__file__))+'/'; D=tempfile.mkdtemp(dir='/dev/shm')+'/'
+try:
+    os.makedirs(D+'c'); [os.symlink(C+f,D+'c/'+f) for f in os.listdir(C) if f not in('later.py','copies.csv','__pycache__')]; shutil.copy(C+'later.py',D+'c'); shutil.copy(C+'practice_copies.csv',D+'c/copies.csv'); shutil.copytree(C+'saved_llw3',D+'h'); shutil.copytree(C+'practice6_keys',D+'k'); [os.remove(D+x) for x in('h/copies.bin','k/hidden/planted.enc','k/view2.bin') if os.path.exists(D+x)]
+    import csv,hashlib; E={**os.environ,'HP_HOME':D+'h/','HP_KEYS':D+'k','HP_COPIES':os.path.abspath(C+'../code/practice6/copies')}; yes=lambda x,t: int(hashlib.sha256(repr((x[0].split('/')[-1],int(x[1]))).encode()).hexdigest()[:8],16)/2**32<t
+    def step(*a,ok=True):
+        r=subprocess.run([sys.executable,'-B','test_view2.py','viewer_pairs.csv',*a],cwd=D+'c',capture_output=True,text=True,env=E); assert (not r.returncode)==ok,(r.stdout+r.stderr)[-900:]; return r.stdout
+    def fill(folder,t):
+        K=seal.get(D+f'k/{folder}.bin',seal.key(D+'k','view.key'))['key']; csv.writer(open(D+f'h/{folder}/answers.csv','w'),lineterminator='\n').writerows([('image','answer')]+[(n,'yes' if yes(x,t) else 'no') for n,x in sorted(K.items())])
+    os.remove(D+'h/used.bin'); step('view'); fill('view',.3)
+    lst=next(f for f in('viewer_pairs.csv',) if os.path.exists(C+f)); r=subprocess.run([sys.executable,'-B','test_view2.py',lst],cwd=D+'c',capture_output=True,text=True,env={**os.environ,'HP_HOME':D+'h/','HP_KEYS':D+'k','HP_COPIES':os.path.abspath(C+'../code/practice6/copies')}); print((r.stdout+r.stderr)[-600:]); assert not r.returncode
+    Z=seal.get(D+'k/view2.bin',seal.key(D+'k','view.key')); K=Z['key']; fl=set(Z['fill']); src=set(K.values()); hid={x for x in src if '/' in x[0] and x not in fl}; old={x for x in src if '/' not in x[0] and x not in fl}; print('spots: hidden or in a copy',len(hid),', chance matches shown again',len(old),', ordinary',len(fl)); N=seal.get(D+'h/nights.bin',seal.key(D+'k','result.key')); have={(o[h],m[i]) for o in N.values() for m in o['shift'] if m[3] in('NEVER','ONCE','open') and m[4]=='' for h,i in(('A',1),('B',2))}; print('chance matches of these 9 pairs: spots',len(have),'(the real run has thousands)'); assert len(old)>=min(2*len(hid),len(have))
+    f=[os.path.join(a,x) for a,_,z in os.walk(D+'h/view2') for x in z if x.endswith('.png')]; assert len({os.stat(x).st_mtime for x in f})==1 and len({len(os.path.basename(x)) for x in f})==1; print('pictures',len(f),': same time stamp and name length')
+    kr=seal.key(D+'k','result.key'); O=seal.get(D+'h/copies.bin',kr); [o.update(own=[m[1] for m in o['real'] if m[3]!='ONCE']) for o in O.values()]; seal.put(O,D+'h/copies.bin',kr); hk=seal.key(D+'k/hidden','hide.key'); P=seal.get(D+'k/hidden/plan.enc',hk); [p.setdefault('pi',.1) for p in P.values()]; [x.setdefault(y,1.) for p in P.values() for x in p['flashes'] for y in 'qd']; seal.put(P,D+'k/hidden/plan.enc',hk)          # what copies2 writes before it asks the archive
+    for t in(.3,.8):
+        fill('view2',t); [os.remove(D+x) for x in('h/view2/answers_sha256.txt','h/tally2.bin') if os.path.exists(D+x)]; o=step('tally2'); print('answers as in the main viewing:' if t==.3 else 'much kinder answers:',[l for l in o.splitlines() if 'KIND' in l][0]); k=seal.get(D+'h/tally2.bin',seal.key(D+'k','result.key'))['kind'][0]; assert (k==1 or t>.3) and (t<.5 or k>1.5)
+    print('ALL OK')
+finally: shutil.rmtree(D)

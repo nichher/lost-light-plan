@@ -1,0 +1,4 @@
+FRESH TEST of DATE_RULE_v2.txt (sha 05339e45...), fixed before any of its pictures (25 Dec 2026).
+Plates: freshlist.csv, 38 unclosed New Mexico plates not looked at before, not from a night-segment looked at before, one per segment, order by SHA-256('fresh test of date rule v2|ID'): all there are of 'early' (13) with a body V<10.6 in the field, 14 of 'ok' (V<9.4), 8 'unclear time'. No 'late' plate offers a body, so 'late' stays untested.
+Decision by program (code/fresh.py), not by eye: full scan, position from the plate's own stars; a spot not in the Tycho list (B<12, 45"), 1/4 to 8 times as strong as listed stars of the body's brightness, within 90" (150" and no upper limit for V<4) of exactly ONE of the three JPL places (recorded day -1, 0, +1), all three on the piece, chance of a random place having such a spot under 10%, at least 5 stars in the local fit. Otherwise 'undecided'.
+Rule right: early = day after, ok and unclear time = recorded day.

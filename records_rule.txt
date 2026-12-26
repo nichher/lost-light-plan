@@ -1,0 +1,21 @@
+struck, by reason: all 5,466 {'different days': 7, 'stays': 4688, 'never solved': 566, 'class': 84, 'placeholder': 18, 'date unclear': 50, 'time clash': 53}; old 2,100 {'stays': 1735, 'time clash': 30, 'never solved': 285, 'class': 16, 'date unclear': 23, 'placeholder': 8, 'different days': 3}; old first 600 {'stays': 467, 'time clash': 9, 'never solved': 109, 'class': 6, 'date unclear': 6, 'placeholder': 2, 'different days': 1}
+pairs that moved up from the reserve: 365, the last one was number 2523 of plan_pairs.csv; left in reserve 2588
+new first 600: 467 of the old first 600
+stay although the day may be wrong: {'both one day early': 8, 'same step back': 8}
+plates of the new list without a class 44, with a class that nobody explains {}
+verdict of the plate check -> here: one-sided: NOT simultaneous: {'different days': 7, 'never solved': 4}; both fine: {'stays': 4652, 'never solved': 518, 'class': 81}; unclear, same side (probably simultaneous, day unsure): {'stays': 18, 'never solved': 3}; unclear: time clash within camera: {'never solved': 12, 'class': 2, 'time clash': 53}; unclear: {'never solved': 26, 'date unclear': 50, 'class': 1}; placeholder time: {'placeholder': 17}; both wrong the same way: {'stays': 18, 'never solved': 3}; impossible time: {'placeholder': 1}
+05339e4558a1877011a16754210ea72422973391a9a04c7524fce865c3568840  records/DATE_RULE_v2.txt
+57ecf1d40f89d9ae0ce28a04ad7616193ce1b5d68a26b7a1ae6ec480b281f22c  records/dates_v2.py
+269d3fc0e76b1e1338bc0f8f9310adfe9fdc84d77d0d005be6fa731c6839da79  records/pairs_dates_v2.py
+d883bca36013ef1c4e24d2c350ae06f89da81b0373d2b2f2b58662b2c82e54da  records/harvard_class.json
+0dddc03e7ad46a46f2871d8bdcc6d8b4390113dcd7a5d4579eee573b8ba2e1ef  records/dates_all_v2.csv.gz
+20d30dc9da6aaee1a337f209bbb29cb48cf07bc7d5a1221170379ba54b74d64d  records/dates_plates_v2.csv
+8d4cecd451ca5f294cc86cb38d0fb7433dd749bdf9ec617f3036bd129c063976  records/dates_pairs_v2.csv
+015c3af16072f2a367da256566379743194a3b86b541504bc23c1c5af6d56f2a  records_rule.py
+6c0d75f5e50242352951c28fb9099173df9dd56d8348608d6713a3126d5317a6  plan_pairs.csv
+342956215a15b57a95f896c16f0970e6d453f79a197ccdcc78d9f5508c6c8280  run_order_v61.csv
+1cbc3d7d49e19726b1952c83f971d9926bc0b6992aae492480bf6f846eb1e7db  struck.csv
+473538a9dc639a46d87ace2398e1faf1610db729a25fb578496750231714cbce  stays_doubt.csv
+90a5922077526fafe2581867452d17b9ec7639179b251349f177237854951278  run_order.csv
+9dcd06e048c5f40c5ae83876834bb401c63578117854240538e282664e8da93d  reserve_order.csv
+abc9a6fc605ca45add9ab590336b203710fb327db95b5f56cbeaeb1ce57a00af  closed_plates.txt
