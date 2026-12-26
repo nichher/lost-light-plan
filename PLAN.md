@@ -111,3 +111,7 @@ Every pair shares at least 30 minutes of exposure (the middle pair: 61 minutes).
 **No outside check yet.** Nobody outside the team has checked the rules or the code. We ask reviewers to attack them.
 
 **What happens next.** Rules may change only until the sample's checksum is registered with the contest. Each change is posted with date and reason. At registration everything freezes, including the hash of the secret seed and the dates. Before that, no plate on the list is opened or downloaded.
+
+**A question to the organisers.** How do we register the sample's checksum, and may we do so as soon as the reviewers have commented? We would like to start the day after.
+
+**Full rules, list of pairs and programs:** https://github.com/nichher/lost-light-plan (SHA-256 of `RULES_v6.4.md`: `5f5c7ebb2d5f4cac3ec0eeda6bc69d263e26dae321ad412f4137086c549d26c1`)
