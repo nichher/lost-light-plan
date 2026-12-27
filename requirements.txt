@@ -1,4 +1,4 @@
-numpy>=2.3
+numpy==2.4.6
 scipy
 astropy
 astropy-healpix
@@ -6,3 +6,4 @@ pandas
 sep
 pillow
 cryptography
+py_ecc==8.0.0

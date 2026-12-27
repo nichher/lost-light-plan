@@ -1,0 +1,45 @@
+Form of the freeze entry (rules, part 9). Nothing in it is filled in yet. The entry is posted as a comment under the plan. `hide.py post` and `freeze.py make --final` print the lines that a program can know.
+
+In words, above the block: the plan is frozen; what changed since the last version; no scan or picture of a plate of the list was asked for; the two exceptions (brightness lists of two stars, small squares in early practice).
+
+BEGIN LOST LIGHT VALUES
+rules_sha256 = 
+plan_sha256 = 
+disclosure_sha256 = 
+run_order_sha256 = 
+code_sha256 = 
+gate_sha256 = 
+gate_command = python3 gate_run.py contest CODE OUT TMP T186
+run_command = python3 run.py run_order.csv OUT TMP --laptop
+repository = https://github.com/nichher/lost-light-plan
+commit = 
+registration = 
+registration_time_utc = 
+last_change_utc = 
+secret_hash = 
+secret_made_with = python3 hide.py commit SEEDFILE
+chain_hash = 52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971
+public_key = 
+numpy = 2.4.6
+run_start_utc = 
+main_round = 
+main_time_utc = 
+fallback_round = 
+fallback_time_utc = 
+shares = Harvard 0.0075; 0.0025 not used by anybody; Heidelberg A and B a limit only and not part of this plan
+END LOST LIGHT VALUES
+
+Under the block, NOT in the entry itself but added by the person who saves a copy of it for the programs (file POSTED):
+entry_url = 
+entry_time_utc = 
+copied_by = 
+
+Form of the answers entry (rules, part 6, step 2):
+
+BEGIN LOST LIGHT VALUES (this line without these words)
+answers_sha256 = 
+basis_sha256 = 
+zones_sha256 = 
+END LOST LIGHT VALUES (this line without these words)
+
+Dates: YYYY-MM-DDThh:mm:ssZ; run_start_utc: YYYY-MM-DD.

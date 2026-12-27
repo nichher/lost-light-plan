@@ -3,11 +3,11 @@
 - On arrival: size as announced, SHA-256 written to arrivals.csv (Harvard gives no checksum to compare with), file must open as FITS. A broken file is fetched again at most twice; then the pair counts as failed.
 - Lost line, sleeping computer, server errors: wait 1, 2, 5, 10, 30 minutes and try again without end; never a failure of the pair. 429: polite.py. After repeated 429 everything stops (exit 75).
 - State is only on disk: results, failed.txt, plates. Start again with the same line after any stop. A second copy refuses to start.
-- Pairs start in list order; N counts only the unbroken row from the first pair on (later.py fixn). No new pair starts after the last search day (RUNSTART). Prints and logs only time, pair, seconds, bytes, kind of error.
-- `--laptop`: temperature, mains power and clock are read without a break (heat.Watch, a new number about every 2 seconds) and looked at every 3 seconds. At 90 degrees C or more all searches are frozen where they stand and no new pair starts; below 83 they go on (settings.py: HOT, COOL; or --hot DEGREES).
+- Pairs start in list order; N counts only the unbroken row from the first pair on (later.py fixn). No new pair starts after the last search day; the run start is read from the freeze entry (guard.py). Prints and logs only time, pair, seconds, bytes, kind of error.
+- `--laptop`: temperature, mains power and clock are read without a break (heat.Watch, a new number about every 2 seconds) and looked at every 3 seconds. At settings.HOT degrees C (104) or more all searches are frozen where they stand and no new pair starts; below 83 they go on (settings.py: HOT, COOL).
   The same on battery, without a fresh answer for 15 seconds, or if three looks in a row show a clock below half of the nominal one. The download goes on, except on battery. Every pause is written to pauses.log. A frozen search breaks no time limit: it has none, and it asks nobody (all star lists are fetched before the run, prefetch.py and gaiadeep.py).
   One search uses one thread. --workers 4 is enough: the line is slower than four searches. At most 6.
-LAPTOP START, once: its Python 3.14 cannot build the package 'sep'. So:  uv venv --python 3.12 ~/ll && uv pip install --python ~/ll/bin/python -r requirements.txt   and start everything with ~/ll/bin/python (PY=~/ll/bin/python for run.sh). Then:  RUNSTART=YYYY-MM-DD ~/ll/bin/python run.py run_order.csv OUT TMP --laptop
+LAPTOP START, once: its Python 3.14 cannot build the package 'sep'. So:  uv venv --python 3.12 ~/ll && uv pip install --python ~/ll/bin/python -r requirements.txt   and start everything with ~/ll/bin/python (PY=~/ll/bin/python for run.sh). Then:  ~/ll/bin/python run.py run_order.csv OUT TMP --laptop
 - When the goal is reached the list is at its end: N never grows beyond it.
 The list of the plan needs the file POSTED (guard.py): before that, not one plate is fetched."""
 import sys,os,csv,json,time,threading,subprocess,hashlib,fcntl,calendar,urllib.error
@@ -133,17 +133,16 @@ class Run:
             n+=1
         return n
 if __name__=='__main__':
-    import argparse; q=argparse.ArgumentParser(); q.add_argument('list'); q.add_argument('out'); q.add_argument('tmp'); q.add_argument('--workers',type=int,default=4); q.add_argument('--buffer',type=float,default=80.); q.add_argument('--laptop',action='store_true'); q.add_argument('--hot',type=int,default=0); q=q.parse_args(); q.workers=min(q.workers,6); a=(q.list,q.out,q.tmp); w,g=q.workers,q.buffer; listf,out,tmp=os.path.abspath(a[0]),os.path.abspath(a[1])+'/',os.path.abspath(a[2])+'/'; os.makedirs(out,exist_ok=True); os.makedirs(tmp,exist_ok=True)
+    import argparse; q=argparse.ArgumentParser(); q.add_argument('list'); q.add_argument('out'); q.add_argument('tmp'); q.add_argument('--workers',type=int,default=4); q.add_argument('--buffer',type=float,default=80.); q.add_argument('--laptop',action='store_true'); q=q.parse_args(); q.workers=min(q.workers,6); a=(q.list,q.out,q.tmp); w,g=q.workers,q.buffer; listf,out,tmp=os.path.abspath(a[0]),os.path.abspath(a[1])+'/',os.path.abspath(a[2])+'/'; os.makedirs(out,exist_ok=True); os.makedirs(tmp,exist_ok=True)
     lk=open(out+'run.lock','w')
     try: fcntl.flock(lk,fcntl.LOCK_EX|fcntl.LOCK_NB)
     except OSError: sys.exit('a run is already going in this folder')
     os.environ.update(HP_HOME=out,HP_TMP=tmp,HP_LOCK=out+'dl.lock'); os.environ.setdefault('HP_GAIA',out+'gaia'); os.environ.setdefault('HP_KEYS',os.path.expanduser('~/.lostlight')); end=float('inf'); import guard,settings,shutil
     if any(r[p] in guard.CLOSED for r in csv.DictReader(open(listf)) for p in('A','B')):
-        if not guard.posted(): sys.exit('the plan is not posted: nothing is fetched')
-        if not os.environ.get('RUNSTART'): sys.exit('set RUNSTART=YYYY-MM-DD, the day the run starts')
-        end=calendar.timegm(time.strptime(os.environ['RUNSTART'],'%Y-%m-%d'))+(settings.LASTDAY+1)*86400
+        if not guard.posted(): sys.exit('nothing is fetched. '+guard.why())
+        end=calendar.timegm(time.strptime(guard.start(),'%Y-%m-%d'))+(settings.LASTDAY+1)*86400
     shutil.copy(HERE+'ngc_s.csv',out); import heat; WA=heat.Watch() if q.laptop else None
     for _ in range(60):          # the first answer takes a few seconds
         if WA is None or WA.now()[0] is not None: break
         time.sleep(1)
-    R=Run(listf,out,tmp,w,g,end,heat=WA.now if WA else None,hot=q.hot or settings.HOT,cool=min(settings.COOL,(q.hot or 999)-5),slow=settings.SLOW,looks=3); n=R.go(); WA and WA.stop(); print(f'stopped: {R.stop}. Pairs tried in unbroken order: {n} of {len(R.L)}'); sys.exit(75 if 'quiet' in R.stop else 0)
+    R=Run(listf,out,tmp,w,g,end,heat=WA.now if WA else None,hot=settings.HOT,cool=settings.COOL,slow=settings.SLOW,looks=3); n=R.go(); WA and WA.stop(); print(f'stopped: {R.stop}. Pairs tried in unbroken order: {n} of {len(R.L)}'); sys.exit(75 if 'quiet' in R.stop else 0)

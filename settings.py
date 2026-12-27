@@ -4,7 +4,7 @@ GOAL,BASE=2100,600; LASTDAY=14          # days after the start of the run: no ne
 ALPHA=.0075          # Harvard's share of the 0.01: 0.005 + 0.0025 of Heidelberg B, which can only give a limit
 MAXIMG=20000          # most pictures (true and shifted matches together) for which all 999 shifts are used; otherwise the first 599
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'
-HOT,COOL,SLOW=90,83,50          # laptop: a real ceiling (decision of 25 December). Without one, 4 searches hold the chip at its own limit of 99 to 100 degrees. All searches stop at HOT and go on below COOL; also if the clock falls under SLOW % of the nominal one, three looks in a row
+HOT,COOL,SLOW=104,83,50          # laptop: no ceiling of our own below the limit of the chip (99 to 100 degrees), decision of 26 December; 104 only stops a fault. The number stands HERE and not in a command line, so CODE_SHA256 and the gate cover it. All searches stop at HOT and go on below COOL; also if the clock falls under SLOW % of the nominal one, three looks in a row
 def pairs():
     """the list of the plan, in search order (run_order.py)"""
     return list(csv.DictReader(open(HERE+'run_order.csv')))

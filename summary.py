@@ -68,12 +68,12 @@ if AS_:
     if f: print('   middle distance %.1f arcsec, middle clock error %.0f minutes, middle brightness difference %.1f'%tuple(np.median([[k['hit'][i] for k in f],],axis=1)[0] for i in range(3)))
     if '-v' in sys.argv: [print('   ',k['n'],k['name'],round(k['G'],1),'limit',round(R[k['n']]['lim'],1),'expect',round(k['expect'],2),k['hit']) for k in a]
 if T:
-    n=list(T); twin=twins.same_object([(k,T[k]['jd'],T[k]['q'],T[k]['place']) for k in n if T[k]['never']]); x0=np.array([bool(T[k]['never']) and k not in twin for k in n],int); N=int(x0.sum()); once=int(sum(bool(T[k]['once']) and not T[k]['never'] for k in n)); TK=np.zeros(NSH+1,int); AL=TK.copy(); W=np.array([T[k]['W'] for k in n]); used=T0['used']; h=np.array([sum(j<=used for j in T[k]['shift']) for k in n])
+    n=list(T); sv=[(k,T[k]['jd'],T[k]['q'],T[k]['place']) for k in n if T[k]['never']]; twin,rep=twins.same_object(sv),twins.repeats(sv); x0=np.array([bool(T[k]['never']) and k not in twin for k in n],int); N=int(x0.sum()); once=int(sum(bool(T[k]['once']) and not T[k]['never'] for k in n)); TK=np.zeros(NSH+1,int); AL=TK.copy(); W=np.array([T[k]['W'] for k in n]); used=T0['used']; h=np.array([sum(j<=used for j in T[k]['shift']) for k in n])
     for k in n: TK[T[k]['shift']]+=1; AL[T[k]['alive']]+=1
     TK=TK[1:used+1]; pr,pw=stats.p_rank(x0,TK,W),stats.p_weight(x0,h,W,used); p1=max(pr,pw); X=g('extra'); import jackets; JK=jackets.read(H); JS={(k,e['a'],e['b']):jackets.state(JK,k,e) for k,v in (X or {}).items() for e in v if not(e['leaves'] or e['few'] or e['other'])}; import tails; TL=tails.read(H); TS={(k,e['a'],e['b']):tails.state(TL,k,e) for k,v in (X or {}).items() for e in v if JS.get((k,e['a'],e['b']))==''}; wait='not read' in JS.values(); waitT='not read' in TS.values(); TN=open(os.path.dirname(os.path.abspath(__file__))+'/tail_number.txt').read().strip()=='yes'
     for k,v in (X or {}).items():
         for e in v: e['jacket']=JS.get((k,e['a'],e['b']),''); e['tail']=TS.get((k,e['a'],e['b']),''); e['other']=e['other'] or e['jacket'] not in('','not read') or e['tail'] not in('','not read')
-    x1=np.array([any(not any(e['a']==m[0] and e['b']==m[1] and (e['leaves'] or e['few'] or e['other']) for e in (X or {}).get(k,[])) for m in T[k]['never']) and k not in twin for k in n],int); N1=int(x1.sum()); p1=stats.after_extra(x0,x1,h,W,TK) if N else p1; y,s=np.sum([T[k]['viewed'] for k in n],axis=0)
+    x1=np.array([any((k,i) not in rep and not any(e['a']==m[0] and e['b']==m[1] and (e['leaves'] or e['few'] or e['other']) for e in (X or {}).get(k,[])) for i,m in enumerate(T[k]['never'])) for k in n],int); N1=int(x1.sum()); p1=stats.after_extra(x0,x1,h,W,TK) if N else p1; y,s=np.sum([T[k]['viewed'] for k in n],axis=0)
     print(f"\nMAIN COUNT: NEVER = {N} pairs (no other night shows it), ONCE = {once} pairs (exactly one night shows it), difference {N-once}; undecided for lack of nights {sum(T[k]['undecided']>0 for k in n)}; pairs that only repeat an object of another pair, counted in the limit alone: {len(twin)}")
     print(f"  expected from chance: {float((h*W).sum()/used):.3f} pairs, corrected with W; all shifted matches that passed the viewers count as hits, W not below 1 (before eyes and archive nights: {AL[1:used+1].mean():.3f} per shift, largest {AL[1:used+1].max()}; the viewer kept {y} of {s} shifted matches)")
     print('  taken out as second images of a bright star (true, shifted):',*np.sum([o.get('second',[0,0]) for o in O.values()],axis=0) if O else '')
@@ -84,6 +84,11 @@ if T:
     for k in n:
         for w in('never','once'):
             for m in T[k][w]: r=info[k]; q=seal.get(H+f'plates/{r.A}.bin',KR); print('  survivor',w.upper(),k,r.A,r.B,r.site1,'/',r.site2,'place',*np.round(inv(q['u'][m[0]]),4),'magnitude',round(float(q['G'][m[0]]),1),'nights',m[2:])
+    if any(T[k]['never'] for k in n):          # rules, part 2 point 3 and part 8: said with every survivor, never left out
+        import csv; f=os.path.dirname(os.path.abspath(__file__))+'/records/dates_pairs_v2.csv'; DV={r['name']:r for r in csv.DictReader(open(f))} if os.path.exists(f) else {}
+        for k in n:
+            if T[k]['never']: d=DV.get(k); print('  date of',k,'JD %.4f'%R[k]['jd'],'| date rule:',f"{d['verdict']} (plate A {d['day_A']}, plate B {d['day_B']})" if d else 'no record','| \"ok\" means no contradiction in the numbering, not a proven date')
+        print('  A body of the solar system on a night that is dated wrong by more than a day is not excluded.\n  In early practice small squares of other plates were asked for that we can no longer list; a survivor inside such a square on one of its own plates cannot count for found (DISCLOSURE.md).')
     for w,v in (g('view_viewers') or {}).items(): print(f"  viewer {'one' if w=='f' else 'two'}: said yes to {sum(v['ordinary'])} of {len(v['ordinary'])} ordinary spots; same answer for {sum(v['twice'])} of {len(v['twice'])} pictures shown twice")
     if N>1:
         cam=[{''.join(c for c in p if c.isalpha()) for p in(info[k].A,info[k].B)} for k in n if T[k]['never']]; st=[info[k].site1.split(', ')[-1] for k in n if T[k]['never']]

@@ -6,9 +6,10 @@ Only the TESTED BAND counts: flashes from 2.2 magnitudes brighter than the limit
             pi = chance with which its pair was drawn, q = density with which its brightness was drawn (hide.py). So 1 / (pi q) puts every slope and every pair back to its weight in X. A pair drawn twice is one cluster
   c       = min(1, sum e(i,S) / sum e(i,M)) for every kind but S and M (model images are found more easily than copies of real stars)
   X(k,b)  = F(k) c sum over i of e(i,k).      Kinds without own F: the smallest of the three.
-X5 = 5% point of 10,000 draws (numpy PCG64, seed 62): all N pairs drawn again, the pairs with hidden flashes drawn again WITH all their hidden flashes, c worked out anew, and the brightness scale wrong by a normal error of 0.1 magnitudes common to all plates (x 10^(b e))."""
+X5 = 5% point of 10,000 draws (numpy PCG64, seed 62): all N pairs drawn again, the pairs with hidden flashes drawn again WITH all their hidden flashes, c worked out anew, and the brightness step between a Palomar mark and our plates wrong by a normal error of 0.3 magnitudes common to all plates (x 10^(b e)). 0.3 since version 6.5 (0.1 before): it holds the colour step (assumed 0.2), the colour errors of the plates and the zero point together.
+ORDER OF THE DRAWS, for each slope anew from the start: first 10,000 times integers(N, size N), pairs in search order; then, if there are hidden flashes, 10,000 times integers(C, size C), C = pairs that hold hidden flashes of S, U, F, in order of their names; then normal(0, 0.3, 10,000). Draw d uses the d-th of each. 5% point = numpy percentile, linear: value at place 499.95 of the sorted draws, counted from 0."""
 import numpy as np
-RATE=107875/502.4/36/3; PAL=20.0-2.5*np.log10(47.5*60); BS=(.16,.30,.43,.60); BAND=2.2; BRIGHT=8.; NDRAW=10000; SEED=62; SCALE=.1; KH=('S','U','F')
+RATE=107875/502.4/36/3; PAL=20.0-2.5*np.log10(47.5*60); BS=(.16,.30,.43,.60); BAND=2.2; BRIGHT=8.; NDRAW=10000; SEED=62; SCALE=.3; KH=('S','U','F')
 def shift(t): return .2+2.5*np.log10(t*60)
 def rate(b,m,t): return RATE*b*np.log(10)*10**(-b*(PAL-(m-shift(t))))
 def inband(m,lim): return (m>=np.maximum(BRIGHT,lim-BAND))&(m<=lim)

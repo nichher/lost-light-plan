@@ -1,0 +1,19 @@
+SPEC65, written and hashed before the first piece was made (2026-12-27T14:36:25Z). Reason: the false rate and most chances of "found" in rules 6.4 were made with the list of version 6.1 (365 pairs were exchanged later); the W of the simulation was cut at 1.177; the fall-back to 599 shifts had no false rate of its own.
+1. null65.py, final list. 196 lines, 320,000 lists each, seeds 65,000,000 + 100 x setting + piece. Worlds line (W without upper cut), cut (W cut at 1.177, 600 and 2,100 pairs only), one (W = 1). 600, 900, 1,200, 1,500, 1,800, 2,100 pairs; 0.05, 0.1, 0.3, 1, 2.3, 3, 4 times the expected chance matches; linked by shift, or by shift, night and camera. The rule for 999 or 599 shifts is applied in every list as in the plan.
+   MARK (the one of sims6.txt): without excess the 95% end of every line is at most 0.75%, in all three worlds. If one line misses it, the limit for p goes down until all lines hold, and the lead is told first. No line is run again with other seeds.
+   With 196 lines, some 95% ends lie above their true value by luck; that works against us.
+   EXCESS 1.025, 1.05, 1.10: reported, no pass or fail. Lists with 599 shifts: the false rate among those lists alone is reported, no pass or fail beyond the line itself.
+2. null_nights.py 80000 with run_order.csv of the final list, program and seeds unchanged.
+3. plan_sim.py 6000 180 600,1500,2100 with nights_n.csv.gz and expect_n.json of the final list, program and seeds unchanged. No mark: these are chances.
+Whatever comes out is reported.
+15ba5f3d776467ddfe174cb24b148551c5a016d0fea1033df99acd2c64d29454  mkinputs.py
+74053ba0e567f4a693ab0267904b79113a868ba312ab3019294396a93c563b4d  null65.py
+e492d0493582b47dc44ff4e9cd275c68975cdb61d9e7f86abb67f4cda21fc852  null_nights.py
+3f6c56cc1ff4dc832f7376ac40764a1bea3df929e47d9c17957f5c546ecf3447  plan_sim.py
+bdb49db8bce9584d5a872b28c70c2ab76f9b0bf8831958ffa74c8cebb8b682b4  settings.py
+d7c62af97a21d78a65402de20cadf83fc6f1985bdade6e52802c580fd7048db3  stats.py
+6e6e632efac30447517da2276ef7f1a5c8def904bb066cd106d71f7070b58925  null65_inputs.csv
+90a5922077526fafe2581867452d17b9ec7639179b251349f177237854951278  run_order.csv
+223a69a3b1dfb72e3a8350bdfa5f7bee76b16c84781a650e55fc27d98aad3858  w2100.csv
+3c78140559c51f0468a41b1b135826321bea042e4fadcee835ef1c81755d37f6  nights_n.csv.gz
+79e3acd518ff3d016108b34ee4f580ffa1c0302907ca345af817e0bd677cde0d  expect_n.json

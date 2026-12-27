@@ -31,6 +31,7 @@ if step=='fixn':
     # later.py run_order.csv fixn RUNSTART : N = pairs tried in unbroken order (a pair given up after three tries counts as tried). Reads only file names, never a result
     if list(L.name)!=[r['name'] for r in settings.pairs()]: sys.exit('this is not the list of the plan')
     if os.path.exists(NF): sys.exit('N is fixed already: '+open(NF).read())
+    if PLAN and guard.posted() and sys.argv[3]!=guard.start(): sys.exit('the freeze entry says that the run started on '+guard.start())
     f=H+'failed.txt'; t=[l.split()[1] for l in open(f)] if os.path.exists(f) else []; n=settings.count({r.name for r in done},{x for x in t if t.count(x)>=3}); now=datetime.datetime.now(datetime.timezone.utc); last=datetime.datetime.strptime(sys.argv[3],'%Y-%m-%d').replace(tzinfo=datetime.timezone.utc)+datetime.timedelta(days=settings.LASTDAY+1)
     if n<settings.GOAL and now<last: sys.exit(f'{n} pairs tried in order; the goal is {settings.GOAL} and the last search day is not over. N stays open')
     if n<settings.BASE: sys.exit(f'only {n} pairs tried in order, fewer than {settings.BASE}: under this plan there is no result, neither found nor ruled out')
@@ -198,18 +199,17 @@ if step=='tally':
         und=[m for m in f if m[3]=='undecided' or m[3]=='open']; nv=[m for m in f if m[3]=='NEVER']; W=result(n)['open_share']; b=sum(x[1]>0 for x in o['places']); P=max(len(o['places']),1)
         T[n]=dict(never=[(m[1],m[2],len(m[5]),len(m[6])) for m in nv],once=[(m[1],m[2]) for m in f if m[3]=='ONCE'],jd=float(result(n)['jd']),q=float(result(n)['q']),place=[plate(o['A'])['u'][m[1]] for m in nv],undecided=len(und),shift=sorted({m[0] for m in hit}),alive=sorted({m[0] for m in sh}),viewed=(len(passed(o,sh,ok,('undecided','permanent'))),len(sh)),W=max(1.,(W['W']+2*W['err'])/(1-b/P)),share=W,nightloss=b/P)
     seal.put(dict(T=T,**Z),H+'tally.bin',KR); print('tally written; run summary.py')
-def bodies(u,jd,obs,depth,G,nm):
-    """second look for asteroids and comets at a true survivor: JPL for the recorded time; on a New Mexico pair JPL and SkyBoT also for the day before and the day after, because some dates there are one day wrong. No answer: the step stops (JPL) or is repeated (SkyBoT), never 'nothing there'"""
+def bodies(u,jd,obs,depth,G):
+    """second look for asteroids and comets at a true survivor: JPL for the recorded time; and JPL and SkyBoT also for the day before and the day after, at every site (until version 6.4 only on New Mexico pairs), because a date can be one day wrong. No answer: the step stops (JPL) or is repeated (SkyBoT), never 'nothing there'"""
     o=[('recorded day',*x) for x in horizons.near(u,jd,obs,depth)]
-    if nm:
-        for k,t in((-1,'day before'),(1,'day after')):
-            o+=[(t,*x) for x in horizons.near(u,jd+k,obs,depth)]; z='?'; core_=__import__('core')
-            for _ in range(6):
-                core_.DOWN[0]=0; z=core_.sso(u,jd+k,obs,G,depth)
-                if z!='?': break
-                time.sleep(60)
-            if z=='?': sys.exit('SkyBoT does not answer: run the step again later')
-            if z: o.append((t+' (SkyBoT)',z,0.,0.,0.,True))
+    for k,t in((-1,'day before'),(1,'day after')):
+        o+=[(t,*x) for x in horizons.near(u,jd+k,obs,depth)]; z='?'; core_=__import__('core')
+        for _ in range(6):
+            core_.DOWN[0]=0; z=core_.sso(u,jd+k,obs,G,depth)
+            if z!='?': break
+            time.sleep(60)
+        if z=='?': sys.exit('SkyBoT does not answer: run the step again later')
+        if z: o.append((t+' (SkyBoT)',z,0.,0.,0.,True))
     return o
 if step=='extra':
     # every surviving true match (Never) is asked about on ALL nights: all own plates, then the archive, until 180 usable nights or 340 plates. Shifted matches do not get this step
@@ -221,7 +221,7 @@ if step=='extra':
                 def shown(): z=[k for k,v in h[0].items() if v]; return sorted(z+[k for k,v in h[1].items() if v and not any(abs(k-x)<.6 for x in z)])
                 for p,i,d in((o['A'],a,h[0]),(o['B'],b,h[1])):
                     r=plate(p); u,G=r['u'][i],float(r['G'][i]); own=N.ask(u,G,r['jd'],Q,10**6); d.update({k:v for k,v in own.items() if not any(abs(k-x)<.6 for x in d)}); cutouts.everything(u,G,r['jd'],Q,d,log,seen,memo,lambda:len(shown())>=KSEEN)
-                s=shown(); u=min(len(h[0]),len(h[1])); kn=(second(o['A'],a),second(o['B'],b)); R=result(n); pa=plate(o['A']); jpl=bodies(pa['u'][a],R['jd'],R['obs'],max(plate(o['A'])['depth'],plate(o['B'])['depth']),float(max(pa['G'][a],plate(o['B'])['G'][b])),R['two'] or 'NM' in str(next(r.site1 for r in done if r.name==n)))          # second look for asteroids at JPL; a survivor explained there, or one of a one-site pair whose second image could be tested on neither plate, cannot count for 'found' and stays in the limit
+                s=shown(); u=min(len(h[0]),len(h[1])); kn=(second(o['A'],a),second(o['B'],b)); R=result(n); pa=plate(o['A']); jpl=bodies(pa['u'][a],R['jd'],R['obs'],max(plate(o['A'])['depth'],plate(o['B'])['depth']),float(max(pa['G'][a],plate(o['B'])['G'][b])))          # second look for asteroids at JPL; a survivor explained there, or one of a one-site pair whose second image could be tested on neither plate, cannot count for 'found' and stays in the limit
                 out.setdefault(n,[]).append(dict(second=kn,jpl=jpl,other=any(x[-1] for x in jpl) or (kn==('untested','untested') and not R['two']),a=a,b=b,nights=(len(h[0]),len(h[1])),shown=s,leaves=len(s)>=KSEEN,few=len(s)<KSEEN and u<cutouts.MINALL,asked=log.get('n',0))); seal.put(out,H+'extra_part.bin',KR); print('one survivor done',flush=True)
     except (cutouts.Stall,cutouts.polite.Busy): stopped(lambda: seal.put(memo,mf,KR))
     seal.put(memo,mf,KR); seal.put(out,H+'extra.bin',KR); print('step extra complete')

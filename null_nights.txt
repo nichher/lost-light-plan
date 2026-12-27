@@ -1,25 +1,25 @@
-nights / pairs of camera series in the first 600, 1,500, 2,100 pairs: [(411, 30), (816, 41), (983, 47)]. Numbers under 'nights' and 'cameras' = shape of the gamma factor: 1 = scatter 100%, 0.25 = scatter 200%
-N   600  W 1.00  nights    1  cameras    - | N>=3 0.164 | p <= 0.0075 in 0.07% +- 0.01 of 80000
-N   600  W 1.00  nights 0.25  cameras    - | N>=3 0.164 | p <= 0.0075 in 0.07% +- 0.01 of 80000
-N   600  W 1.00  nights    -  cameras    1 | N>=3 0.172 | p <= 0.0075 in 0.16% +- 0.01 of 80000
-N   600  W 1.00  nights    -  cameras 0.25 | N>=3 0.186 | p <= 0.0075 in 0.44% +- 0.02 of 80000
-N   600  W 1.00  nights 0.25  cameras 0.25 | N>=3 0.172 | p <= 0.0075 in 0.45% +- 0.02 of 80000
-N   600  W 1.11  nights 0.25  cameras 0.25 | N>=3 0.176 | p <= 0.0075 in 0.28% +- 0.02 of 80000
-N   600  W 1.00  nights 0.25  cameras    -  true sky only 1 | N>=3 0.163 | p <= 0.0075 in 0.07% +- 0.01 of 80000
-N   600  W 1.00  nights 0.25  cameras    -  true sky only 0.25 | N>=3 0.157 | p <= 0.0075 in 0.10% +- 0.01 of 80000
-N  1500  W 1.00  nights    1  cameras    - | N>=3 0.642 | p <= 0.0075 in 0.03% +- 0.01 of 80000
-N  1500  W 1.00  nights 0.25  cameras    - | N>=3 0.638 | p <= 0.0075 in 0.04% +- 0.01 of 80000
-N  1500  W 1.00  nights    -  cameras    1 | N>=3 0.613 | p <= 0.0075 in 0.21% +- 0.02 of 80000
-N  1500  W 1.00  nights    -  cameras 0.25 | N>=3 0.544 | p <= 0.0075 in 0.57% +- 0.03 of 80000
-N  1500  W 1.00  nights 0.25  cameras 0.25 | N>=3 0.527 | p <= 0.0075 in 0.52% +- 0.03 of 80000
-N  1500  W 1.11  nights 0.25  cameras 0.25 | N>=3 0.529 | p <= 0.0075 in 0.18% +- 0.02 of 80000
-N  1500  W 1.00  nights 0.25  cameras    -  true sky only 1 | N>=3 0.625 | p <= 0.0075 in 0.05% +- 0.01 of 80000
-N  1500  W 1.00  nights 0.25  cameras    -  true sky only 0.25 | N>=3 0.606 | p <= 0.0075 in 0.08% +- 0.01 of 80000
-N  2100  W 1.00  nights    1  cameras    - | N>=3 0.835 | p <= 0.0075 in 0.02% +- 0.01 of 80000
-N  2100  W 1.00  nights 0.25  cameras    - | N>=3 0.828 | p <= 0.0075 in 0.02% +- 0.00 of 80000
-N  2100  W 1.00  nights    -  cameras    1 | N>=3 0.796 | p <= 0.0075 in 0.21% +- 0.02 of 80000
-N  2100  W 1.00  nights    -  cameras 0.25 | N>=3 0.706 | p <= 0.0075 in 0.58% +- 0.03 of 80000
-N  2100  W 1.00  nights 0.25  cameras 0.25 | N>=3 0.690 | p <= 0.0075 in 0.60% +- 0.03 of 80000
-N  2100  W 1.11  nights 0.25  cameras 0.25 | N>=3 0.692 | p <= 0.0075 in 0.13% +- 0.01 of 80000
-N  2100  W 1.00  nights 0.25  cameras    -  true sky only 1 | N>=3 0.821 | p <= 0.0075 in 0.03% +- 0.01 of 80000
-N  2100  W 1.00  nights 0.25  cameras    -  true sky only 0.25 | N>=3 0.801 | p <= 0.0075 in 0.07% +- 0.01 of 80000
+nights / pairs of camera series in the first 600, 1,500, 2,100 pairs: [(438, 29), (844, 43), (1024, 47)]. Numbers under 'nights' and 'cameras' = shape of the gamma factor: 1 = scatter 100%, 0.25 = scatter 200%
+N   600  W 1.00  nights    1  cameras    - | N>=3 0.139 | p <= 0.0075 in 0.05% +- 0.01 of 80000
+N   600  W 1.00  nights 0.25  cameras    - | N>=3 0.139 | p <= 0.0075 in 0.04% +- 0.01 of 80000
+N   600  W 1.00  nights    -  cameras    1 | N>=3 0.144 | p <= 0.0075 in 0.11% +- 0.01 of 80000
+N   600  W 1.00  nights    -  cameras 0.25 | N>=3 0.157 | p <= 0.0075 in 0.43% +- 0.02 of 80000
+N   600  W 1.00  nights 0.25  cameras 0.25 | N>=3 0.152 | p <= 0.0075 in 0.41% +- 0.02 of 80000
+N   600  W 1.11  nights 0.25  cameras 0.25 | N>=3 0.150 | p <= 0.0075 in 0.29% +- 0.02 of 80000
+N   600  W 1.00  nights 0.25  cameras    -  true sky only 1 | N>=3 0.136 | p <= 0.0075 in 0.05% +- 0.01 of 80000
+N   600  W 1.00  nights 0.25  cameras    -  true sky only 0.25 | N>=3 0.134 | p <= 0.0075 in 0.06% +- 0.01 of 80000
+N  1500  W 1.00  nights    1  cameras    - | N>=3 0.611 | p <= 0.0075 in 0.05% +- 0.01 of 80000
+N  1500  W 1.00  nights 0.25  cameras    - | N>=3 0.605 | p <= 0.0075 in 0.04% +- 0.01 of 80000
+N  1500  W 1.00  nights    -  cameras    1 | N>=3 0.581 | p <= 0.0075 in 0.22% +- 0.02 of 80000
+N  1500  W 1.00  nights    -  cameras 0.25 | N>=3 0.523 | p <= 0.0075 in 0.54% +- 0.03 of 80000
+N  1500  W 1.00  nights 0.25  cameras 0.25 | N>=3 0.506 | p <= 0.0075 in 0.53% +- 0.03 of 80000
+N  1500  W 1.11  nights 0.25  cameras 0.25 | N>=3 0.507 | p <= 0.0075 in 0.16% +- 0.02 of 80000
+N  1500  W 1.00  nights 0.25  cameras    -  true sky only 1 | N>=3 0.596 | p <= 0.0075 in 0.04% +- 0.01 of 80000
+N  1500  W 1.00  nights 0.25  cameras    -  true sky only 0.25 | N>=3 0.574 | p <= 0.0075 in 0.07% +- 0.01 of 80000
+N  2100  W 1.00  nights    1  cameras    - | N>=3 0.811 | p <= 0.0075 in 0.02% +- 0.00 of 80000
+N  2100  W 1.00  nights 0.25  cameras    - | N>=3 0.805 | p <= 0.0075 in 0.03% +- 0.01 of 80000
+N  2100  W 1.00  nights    -  cameras    1 | N>=3 0.771 | p <= 0.0075 in 0.17% +- 0.01 of 80000
+N  2100  W 1.00  nights    -  cameras 0.25 | N>=3 0.685 | p <= 0.0075 in 0.63% +- 0.03 of 80000
+N  2100  W 1.00  nights 0.25  cameras 0.25 | N>=3 0.671 | p <= 0.0075 in 0.55% +- 0.03 of 80000
+N  2100  W 1.11  nights 0.25  cameras 0.25 | N>=3 0.671 | p <= 0.0075 in 0.12% +- 0.01 of 80000
+N  2100  W 1.00  nights 0.25  cameras    -  true sky only 1 | N>=3 0.798 | p <= 0.0075 in 0.02% +- 0.01 of 80000
+N  2100  W 1.00  nights 0.25  cameras    -  true sky only 0.25 | N>=3 0.776 | p <= 0.0075 in 0.05% +- 0.01 of 80000

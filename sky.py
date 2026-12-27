@@ -6,6 +6,7 @@ import sys,os,json,hashlib,time,numpy as np,pandas as pd,limit,settings,hide,sta
 W=dict(dev=dict(keep=dict(S=.6,U=.75,F=.9),slope=0.,site={},limerr=0.,scale=0.,model=1.,mag=(.6,.25),pair=.3,night=0.,film=(.6,1.)),
  dev2=dict(keep=dict(S=.3,U=.5,F=.85),slope=.4,site={'NM':.7},limerr=.1,scale=.1,model=1.5,mag=(.4,.5),pair=.45,night=.2,film=(.5,1.)))
 if os.path.exists('sky4.json'): W['four']=json.load(open('sky4.json'))
+if os.path.exists('sky6.json'): W['six']=json.load(open('sky6.json'))          # sky4 with a common brightness error of 0.3 instead of 0.1 (version 6.5)
 D=pd.read_csv('nights_n.csv.gz').set_index('name'); LP=settings.pairs(); L=pd.DataFrame(LP); w=D.loc[L.name]; s=np.log10(w.w43.values/w.w30.values)/.13; s=np.nan_to_num(s-np.nanmedian(s[np.isfinite(s)]),nan=0.,posinf=0.,neginf=0.); T=L[['dur_A','dur_B']].apply(pd.to_numeric,errors='coerce').max(axis=1).fillna(1.3*L.ov.astype(float)).values
 LIM=np.clip(10.5+s+2.5*np.log10(T/60),8.6,14); AT=w.w43.values*10**(-.43*(LIM-limit.shift(T))); AT=np.where(np.isfinite(AT),AT,0); AT=AT/AT.mean()*400; NM=L.name.values; ST=np.array([settings.site(r) for r in LP]); NIGHT=pd.factorize((pd.to_numeric(L.jd)+.2).round())[0]; K=('S','M','U','F'); NUM=dict(S=100,M=60,U=60,F=60); BS=(.30,.43); FG=(.05,.1,.2,1/3,.5,1.)
 def survey(g,N,p):

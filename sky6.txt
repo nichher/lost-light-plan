@@ -1,0 +1,14 @@
+SIXTH SKY, written and hashed before it was run (version 6.5, 2026-12-27T14:49:00Z)
+Why: X5 now holds a common brightness error of 0.3 magnitudes instead of 0.1 (limit.py, SCALE), and hide.py keeps the plan in whole numbers. The sum and the draw are tested again.
+World: sky6.json = sky4.json, only the true common brightness error is 0.3 instead of 0.1. The viewers, losses and wrong limits stay.
+Runs: python3 sky.py six 1000 6565 600 1500 2100     (1,000 surveys each, new seed 6565)
+MARK. Passed if, over the 18 lines (3 sizes x 2 slopes x 3 kinds):
+ a) X5 <= truth in at least 95.0% of all surveys, all lines together, and in no single line below 93.6%;
+ b) mean X / truth, divided by exp((b ln10 x 0.3)^2 / 2) (1.022 at slope 0.30, 1.045 at 0.43: the mean of a bell-shaped error in magnitudes, known beforehand), between 0.93 and 1.05 in every line;
+ c) the stated 95% limit holds in at least 95.0% for every true share 0.05, 0.1, 0.2, 1/3, 0.5, 1 in every line.
+Whatever comes out is reported. If the mark is missed, nothing is changed without telling the lead first. No second run with other seeds.
+ee590fcc1b9a0c98e54a3cdb6c1d8e2724be4233f1fec24e6c12291c973acbbe  limit.py
+0212918c74d855e5711dac380fbc5bc2b4d52e898bf121d69a9bc3a5354e4ba8  hide.py
+f1a72f9962b0f85b1e7233aae0dbdd64d5ab4a94f04ff91a2ddb850f4324ef51  freezevalues.py
+c5660fc340b943e2d5208c24f60d8ea6cff21c01731622568e8cfef7856c3552  sky.py
+057101806567b5600d2c9a7e5e330c7c5e711e5ff654733da1e27439d339af94  sky6.json
