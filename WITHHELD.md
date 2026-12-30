@@ -5,7 +5,7 @@ Every file of `CODE_SHA256` is public in this repository. The files below stood 
 | file | SHA-256 | why it is held back |
 |---|---|---|
 | `PRACTICE_RULE.md` | `aea02913e442325022d485c518b8631a0a28de39ce85ea510985e8bf69e29415` | material of the hidden practices (the one that ended void, and the second one, which was cancelled) and of the rehearsal of the viewers. Its rules. No program of the contest run reads it |
-| `RULES_contest.md` | `2141c76024a977c37fa45ad2f0ca2e1e24f9d07aeb7cce659fae2df2196b9b51` | the rules of version 6.3; replaced by RULES_v6.4.md and RULES_v6.5.md, which are public |
+| `RULES_contest.md` | `2141c76024a977c37fa45ad2f0ca2e1e24f9d07aeb7cce659fae2df2196b9b51` | the rules of version 6.3; replaced by RULES_v6.4.md and RULES_v6.6.md, which are public |
 | `VIEWER_RULE_B.txt` | `70a9118315ddfd5348adb9945202b91911da390995c48761e3cc4f975c989894` | material of the hidden practices (the one that ended void, and the second one, which was cancelled) and of the rehearsal of the viewers. Rule sheet of a second kind of picture that is not used. No program of the contest run reads it |
 | `archive_study.txt` | `cc936ac00e20dd7a10d7e017c9fd795f3d7b5975158a0ae29a39010637a4033e` | printout of an early run of plan_sim.py with the list of version 6.1; replaced by plan_sim_180.txt, which was made again with the final list |
 | `cert.pem` | `3febf473af4d041d35ff4c3e960806b2070a24edc67f261c0d95fdd914613324` | certificate of our own computer, to which results are encrypted on their way from the laptop (pack.sh). It says nothing about the method; anybody who uses pack.sh needs a certificate of his own |

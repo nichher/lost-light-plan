@@ -2,10 +2,10 @@
 
 Plan for Project Lost Light: a search for short flashes on 2,100 simultaneous Harvard plate pairs, 1945 to 1953. Nicholas Hernandez, with AI assistants.
 
-**Status: version 6.5, open for comments, not frozen.** No scan or picture of a plate on the list has been asked for on record; two exceptions are named in `DISCLOSURE.md`. The rules may change only until the sample's checksum is registered with the contest. Each change is posted with its date and reason.
+**Status: version 6.6, open for comments, not frozen.** No scan or picture of a plate on the list has been asked for on record; two exceptions are named in `DISCLOSURE.md`. The rules may change only until the sample's checksum is registered with the contest. Each change is posted with its date and reason.
 
-- `PLAN.md`: the plan, posted on ResearchHub on 26 December 2026, corrected on 27 December.
-- `RULES_v6.5.md`: the full rules (appendix). `CHANGES_v6.5.md`: what changed since version 6.4, which was public, and what we had said wrongly.
+- `PLAN.md`: the plan, posted on ResearchHub on 26 December 2026, corrected on 30 December.
+- `RULES_v6.6.md`: the full rules (appendix). `CHANGES_v6.6.md`: what changed since version 6.4, which was public, and what we had said wrongly.
 - `DISCLOSURE.md`: everything we had seen, opened or asked for before.
 - `run_order.csv`: the 2,100 pairs, in search order. SHA-256 `90a5922077526fafe2581867452d17b9ec7639179b251349f177237854951278`.
 - `struck.csv`: the pairs struck for faulty records, with the reason.

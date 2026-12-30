@@ -1,6 +1,6 @@
 # Two cameras, one moment: a search for short flashes on 2,100 simultaneous Harvard plate pairs, 1945 to 1953
 
-**Nicholas Hernandez (citizen scientist), with AI assistants. Posted 26 December 2026; corrected 27 December 2026 (version 6.5, what changed: `CHANGES_v6.5.md`). Full rules: appendix `RULES_v6.5.md`. This plan is a short version. Where it says less than the rules, or something else, the rules count.**
+**Nicholas Hernandez (citizen scientist), with AI assistants. Posted 26 December 2026; corrected 30 December 2026 (version 6.6, what changed: `CHANGES_v6.6.md`). Full rules: appendix `RULES_v6.6.md`. This plan is a short version. Where it says less than the rules, or something else, the rules count.**
 
 **Question.** Were there short flashes of light in the night sky before the first satellite (4 October 1957)?
 
@@ -113,7 +113,7 @@ Every pair shares at least 30 minutes of exposure (the middle pair: 61 minutes).
 
 **Faults in the records.** In a sample of 50 Harvard plates, something in the record was wrong or missing on 10. Several New Mexico cameras carry dates one day off. Our date rule was right on 17 of 17 plates it could decide in a fresh test, which still allows up to 16% wrong. A whole night dated wrong in every camera cannot be seen.
 
-**Faults of our own.** We found and mended several program faults before posting; the change logs list them. One hidden practice ended void through our mistake. A second one was planned and then cancelled; it was not made and will not be made. After the first posting our own checker found more faults, among them a program that compared the seed values only with files on our own machine. All are named in `CHANGES_v6.5.md`.
+**Faults of our own.** We found and mended several program faults before posting; the change logs list them. One hidden practice ended void through our mistake. A second one was planned and then cancelled; it was not made and will not be made. After the first posting our own checker found more faults, among them a program that compared the seed values only with files on our own machine. All are named in `CHANGES_v6.6.md`.
 
 **No outside check yet.** Nobody outside the team has checked the rules or the code. We ask reviewers to attack them.
 
@@ -121,4 +121,4 @@ Every pair shares at least 30 minutes of exposure (the middle pair: 61 minutes).
 
 **A question to the organisers.** How do we register the sample's checksum, and may we do so as soon as every invited reviewer has commented on the version as it stands, the 72 hours have run out and every comment has its answer? We would like to start the day after.
 
-**Full rules, list of pairs and programs:** https://github.com/nichher/lost-light-plan (SHA-256 of `RULES_v6.5.md`: `f4d93f65a222fd1feb0baa723bd3dbd327b6bb99a3012aa4c951e6e7e7f7a71b`)
+**Full rules, list of pairs and programs:** https://github.com/nichher/lost-light-plan (SHA-256 of `RULES_v6.6.md`: `f4d93f65a222fd1feb0baa723bd3dbd327b6bb99a3012aa4c951e6e7e7f7a71b`)
