@@ -194,10 +194,11 @@ if step=='archive':
 if step=='tally':
     ok=answers('view','view.bin'); O=seal.get(H+'nights.bin',KR); T={}; Z=seal.get(H+'must.bin',KR); used=Z['used']
     if any(len(m)==7 for o in O.values() for m in passed(o,o['real'],ok)): sys.exit('archive step is not complete')
+    JD2={r.name:(float(r.jd_A),float(r.jd_B)) for r in L.itertuples(index=False)}          # both plate dates (mid-exposure) of every pair, for twins.py; a pair without both is refused there
     for n,o in O.items():
         UN=('undecided',); f=passed(o,o['real'],ok,UN); sh=[m for m in o['shift'] if m[0]<=used and m[4]=='' and (m[3] in ALIVE or m[3]=='undecided' or len(m)>7)]; y=passed(o,sh,ok,UN); hit=[m for m in y if m[3]!='ONCE']      # all that are not seen on another night of our own plates count as hits
         und=[m for m in f if m[3]=='undecided' or m[3]=='open']; nv=[m for m in f if m[3]=='NEVER']; W=result(n)['open_share']; b=sum(x[1]>0 for x in o['places']); P=max(len(o['places']),1)
-        T[n]=dict(never=[(m[1],m[2],len(m[5]),len(m[6])) for m in nv],once=[(m[1],m[2]) for m in f if m[3]=='ONCE'],jd=float(result(n)['jd']),q=float(result(n)['q']),place=[plate(o['A'])['u'][m[1]] for m in nv],undecided=len(und),shift=sorted({m[0] for m in hit}),alive=sorted({m[0] for m in sh}),viewed=(len(passed(o,sh,ok,('undecided','permanent'))),len(sh)),W=max(1.,(W['W']+2*W['err'])/(1-b/P)),share=W,nightloss=b/P)
+        T[n]=dict(never=[(m[1],m[2],len(m[5]),len(m[6])) for m in nv],once=[(m[1],m[2]) for m in f if m[3]=='ONCE'],jd=JD2[n],q=float(result(n)['q']),place=[(plate(o['A'])['u'][m[1]],plate(o['B'])['u'][m[2]]) for m in nv],undecided=len(und),shift=sorted({m[0] for m in hit}),alive=sorted({m[0] for m in sh}),viewed=(len(passed(o,sh,ok,('undecided','permanent'))),len(sh)),W=max(1.,(W['W']+2*W['err'])/(1-b/P)),share=W,nightloss=b/P)
     seal.put(dict(T=T,**Z),H+'tally.bin',KR); print('tally written; run summary.py')
 def bodies(u,jd,obs,depth,G):
     """second look for asteroids and comets at a true survivor: JPL for the recorded time; and JPL and SkyBoT also for the day before and the day after, at every site (until version 6.4 only on New Mexico pairs), because a date can be one day wrong. No answer: the step stops (JPL) or is repeated (SkyBoT), never 'nothing there'"""
