@@ -65,7 +65,39 @@ def freeze(f):
     if v['run_start_utc']!=start: sys.exit(f"the entry came out on {v['entry_time_utc'][:10]}, so the run starts on {start}; the entry says {v['run_start_utc']}. Such an entry does not count: a new one is needed")
     for k,x in dates(start).items():
         if v[k]!=x: sys.exit(f'{k} in the entry is {v[k]}, by the formula it is {x}')
-    if not unix(v['last_change_utc'])+72*3600<=unix(v['registration_time_utc'])<=unix(v['entry_time_utc']): sys.exit('order in time: last change, at least 72 hours, registration, freeze entry')
+    reg,last=unix(v['registration_time_utc']),unix(v['last_change_utc'])
+    if unix(v['version_posted_utc'])>last: sys.exit('order in time: the version was posted after its last change')
+    if (last==unix(v['version_posted_utc']))!=(v['last_change_url']==v['version_posted_url']):
+        sys.exit('last_change and version_posted disagree: with no change they are the same posting, same time and same address; with a change, both differ')
+    if not last+72*3600<=reg<=unix(v['entry_time_utc']): sys.exit('order in time: last change, at least 72 hours, registration, freeze entry')
+    if unix(v['comments_answered_through_utc'])>reg: sys.exit('a comment answered through a time after the registration')
+    # reviewer evidence (rules part 9) is parsed and checked in BOTH branches:
+    # garbage evidence refuses also when registration is 7 days or more after
+    # the last change. Only completeness (every invited reviewer commented)
+    # is waived by the 7 days. A person still checks the evidence against
+    # the public page; this checks it is complete in form and in order.
+    want=[]
+    if v['invited_reviewers']!='none-posted':
+        want=re.findall(r'<(https://\S+?)>',v['invited_reviewers'])
+        if not want or len(set(want))!=len(want): sys.exit('invited_reviewers must name each reviewer once, as name <account address>')
+    seen={}
+    if v['reviewer_comments']!='none':
+        for e in v['reviewer_comments'].split('; '):
+            p=[x.strip() for x in e.split('|')]
+            if len(p)!=4: sys.exit('reviewer_comments entry must be account | comment | time | rules_sha256: '+e[:60])
+            if p[0] in seen: sys.exit('reviewer commented twice in the evidence: '+p[0])
+            if p[0] not in want: sys.exit('reviewer comment from an account not on the invited list: '+p[0])
+            if not re.fullmatch(r'https://\S+',p[1]) or not re.fullmatch(UTC,p[2]): sys.exit('reviewer comment address or time of the wrong form: '+e[:60])
+            if not last<unix(p[2])<reg: sys.exit('reviewer comment not after the last change and before the registration: '+p[0])
+            if p[3]!=v['rules_sha256']: sys.exit('reviewer comment does not name the current rules_sha256: '+p[0])
+            seen[p[0]]=unix(p[2])
+    if seen and unix(v['comments_answered_through_utc'])<max(seen.values()): sys.exit('the answer index does not reach the latest reviewer comment')
+    # reviewer/7-day clock: 7 days since the last change, or every invited
+    # reviewer commented on the current rules after the last change and
+    # before the registration.
+    if reg<last+7*86400 and (not want or set(seen)!=set(want)):
+        if v['invited_reviewers']=='none-posted': sys.exit('no reviewer list was posted and 7 days have not passed since the last change')
+        sys.exit('not every invited reviewer has commented on this version, and 7 days have not passed since the last change')
     return v
 def against(v,**here):
     """every value that a program holds against the public one"""
