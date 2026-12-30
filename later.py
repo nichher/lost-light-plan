@@ -16,7 +16,7 @@ Before all this, for the real list:
 Then summary.py."""
 import sys,os,json,csv,hashlib,secrets,functools,numpy as np,pandas as pd
 from core import *
-import seal,cutouts,settings,guard,datetime,knock,horizons,eight
+import seal,cutouts,settings,guard,datetime,knock,bodies,eight
 KEYS=os.environ['HP_KEYS']; KR=seal.key(KEYS,'result.key'); L=pd.read_csv(sys.argv[1],dtype={'obs':str}); step=sys.argv[2]
 if '--jpl' in sys.argv:                 # fixed rule: only if SkyBoT has not answered for 24 hours; run aster.py first, which makes the table
     import core,glob; from scipy.interpolate import CubicSpline; z=np.load(sorted(glob.glob(H+'aster_*.npz'))[0]); core.JPL=(CubicSpline(z['jd'],z['u'],axis=1),z['jd'],z['V'],z['name'])
@@ -200,21 +200,9 @@ if step=='tally':
         und=[m for m in f if m[3]=='undecided' or m[3]=='open']; nv=[m for m in f if m[3]=='NEVER']; W=result(n)['open_share']; b=sum(x[1]>0 for x in o['places']); P=max(len(o['places']),1)
         T[n]=dict(never=[(m[1],m[2],len(m[5]),len(m[6])) for m in nv],once=[(m[1],m[2]) for m in f if m[3]=='ONCE'],jd=JD2[n],q=float(result(n)['q']),place=[(plate(o['A'])['u'][m[1]],plate(o['B'])['u'][m[2]]) for m in nv],undecided=len(und),shift=sorted({m[0] for m in hit}),alive=sorted({m[0] for m in sh}),viewed=(len(passed(o,sh,ok,('undecided','permanent'))),len(sh)),W=max(1.,(W['W']+2*W['err'])/(1-b/P)),share=W,nightloss=b/P)
     seal.put(dict(T=T,**Z),H+'tally.bin',KR); print('tally written; run summary.py')
-def bodies(u,jd,obs,depth,G):
-    """second look for asteroids and comets at a true survivor: JPL for the recorded time; and JPL and SkyBoT also for the day before and the day after, at every site (until version 6.4 only on New Mexico pairs), because a date can be one day wrong. No answer: the step stops (JPL) or is repeated (SkyBoT), never 'nothing there'"""
-    o=[('recorded day',*x) for x in horizons.near(u,jd,obs,depth)]
-    for k,t in((-1,'day before'),(1,'day after')):
-        o+=[(t,*x) for x in horizons.near(u,jd+k,obs,depth)]; z='?'; core_=__import__('core')
-        for _ in range(6):
-            core_.DOWN[0]=0; z=core_.sso(u,jd+k,obs,G,depth)
-            if z!='?': break
-            time.sleep(60)
-        if z=='?': sys.exit('SkyBoT does not answer: run the step again later')
-        if z: o.append((t+' (SkyBoT)',z,0.,0.,0.,True))
-    return o
 if step=='extra':
     # every surviving true match (Never) is asked about on ALL nights: all own plates, then the archive, until 180 usable nights or 340 plates. Shifted matches do not get this step
-    T=seal.get(H+'tally.bin',KR)['T']; O=seal.get(H+'nights.bin',KR); N=Night(); out={}; mf=H+'extra_memo.bin'; memo=seal.get(mf,KR) if os.path.exists(mf) else {}
+    T=seal.get(H+'tally.bin',KR)['T']; O=seal.get(H+'nights.bin',KR); N=Night(); out={}; mf=H+'extra_memo.bin'; memo=seal.get(mf,KR) if os.path.exists(mf) else {}; sf=H+'extra_sky.bin'; sky=seal.get(sf,KR) if os.path.exists(sf) else {}; TIMES={r.name:tuple(float(getattr(r,c,float('nan'))) for c in('jd_A','jd_B','dur_A','dur_B')) for r in L.itertuples(index=False)}
     try:
         for n,t in T.items():
             for a,b,*_ in t['never']:
@@ -222,11 +210,12 @@ if step=='extra':
                 def shown(): z=[k for k,v in h[0].items() if v]; return sorted(z+[k for k,v in h[1].items() if v and not any(abs(k-x)<.6 for x in z)])
                 for p,i,d in((o['A'],a,h[0]),(o['B'],b,h[1])):
                     r=plate(p); u,G=r['u'][i],float(r['G'][i]); own=N.ask(u,G,r['jd'],Q,10**6); d.update({k:v for k,v in own.items() if not any(abs(k-x)<.6 for x in d)}); cutouts.everything(u,G,r['jd'],Q,d,log,seen,memo,lambda:len(shown())>=KSEEN)
-                s=shown(); u=min(len(h[0]),len(h[1])); kn=(second(o['A'],a),second(o['B'],b)); R=result(n); pa=plate(o['A']); jpl=bodies(pa['u'][a],R['jd'],R['obs'],max(plate(o['A'])['depth'],plate(o['B'])['depth']),float(max(pa['G'][a],plate(o['B'])['G'][b])))          # second look for asteroids at JPL; a survivor explained there, or one of a one-site pair whose second image could be tested on neither plate, cannot count for 'found' and stays in the limit
+                s=shown(); u=min(len(h[0]),len(h[1])); kn=(second(o['A'],a),second(o['B'],b)); R=result(n); pa=plate(o['A']); may,why,rows=bodies.ask(tuple(float(x) for x in pa['u'][a]),TIMES[n],R['obs'],max(plate(o['A'])['depth'],plate(o['B'])['depth']),sky); near=[(x['service'],{-1:'day before',0:'recorded',1:'day after'}[x['interval']]+' '+x['epoch'],y['name'],round(y['dist_arcsec'],1),round(y.get('mag',float('nan')),1)) for x in rows for y in x['bodies'] if y['dist_arcsec']<1200]          # rules, part 2, point 3: a survivor explained there, or with an answer missing after 24 hours, or one of a one-site pair whose second image could be tested on neither plate, cannot count for 'found' and stays in the limit
                 far,near8=eight.counts((pa['u'][a],plate(o['B'])['u'][b]),t['jd'])          # one of the eight stars of DISCLOSURE.md, point 1, within 45 arcsec: cannot count for 'found'
-                out.setdefault(n,[]).append(dict(second=kn,jpl=jpl,eight=near8,other=not far or any(x[-1] for x in jpl) or (kn==('untested','untested') and not R['two']),a=a,b=b,nights=(len(h[0]),len(h[1])),shown=s,leaves=len(s)>=KSEEN,few=len(s)<KSEEN and u<cutouts.MINALL,asked=log.get('n',0))); seal.put(out,H+'extra_part.bin',KR); print('one survivor done',flush=True)
-    except (cutouts.Stall,cutouts.polite.Busy): stopped(lambda: seal.put(memo,mf,KR))
-    seal.put(memo,mf,KR); seal.put(out,H+'extra.bin',KR); print('step extra complete')
+                out.setdefault(n,[]).append(dict(second=kn,near=near,body=why,asked_sky=rows,eight=near8,other=not far or not may or (kn==('untested','untested') and not R['two']),a=a,b=b,nights=(len(h[0]),len(h[1])),shown=s,leaves=len(s)>=KSEEN,few=len(s)<KSEEN and u<cutouts.MINALL,asked=log.get('n',0))); seal.put(out,H+'extra_part.bin',KR); print('one survivor done',flush=True)
+    except bodies.Wait as w: seal.put(memo,mf,KR); seal.put(sky,sf,KR); sys.exit(f'{w}. Run the step again later; what is still missing 24 hours after its first failure keeps the survivor out of found')
+    except (cutouts.Stall,cutouts.polite.Busy): stopped(lambda: (seal.put(memo,mf,KR),seal.put(sky,sf,KR)))
+    seal.put(memo,mf,KR); seal.put(sky,sf,KR); seal.put(out,H+'extra.bin',KR); print('step extra complete')
 def whole(K,HC):
     """copies with a result, names given up after three failures, names still to be searched (until version 6.3 a copy without a result was left out without a word)"""
     has=lambda n: os.path.exists(HC+f'{n}/res/{n}.bin'); f=lambda n: sum(l.split()[1]==n for l in open(HC+f'{n}/failed.txt')) if os.path.exists(HC+f'{n}/failed.txt') else 0
