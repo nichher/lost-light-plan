@@ -5,9 +5,29 @@ Read are lines `name = value` between the lines `BEGIN LOST LIGHT VALUES` and `E
 import re,sys,os,json,time,calendar,hashlib
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'; H64='[0-9a-f]{64}'; DAY=r'20\d\d-[01]\d-[0-3]\d'; UTC=DAY+r'T[0-2]\d:[0-5]\d:[0-5]\dZ'; GENESIS,PERIOD=1692803367,3; SAME=re.compile(H64)
 ADDED=dict(entry_url=r'https://\S+',entry_time_utc=UTC,copied_by=r'\S.*')
-FREEZE=dict(rules_sha256=H64,plan_sha256=H64,run_order_sha256=H64,code_sha256=H64,gate_sha256=H64,disclosure_sha256=H64,registration=r'\S.*',registration_time_utc=UTC,last_change_utc=UTC,repository=r'https://\S+',commit='[0-9a-f]{40}',secret_hash=H64,secret_made_with=re.escape('python3 hide.py commit SEEDFILE'),chain_hash=H64,public_key='[0-9a-f]{192}',numpy=r'\d+\.\d+\.\d+',run_start_utc=DAY,main_round=r'[1-9]\d*',main_time_utc=UTC,fallback_round=r'[1-9]\d*',fallback_time_utc=UTC,run_command=r'\S.*',gate_command=r'\S.*',shares=r'\S.*')
+FREEZE=dict(rules_sha256=H64,plan_sha256=H64,run_order_sha256=H64,closed_plates_sha256=H64,code_sha256=H64,gate_sha256=H64,disclosure_sha256=H64,registration=r'\S.*',registration_time_utc=UTC,last_change_utc=UTC,last_change_url=r'https://\S+',version_posted_utc=UTC,version_posted_url=r'https://\S+',invited_reviewers=r'\S.*',reviewer_comments=r'\S.*',comment_answers_url=r'https://\S+',comments_answered_through_utc=UTC,team_accounts=r'\S.*',repository=r'https://\S+',commit='[0-9a-f]{40}',secret_hash=H64,secret_made_with=re.escape('python3 hide.py commit SEEDFILE'),chain_hash=H64,public_key='[0-9a-f]{192}',numpy=r'\d+\.\d+\.\d+',run_start_utc=DAY,main_round=r'[1-9]\d*',main_time_utc=UTC,fallback_round=r'[1-9]\d*',fallback_time_utc=UTC,run_command=r'\S.*',gate_command=r'\S.*',shares=r'\S.*')
 ANSWERS=dict(answers_sha256=H64,basis_sha256=H64,zones_sha256=H64)
 sha=lambda f: hashlib.sha256(open(f,'rb').read()).hexdigest()
+
+def codecheck(here,required=()):
+    """every file named in CODE_SHA256 here must be unchanged, in the one form of part 6: 64 small hex, two blanks, name, line feed; names in byte order, no name twice, no link, nothing outside this folder. required: names that must be named, so a program that is used cannot be left out. -> bad names, empty if all fit"""
+    if os.path.islink(here+'CODE_SHA256'): return ['CODE_SHA256']
+    try: raw=open(here+'CODE_SHA256','rb').read()
+    except OSError: return ['CODE_SHA256']
+    if not raw.endswith(b'\n') or b'\r' in raw: return ['CODE_SHA256']
+    bad=[]; seen=[]
+    for l in raw[:-1].split(b'\n'):
+        m=re.fullmatch(rb'([0-9a-f]{64})  ([^ \t][^\t]*[^ \t]|[^ \t])',l)
+        if not m: bad.append('CODE_SHA256'); continue
+        h,f=m[1].decode(),m[2].decode('utf-8','surrogateescape')
+        if m[2] in seen or (seen and m[2]<seen[-1]): bad.append(f)
+        seen.append(m[2]); parts=f.split('/'); q=here.rstrip('/')
+        for x in parts:
+            q+='/'+x
+            if x in('','.', '..') or '\\' in f or os.path.islink(q): bad.append(f); break
+        else:
+            if os.path.isabs(f) or not os.path.isfile(q) or sha(q)!=h: bad.append(f)
+    return bad+[f+' (not in CODE_SHA256)' for f in required if f.encode() not in seen]
 def unix(t): return calendar.timegm(time.strptime(t,'%Y-%m-%dT%H:%M:%SZ' if 'T' in t else '%Y-%m-%d'))
 def utc(t): return time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(t))
 def round_at(t,genesis=GENESIS,period=PERIOD):
@@ -56,5 +76,5 @@ def answers(f,main_round_time):
     if unix(v['entry_time_utc'])>=unix(main_round_time): sys.exit('the answers entry came out after the main round of the public number: this hidden test is dead')
     return v
 if __name__=='__main__' and sys.argv[1:2]==['check']:
-    v=freeze(sys.argv[2]); against(v,code_sha256=sha(HERE+'CODE_SHA256'),run_order_sha256=sha(HERE+'run_order.csv')); C={l[66:].rstrip('\n'):l[:64] for l in open(HERE+'CODE_SHA256')}
+    v=freeze(sys.argv[2]); against(v,code_sha256=sha(HERE+'CODE_SHA256'),run_order_sha256=sha(HERE+'run_order.csv'),closed_plates_sha256=sha(HERE+'closed_plates.txt')); bad=codecheck(HERE); bad and sys.exit('code differs from CODE_SHA256: '+', '.join(bad)); C={l[66:].rstrip('\n'):l[:64] for l in open(HERE+'CODE_SHA256')}
     against(v,rules_sha256=C[max(k for k in C if k.startswith('RULES_v'))],plan_sha256=C['PLAN.md'],disclosure_sha256=C['DISCLOSURE.md']); print('the entry agrees with itself and with the files here. Run start',v['run_start_utc'],'00:00 UTC; main round',v['main_round'],v['main_time_utc'],'; fallback',v['fallback_round'],v['fallback_time_utc'])
