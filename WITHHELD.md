@@ -34,4 +34,11 @@ Every file of `CODE_SHA256` is public in this repository. The files below stood 
 
 **Public now, held back on 26 December:** the programs that named folders of our own computers (`plan_pairs.py`, `plate_sizes.py`, `tables.py`, `test_film.py`, `crowd.py`, `skydiff.py`, `rules_compare.py`, `mounts.py`, `mknights.py`, `ext.py`, `unsolved_seen.py`, `heat.py`, `run.sh`, `records/dates_v2.py`, `records/pairs_dates_v2.py`). The folder names are replaced by names that everybody sets for himself (README); nothing else in them was changed for this. Also `viewer_pairs.csv` (used pairs) and the inputs `null_w_inputs.npz` and `lap_sims_inputs.npz`, which hold only running numbers of nights and cameras and expected counts.
 
-**Never in the list, and closed until the results are posted:** keys, the secret seed (it does not exist yet), sealed results and sealed error texts of used pairs, pictures shown to the viewers with their keys, the brightness lists named in `DISCLOSURE.md`, and our work logs, which also hold matters of other projects.
+**Never in the list, and closed until the results are posted:** keys, the secret seed (it does not exist yet), sealed results and sealed error texts of used pairs, pictures shown to the viewers with their keys, the brightness lists named in `DISCLOSURE.md`, and our work logs, which also hold matters of other projects. The nine sealed brightness lists (two target stars, one of them in two catalogs, and six comparison stars; `DISCLOSURE.md`, point 1) and the plate records for three places lie together in ONE encrypted file, made on 24 December 2026, 08:47:58 UTC, on the computer that fetched them. Its SHA-256 stands here, so that nobody can exchange it later without being seen; it was worked out from the encrypted file, which was not opened: 
+
+| file | size in bytes | SHA-256 |
+|---|---|---|
+| `data.enc` (the lists) | 7,976,992 | `96e8195f4dd92cde32660feddbc5cc7360144da6258ff574c74eeb5a5a4bb801` |
+| `k.enc` (its key, itself encrypted) | 384 | `8cc9076e0aacc861a9ee003438055774d65fd6ab3475eee9b50afe4a7916ecea` |
+
+The hashes of the single lists inside cannot be given without opening the file. By the program that made it, it holds for Wolf 28 one list, for BD+20 2465 two, and one for each of the six comparison stars named in `DISCLOSURE.md`.
