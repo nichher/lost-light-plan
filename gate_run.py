@@ -14,6 +14,21 @@ def passed(gate,C,way):
     if not L or not L[0].startswith(f'GATE {way} PASSED'): return 'the gate run did not pass'
     if f'numpy {NUMPY}' not in L[0]: return f'the gate ran with another numpy than {NUMPY}'
     d=sorted(f for f in (set(h)|set(n))-{'gate_run.py'} if h.get(f)!=n.get(f)); return 'programs changed since the gate run: '+' '.join(d) if d else ''
+def world(W,pids):
+    """guard.py opens nothing before the freeze, and the gate comes before the freeze. So the gate works in its own copy of the folder with an INVENTED freeze entry, dated 2099: there the two used plates stand as 'open'; the plates of the contest open only at the run start, which lies in 2099, so here never. Checked at once, and taken away at the end"""
+    import freezevalues as f
+    L=open(W+'closed_plates.txt').read().splitlines(); assert not any(l.split()[1] in pids for l in L),'the used pair stands in closed_plates.txt'
+    new=[l.split()[1] for l in L if l.startswith('new ')]; open(W+'closed_plates.txt','w').write('\n'.join(L+['open '+p for p in pids])+'\n')
+    P=sorted((x for x in os.listdir(W) if x.endswith('.py')),key=lambda x:x.encode()); open(W+'CODE_SHA256','w').write(''.join(f.sha(W+x)+'  '+x+'\n' for x in P)); z='0'*64; h='https://invented.example/gate'
+    v=dict(rules_sha256=z,plan_sha256=z,disclosure_sha256=z,gate_sha256=z,secret_hash=z,chain_hash=z,run_order_sha256=f.sha(W+'run_order.csv'),closed_plates_sha256=f.sha(W+'closed_plates.txt'),code_sha256=f.sha(W+'CODE_SHA256'),registration='INVENTED FOR THE GATE',registration_time_utc='2099-01-10T00:00:00Z',last_change_utc='2099-01-01T00:00:00Z',last_change_url=h,version_posted_utc='2099-01-01T00:00:00Z',version_posted_url=h,invited_reviewers='none-posted',reviewer_comments='none',comment_answers_url=h,comments_answered_through_utc='2099-01-09T00:00:00Z',team_accounts='invented',repository=h,commit='0'*40,secret_made_with='python3 hide.py commit SEEDFILE',public_key='0'*192,numpy=NUMPY,run_start_utc='2099-01-12',run_command='gate',gate_command='gate',shares='gate',**f.dates('2099-01-12'))
+    assert set(v)==set(f.FREEZE),sorted(set(v)^set(f.FREEZE))
+    open(W+'POSTED','w').write('BEGIN LOST LIGHT VALUES\n'+''.join(f'{k} = {x}\n' for k,x in v.items())+f'END LOST LIGHT VALUES\nentry_url = {h}\nentry_time_utc = 2099-01-11T12:00:00Z\ncopied_by = gate_run.py, INVENTED\n')
+    import guard; [guard.allowed(p) for p in pids]
+    for p in (new[0],new[-1],next(l.split()[1] for l in L if l.startswith('never ')),'zz99999'):
+        try: guard.allowed(p)
+        except guard.Refused: continue
+        raise RuntimeError('the guard let a plate through that must stay closed')
+    print(f'guard: the two used plates open in this copy, plates of the contest refused')
 def main(way,C,O,T,pair):
     C,O,T=[os.path.abspath(x)+'/' for x in(C,O,T)]; os.makedirs(O); os.makedirs(T,exist_ok=True); W=O+'code/'; shutil.copytree(C,W,ignore=shutil.ignore_patterns('__pycache__','sizes','sim_old','null_w_out','practice6*','practice_keys','saved_llw3','records','viewer_b')); H=hashes(C); sys.path.insert(0,W); os.chdir(W)
     r=next(x for x in csv.DictReader(open('viewer_pairs.csv')) if x['name']==pair); import guard; CL=guard.closed()
@@ -26,6 +41,7 @@ def main(way,C,O,T,pair):
             open(T+p+'.ok','w').close(); os.makedirs(T+'again',exist_ok=True)
             for x in('.fits.fz','.json'):          # tails.py needs the scans once more; without these it fetches them again
                 if way=='contest' and not os.path.exists(T+'again/'+p+x): os.link(T+p+x,T+'again/'+p+x)
+    if way=='contest': world(W,(r['A'],r['B']))
     def run(*a,ok=True):
         p=subprocess.run([sys.executable,'-B',*a],cwd=W,env=env,capture_output=True,text=True); t=(p.stdout+p.stderr).strip(); print(f"{a[0] if a[0]!='-c' else 'count'} {a[1] if a[0]=='practice.py' else ''}: exit {p.returncode}. {t[-420:]}",flush=True)
         if p.returncode and ok: raise RuntimeError(f'{a[0]} ended with {p.returncode}: '+t[-1500:])
@@ -57,4 +73,5 @@ if __name__=='__main__':
     if os.path.exists(O): sys.exit('OUT exists already: take a new folder')
     try: H=main(way,C,O,T,pair); w='PASSED'; why=''
     except (Exception,SystemExit) as e: H=hashes(C); w='FAILED'; why=f'{type(e).__name__}: {e}\n'
+    for x in('POSTED','CODE_SHA256'): os.path.exists(O+'code/'+x) and os.remove(O+'code/'+x)          # the invented entry does not outlive the gate
     os.makedirs(O,exist_ok=True); open(O+'GATE_RUN.txt','w').write(f"GATE {way} {w} {pair} {time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())} {platform.system()} {platform.machine()} python {platform.python_version()} numpy {numpy.__version__}\n"+''.join(f'{h}  {f}\n' for f,h in sorted(H.items()))+why); print(why+f'GATE {way} {w}. SHA-256 of GATE_RUN.txt',hashlib.sha256(open(O+'GATE_RUN.txt','rb').read()).hexdigest()); sys.exit(w!='PASSED')
