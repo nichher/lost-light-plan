@@ -14,6 +14,7 @@ area_own.csv
 aster.py
 band62.py
 band62.txt
+bodies.py
 bright.csv
 chance.csv
 chance_show.py
@@ -176,6 +177,7 @@ tail_number.txt
 tails.py
 ten_alone.py
 test_429.py
+test_bodies.py
 test_double.py
 test_eight.py
 test_extra.py
