@@ -3,7 +3,7 @@ import sys,os,numpy as np,pandas as pd
 from core import *
 import seal,stats,settings,guard,limit,twins
 KR=seal.key(os.environ['HP_KEYS'],'result.key'); L=pd.read_csv(sys.argv[1],dtype={'obs':str}); g=lambda n:seal.get(H+n+'.bin',KR) if os.path.exists(H+n+'.bin') else None
-NF=H+'N_fixed.txt'; L=L[:int(open(NF).read().split()[0])] if os.path.exists(NF) else L; PLAN=any(p in guard.CLOSED for p in L.A)
+NF=H+'N_fixed.txt'; L=L[:int(open(NF).read().split()[0])] if os.path.exists(NF) else L; CL=guard.closed(); PLAN=any(CL.get(p) in('new','never') for p in L.A)
 if PLAN and not os.path.exists(NF): sys.exit('N is not fixed yet')
 R={r.name:g('res/'+r.name) for r in L.itertuples()}; drop=[n for n,x in R.items() if x is None]; R={n:x for n,x in R.items() if x}; T0,T2,O,AS_=g('tally'),g('tally2'),g('nights'),g('aster'); T=T0 and T0['T']; info={r.name:r for r in L.itertuples()}
 dur={}

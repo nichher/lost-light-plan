@@ -111,7 +111,7 @@ def one(r):
         e['stage']=st; got.append(e)
     CH=Checks(); c0=uv(r.ra,r.de); ms=match(X,Y,bv,c0,offsets(two,Q)); ms=[(*m,l) for m,l in zip(ms,CH.judge(ms,X,Y,'local'))]; real=[m[1:] for m in ms if m[0]==0]; sh=[m for m in ms if m[0]>0]      # shift number, source on A, source on B, reason
     # ordinary stars of the same plate beside every matched spot (true and shifted), for the viewers. HP_REFS=N, practice only: also for N other unlisted spots a plate and N found planted flashes of the open kind
-    more=int(os.environ.get('HP_REFS','0')); more=0 if r.A in guard.CLOSED or r.B in guard.CLOSED else more; rr=np.random.default_rng(int(hashlib.sha256(('neighbours'+r.name).encode()).hexdigest()[:8],16)); extra=[]
+    more=int(os.environ.get('HP_REFS','0')); CL=guard.closed(); more=0 if any(CL.get(p) in('new','never') for p in(r.A,r.B)) else more; rr=np.random.default_rng(int(hashlib.sha256(('neighbours'+r.name).encode()).hexdigest()[:8],16)); extra=[]
     chance=drawn(H1['chance'],X,Y,bv,c0,CH,[t['u'] for t in truth if t['u'] is not None],3*RM0*Q) if H1.get('chance') else []          # practice only: chance matches by the frozen rule of the practice
     for n,(P,rec,x) in enumerate(((A2,X,q[0]),(B2,Y,q[1]))): i={m[1+n] for m in ms}|{m[n] for m in chance}; rec['ref']={int(k):like(P,x,rec['u'][k],float(rec['G'][k])) for k in sorted(i)}
     for P,rec,x in((A2,X,q[0]),(B2,Y,q[1])):          # ordinary stars of this plate against their neighbours: the measure of way C, and NTEST more that no limit ever sees

@@ -1,7 +1,7 @@
 """timing.py NAME : processor seconds of each part of one pair (a USED pair), measured inside the real program. Download and disk apart"""
 import sys,os,time,json,csv,functools; name=sys.argv[1]; LISTF=sys.argv[2] if len(sys.argv)>2 else 'ten.csv'
 import search as S,core,ext,pair,dl,narrow,guard,seal,refit; import pandas as pd
-r=next(x for x in pd.read_csv(LISTF,dtype={'obs':str}).itertuples(index=False) if x.name==name); assert r.A not in guard.CLOSED and r.B not in guard.CLOSED
+r=next(x for x in pd.read_csv(LISTF,dtype={'obs':str}).itertuples(index=False) if x.name==name); CL=guard.closed(); assert all(CL.get(p) not in('new','never') for p in(r.A,r.B))
 T={}; stack=[]
 def wrap(mod,f,lab):
     g=getattr(mod,f)

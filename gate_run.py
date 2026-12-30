@@ -16,8 +16,8 @@ def passed(gate,C,way):
     d=sorted(f for f in (set(h)|set(n))-{'gate_run.py'} if h.get(f)!=n.get(f)); return 'programs changed since the gate run: '+' '.join(d) if d else ''
 def main(way,C,O,T,pair):
     C,O,T=[os.path.abspath(x)+'/' for x in(C,O,T)]; os.makedirs(O); os.makedirs(T,exist_ok=True); W=O+'code/'; shutil.copytree(C,W,ignore=shutil.ignore_patterns('__pycache__','sizes','sim_old','null_w_out','practice6*','practice_keys','saved_llw3','records','viewer_b')); H=hashes(C); sys.path.insert(0,W); os.chdir(W)
-    r=next(x for x in csv.DictReader(open('viewer_pairs.csv')) if x['name']==pair); import guard
-    if any(r[p] in guard.CLOSED for p in 'AB'): sys.exit('a closed plate: refused')
+    r=next(x for x in csv.DictReader(open('viewer_pairs.csv')) if x['name']==pair); import guard; CL=guard.closed()
+    if any(CL.get(r[p]) in('new','never') for p in 'AB'): sys.exit('a closed plate: refused')
     for f in('practice_pairs.csv','practice_reserve.csv'):          # lists of the practice that ended void; no practice is planned any more, so they may be missing
         if os.path.exists(f) and any(pair==x['name'] or {r['A'],r['B']}&{x['A'],x['B']} for x in csv.DictReader(open(f))): sys.exit('this pair is in a practice list: refused')
     env={**os.environ,'HP_HOME':O+'out/','HP_TMP':T,'HP_KEYS':O+'keys','HP_LOCK':O+'out/dl.lock','OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','PYTHONDONTWRITEBYTECODE':'1'}; os.makedirs(O+'out'); os.makedirs(O+'keys/hidden',mode=0o700); os.chmod(O+'keys',0o700)

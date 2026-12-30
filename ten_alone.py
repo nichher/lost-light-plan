@@ -4,7 +4,7 @@ import os,sys,csv,subprocess,shutil,secrets,copy,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 if __name__=='__main__':
     if os.environ.get('REAL')!='yes': sys.exit('DRY: nothing started, nothing fetched. This would work on a pair of the list '+sys.argv[1]+'. To run it, set REAL=yes by hand')
-    LI,k,O,T=os.path.abspath(sys.argv[1]),int(sys.argv[2]),os.path.abspath(sys.argv[3])+'/',os.path.abspath(sys.argv[4])+'/'; r=dict(list(csv.DictReader(open(LI)))[k]); import guard; assert r['A'] not in guard.CLOSED and r['B'] not in guard.CLOSED,'closed plate'
+    LI,k,O,T=os.path.abspath(sys.argv[1]),int(sys.argv[2]),os.path.abspath(sys.argv[3])+'/',os.path.abspath(sys.argv[4])+'/'; r=dict(list(csv.DictReader(open(LI)))[k]); import guard; CL=guard.closed(); assert all(CL.get(r[p]) not in('new','never') for p in 'AB'),'closed plate'
     import seal,hide; H=os.path.dirname(os.path.abspath(__file__))+'/'; nm=r['name']; r['name']='X'+nm; AS=206264.8; os.makedirs(O,exist_ok=True); f=O+'one.csv'; w=csv.DictWriter(open(f,'w'),r.keys(),lineterminator='\n'); w.writeheader(); w.writerow(r); del w
     P=hide.plan(('ten alone '+nm).encode(),[nm],[1.],kind=dict(S=5,U=3,F=1,s1=1),ncopy=1,per=10,ndecoy=0); ten=next(iter(P.values()))['flashes']
     def go(way,fl):

@@ -9,7 +9,7 @@ def same(a,b,where=''):
     except ValueError: return [where]
 if __name__=='__main__':
     if os.environ.get('REAL')!='yes': sys.exit('DRY: nothing started, nothing fetched. This would work on a pair of the list '+sys.argv[1]+'. To run it, set REAL=yes by hand')
-    LI,k,O,T=os.path.abspath(sys.argv[1]),int(sys.argv[2]),os.path.abspath(sys.argv[3])+'/',os.path.abspath(sys.argv[4])+'/'; r=list(csv.DictReader(open(LI)))[k]; import guard; assert r['A'] not in guard.CLOSED and r['B'] not in guard.CLOSED,'closed plate'; import seal; H=os.path.dirname(os.path.abspath(__file__))+'/'; R=[]; random.seed(1)
+    LI,k,O,T=os.path.abspath(sys.argv[1]),int(sys.argv[2]),os.path.abspath(sys.argv[3])+'/',os.path.abspath(sys.argv[4])+'/'; r=list(csv.DictReader(open(LI)))[k]; import guard; CL=guard.closed(); assert all(CL.get(r[p]) not in('new','never') for p in 'AB'),'closed plate'; import seal; H=os.path.dirname(os.path.abspath(__file__))+'/'; R=[]; random.seed(1)
     for way in('plain','paused'):
         D=O+way+'/'; os.makedirs(D,exist_ok=True); shutil.copy(H+'ngc_s.csv',D); p=subprocess.Popen([sys.executable,H+'search.py',LI,str(k),str(k+1)],env={**os.environ,'HP_HOME':D,'HP_TMP':T,'HP_KEYS':O+'keys','HP_KEEP':'1','HP_LOCK':O+'dl.lock','HP_ORDER':'1','OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1'},stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True); n=0; t=time.time()
         while p.poll() is None:

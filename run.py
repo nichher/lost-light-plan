@@ -137,8 +137,8 @@ if __name__=='__main__':
     lk=open(out+'run.lock','w')
     try: fcntl.flock(lk,fcntl.LOCK_EX|fcntl.LOCK_NB)
     except OSError: sys.exit('a run is already going in this folder')
-    os.environ.update(HP_HOME=out,HP_TMP=tmp,HP_LOCK=out+'dl.lock'); os.environ.setdefault('HP_GAIA',out+'gaia'); os.environ.setdefault('HP_KEYS',os.path.expanduser('~/.lostlight')); end=float('inf'); import guard,settings,shutil
-    if any(r[p] in guard.CLOSED for r in csv.DictReader(open(listf)) for p in('A','B')):
+    os.environ.update(HP_HOME=out,HP_TMP=tmp,HP_LOCK=out+'dl.lock'); os.environ.setdefault('HP_GAIA',out+'gaia'); os.environ.setdefault('HP_KEYS',os.path.expanduser('~/.lostlight')); end=float('inf'); import guard,settings,shutil; CL=guard.closed()
+    if any(CL.get(r[p]) in('new','never') for r in csv.DictReader(open(listf)) for p in('A','B')):
         if not guard.posted(): sys.exit('nothing is fetched. '+guard.why())
         end=calendar.timegm(time.strptime(guard.start(),'%Y-%m-%d'))+(settings.LASTDAY+1)*86400
     shutil.copy(HERE+'ngc_s.csv',out); import heat; WA=heat.Watch() if q.laptop else None

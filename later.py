@@ -23,7 +23,7 @@ if '--jpl' in sys.argv:                 # fixed rule: only if SkyBoT has not ans
 HC=os.environ.get('HP_COPIES',H+'copies').rstrip('/')+'/'
 MAXIMG=settings.MAXIMG; NREP=10; FEW=599; MAXARC=500; KEEP=3; NFILL=60;               # largest viewing set; pictures shown twice to each viewer; pictures of ordinary unlisted spots mixed in
 done=[r for r in L.itertuples(index=False) if os.path.exists(H+f'res/{r.name}.bin')]
-PLAN=any(p in guard.CLOSED for r in L.itertuples() for p in(r.A,r.B)); NF=H+'N_fixed.txt'          # the real list: nothing may be looked at before N is fixed
+CL=guard.closed(); PLAN=any(CL.get(p) in('new','never') for r in L.itertuples() for p in(r.A,r.B)); NF=H+'N_fixed.txt'          # the real list: nothing may be looked at before N is fixed
 if PLAN:
     if os.path.exists(NF): NFIX=int(open(NF).read().split()[0]); keep=set(L.name[:NFIX]); done=[r for r in done if r.name in keep]
     elif step not in('fixn','none'): sys.exit('N is not fixed yet: run `later.py LIST fixn` first. Nobody looks at any result before that')

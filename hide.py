@@ -120,5 +120,6 @@ if __name__=='__main__':
             r=dict(by[p['pair']]); p['avoid']=Z.get(p['pair'],[]); r['name']='X'+c; O.append(r)      # places of matches of the main search that both viewers passed: nothing is planted near them
         bad=freezevalues.codecheck(HERE,REQUIRED)
         if bad: sys.exit('code differs from CODE_SHA256: '+', '.join(bad))
+        if sha(open(L,'rb').read())!=fz['run_order_sha256'] or sha(open(M+'basis.csv','rb').read())!=an['basis_sha256'] or sha(open(M+'zones.enc','rb').read())!=an['zones_sha256']: sys.exit('the list, the basis or the closed places changed while the plan was made: nothing is written')
         O.sort(key=lambda r:r['name']); w=csv.DictWriter(open('copies.csv','w'),O[0].keys(),lineterminator='\n'); w.writeheader(); w.writerows(O)
         print(len(O),'copies listed in copies.csv. SHA-256 of the closed plan',seal.put({'X'+c:p for c,p in P.items()},F+'/plan.enc',seal.key(F,'hide.key')))
