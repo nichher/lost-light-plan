@@ -32,6 +32,7 @@ design62.py
 design62.txt
 dl.py
 drand_check.py
+eight.py
 expect_n.csv
 expect_n.json
 expect_n.py
@@ -176,6 +177,7 @@ tails.py
 ten_alone.py
 test_429.py
 test_double.py
+test_eight.py
 test_extra.py
 test_failtext.py
 test_film.py

@@ -1,12 +1,13 @@
 Form of the freeze entry (rules, part 9). Nothing in it is filled in yet. The entry is posted as a comment under the plan. `hide.py post` and `freeze.py make --final` print the lines that a program can know.
 
-In words, above the block: the plan is frozen; what changed since the last version; no scan or picture of a plate of the list was asked for; the two exceptions (brightness lists of two stars, small squares in early practice).
+In words, above the block: the plan is frozen; what changed since the last version; no scan or picture of a plate of the list was asked for; the two exceptions (brightness lists of eight stars, small squares in early practice).
 
 BEGIN LOST LIGHT VALUES
 rules_sha256 = 
 plan_sha256 = 
 disclosure_sha256 = 
 run_order_sha256 = 
+closed_plates_sha256 = 
 code_sha256 = 
 gate_sha256 = 
 gate_command = python3 gate_run.py contest CODE OUT TMP T186
@@ -16,6 +17,14 @@ commit =
 registration = 
 registration_time_utc = 
 last_change_utc = 
+last_change_url = 
+version_posted_utc = 
+version_posted_url = 
+invited_reviewers = none-posted
+reviewer_comments = none
+comment_answers_url = 
+comments_answered_through_utc = 
+team_accounts = 
 secret_hash = 
 secret_made_with = python3 hide.py commit SEEDFILE
 chain_hash = 52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971

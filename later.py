@@ -16,7 +16,7 @@ Before all this, for the real list:
 Then summary.py."""
 import sys,os,json,csv,hashlib,secrets,functools,numpy as np,pandas as pd
 from core import *
-import seal,cutouts,settings,guard,datetime,knock,horizons
+import seal,cutouts,settings,guard,datetime,knock,horizons,eight
 KEYS=os.environ['HP_KEYS']; KR=seal.key(KEYS,'result.key'); L=pd.read_csv(sys.argv[1],dtype={'obs':str}); step=sys.argv[2]
 if '--jpl' in sys.argv:                 # fixed rule: only if SkyBoT has not answered for 24 hours; run aster.py first, which makes the table
     import core,glob; from scipy.interpolate import CubicSpline; z=np.load(sorted(glob.glob(H+'aster_*.npz'))[0]); core.JPL=(CubicSpline(z['jd'],z['u'],axis=1),z['jd'],z['V'],z['name'])
@@ -223,7 +223,8 @@ if step=='extra':
                 for p,i,d in((o['A'],a,h[0]),(o['B'],b,h[1])):
                     r=plate(p); u,G=r['u'][i],float(r['G'][i]); own=N.ask(u,G,r['jd'],Q,10**6); d.update({k:v for k,v in own.items() if not any(abs(k-x)<.6 for x in d)}); cutouts.everything(u,G,r['jd'],Q,d,log,seen,memo,lambda:len(shown())>=KSEEN)
                 s=shown(); u=min(len(h[0]),len(h[1])); kn=(second(o['A'],a),second(o['B'],b)); R=result(n); pa=plate(o['A']); jpl=bodies(pa['u'][a],R['jd'],R['obs'],max(plate(o['A'])['depth'],plate(o['B'])['depth']),float(max(pa['G'][a],plate(o['B'])['G'][b])))          # second look for asteroids at JPL; a survivor explained there, or one of a one-site pair whose second image could be tested on neither plate, cannot count for 'found' and stays in the limit
-                out.setdefault(n,[]).append(dict(second=kn,jpl=jpl,other=any(x[-1] for x in jpl) or (kn==('untested','untested') and not R['two']),a=a,b=b,nights=(len(h[0]),len(h[1])),shown=s,leaves=len(s)>=KSEEN,few=len(s)<KSEEN and u<cutouts.MINALL,asked=log.get('n',0))); seal.put(out,H+'extra_part.bin',KR); print('one survivor done',flush=True)
+                far,near8=eight.counts((pa['u'][a],plate(o['B'])['u'][b]),t['jd'])          # one of the eight stars of DISCLOSURE.md, point 1, within 45 arcsec: cannot count for 'found'
+                out.setdefault(n,[]).append(dict(second=kn,jpl=jpl,eight=near8,other=not far or any(x[-1] for x in jpl) or (kn==('untested','untested') and not R['two']),a=a,b=b,nights=(len(h[0]),len(h[1])),shown=s,leaves=len(s)>=KSEEN,few=len(s)<KSEEN and u<cutouts.MINALL,asked=log.get('n',0))); seal.put(out,H+'extra_part.bin',KR); print('one survivor done',flush=True)
     except (cutouts.Stall,cutouts.polite.Busy): stopped(lambda: seal.put(memo,mf,KR))
     seal.put(memo,mf,KR); seal.put(out,H+'extra.bin',KR); print('step extra complete')
 def whole(K,HC):
