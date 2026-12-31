@@ -10,6 +10,7 @@ Plan for Project Lost Light: a search for short flashes on 2,100 simultaneous Ha
 - `run_order.csv`: the 2,100 pairs, in search order. SHA-256 `90a5922077526fafe2581867452d17b9ec7639179b251349f177237854951278`.
 - `struck.csv`: the pairs struck for faulty records, with the reason.
 - `CODE_FILES.txt`, `CODE_SHA256.draft`: all files that will be frozen. Check them with `python3 freeze.py check`.
+- `GATE_RUN.txt`: the record of the passed gate (rules, part 9). `launcher.py`, which starts the programs and must stand apart from them, is in the branch `launcher`.
 - `WITHHELD.md`: what is not here, and why. `FREEZE_ENTRY_TEMPLATE.txt`: the form of the freeze entry.
 - `SHA256SUMS`: the hash of every file here. `RULES_v6.4.md` and older change lists are kept for comparison, `PLAN_v6.4.md` is the plan as first posted.
 
