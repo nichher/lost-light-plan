@@ -6,10 +6,10 @@ if sys.argv[1:2]==['step']:
     w=sys.argv[2]; import cutouts,knock
     def ev(u,G,jd,Q,d,log,seen,memo,stop): d.update({jd+100.*k:False for k in range(1,190)})
     cutouts.everything=ev
-    import bodies,pandas as pd; HIT=dict(name='17 Thetis',dist_arcsec=5.,mag=11.6,sigma_arcsec=.1); JD=float(sys.argv[3]); day=lambda jd: round(jd-JD)
+    import bodies,pandas as pd; HIT=dict(name='17 Thetis',dist_arcsec=5.,mag=11.6,sigma3_arcsec=.1); JD=float(sys.argv[3]); day=lambda jd: round(jd-JD)
     bodies.jpl=lambda u,jd,o,d: None if w=='silent' else [HIT] if w=='body' and day(jd)==0 or w=='before' and day(jd)==-1 or w=='after' and day(jd)==1 else [dict(HIT,dist_arcsec=900.)]
     bodies.skybot=lambda u,jd,o: [dict(name='4 Vesta',dist_arcsec=20.,mag=7.)] if w=='skybot' and day(jd)==1 else []
-    bodies.planets=lambda u,jd: []
+    bodies.planets=lambda u,jd,o: []
     import csv; first={r['A'] for r in csv.DictReader(open(LIST))}; init=knock.Plate.__init__
     def new(s,P,*a): init(s,P,*a); s.pid=P['pid']
     knock.Plate.__init__=new

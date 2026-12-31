@@ -2,18 +2,18 @@
   contest : the pair as an ordinary pair, and again as a planted copy with 10 hidden flashes; then, as if one of its spots were a survivor, the two downloads for survivors: photos of jackets and glass (jackets.py) and the pictures of 1 degree (tails.py)
   practice: `make` with an invented seed for this one pair, search with chance matches, collect, judge, score, at small numbers. THE GATE'S OWN QUOTA: 40 flashes of each kind are planted and 2 of each kind are asked for (the practice itself plants at most 10 of a kind in a pair). With 10 planted, one pair of 5 would miss 2 of some kind by luck alone; that happened on 26 December and said nothing about the programs
 PAIR (default T186) must be one of the pairs that served to design the program (viewer_pairs.csv in CODE); plates of the contest, closed plates and pairs of a practice list are refused. HP_GAIA = star lists. Scans that lie in TMP are used, else they are fetched (0.93 GB, one at a time: reserve the archive). OUT must be new.
-Works on a copy of CODE. Writes OUT/GATE_RUN.txt: PASSED or FAILED, the pair, the time, the SHA-256 of every program and table in CODE. freeze.py --final and run.sh of the practice look for it. Prints counts and error texts of this used pair, no places"""
+Works on a copy of CODE. Writes OUT/GATE_RUN.txt: PASSED or FAILED, the pair, the time, the SHA-256 of every program (.py, this one included, tests not) in CODE; the tables stand with theirs in CODE_SHA256. freeze.py --final and run.sh of the practice look for it. Prints counts and error texts of this used pair, no places"""
 import os,sys,csv,json,time,shutil,hashlib,subprocess,platform,numpy
 NUMPY='2.4.6'          # the version of the plan and of the practice: the gate must run in the environment of the run
 def files(C): return sorted(f for f in os.listdir(C) if os.path.isfile(C+f) and f.endswith(('.py','.csv','.gz','.txt')) and not f.startswith(('test_','GATE','practice_run','practice_next','FREEZE','CODE_SHA')) and f not in('progress.md','one.csv','copies.csv'))
 def hashes(C): return {f:hashlib.sha256(open(C+f,'rb').read()).hexdigest() for f in files(C) if f.endswith('.py')}
 def passed(gate,C,way):
-    """does the file GATE_RUN.txt say PASSED for exactly these programs? -> '' or the reason why not. gate_run.py itself is left out: it searches and judges nothing"""
+    """does the file GATE_RUN.txt say PASSED for exactly these programs? -> '' or the reason why not. gate_run.py itself counts too (until version 6.5 it was left out)"""
     if not os.path.exists(gate): return 'no gate run: one used pair must go end to end first (gate_run.py)'
     L=open(gate).read().splitlines(); h=dict((l.split()[1],l.split()[0]) for l in L if len(l.split())==2 and len(l.split()[0])==64); n=hashes(C)
     if not L or not L[0].startswith(f'GATE {way} PASSED'): return 'the gate run did not pass'
     if f'numpy {NUMPY}' not in L[0]: return f'the gate ran with another numpy than {NUMPY}'
-    d=sorted(f for f in (set(h)|set(n))-{'gate_run.py'} if h.get(f)!=n.get(f)); return 'programs changed since the gate run: '+' '.join(d) if d else ''
+    d=sorted(f for f in set(h)|set(n) if h.get(f)!=n.get(f)); return 'programs changed since the gate run: '+' '.join(d) if d else ''
 def world(W,pids):
     """guard.py opens nothing before the freeze, and the gate comes before the freeze. So the gate works in its own copy of the folder with an INVENTED freeze entry, dated 2099: there the two used plates stand as 'open'; the plates of the contest open only at the run start, which lies in 2099, so here never. Checked at once, and taken away at the end"""
     import freezevalues as f

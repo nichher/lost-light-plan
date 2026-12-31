@@ -28,7 +28,12 @@ def codecheck(here,required=()):
         else:
             if os.path.isabs(f) or not os.path.isfile(q) or sha(q)!=h: bad.append(f)
     return bad+[f+' (not in CODE_SHA256)' for f in required if f.encode() not in seen]
-def unix(t): return calendar.timegm(time.strptime(t,'%Y-%m-%dT%H:%M:%SZ' if 'T' in t else '%Y-%m-%d'))
+def unix(t):
+    """UTC text -> Unix time. A day or a time that does not exist (30 February, 24:61) refuses, it does not crash and is not carried over"""
+    try: n=calendar.timegm(time.strptime(t,'%Y-%m-%dT%H:%M:%SZ' if 'T' in t else '%Y-%m-%d'))
+    except ValueError: sys.exit('no such day or time: '+t)
+    if utc(n)[:len(t)]!=t: sys.exit('no such day or time: '+t)          # second 60 or 61
+    return n
 def utc(t): return time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(t))
 def round_at(t,genesis=GENESIS,period=PERIOD):
     """number of the first round that comes out at or after the Unix time t (round 1 comes out at `genesis`)"""
@@ -58,6 +63,7 @@ def read(f,want):
     for k,p in form.items():
         if k not in v: sys.exit('missing in the entry: '+k)
         if not re.fullmatch(p,v[k]): sys.exit(f'wrong form in the entry: {k}')
+        if p in(UTC,DAY): unix(v[k])
     return v
 def freeze(f):
     """the freeze entry with everything that follows from its own numbers"""

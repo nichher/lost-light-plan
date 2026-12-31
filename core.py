@@ -306,10 +306,10 @@ DOWN=[0]
 JPL=None      # reserve table of asteroids: set by later.py --jpl
 def sso(u,jd,obs,G,depth):
     """known asteroid, comet or planet within 120 arcsec and bright enough; planets also by our own computation. A failed lookup gives '?' and is repeated later"""
-    from astropy.coordinates import get_body,solar_system_ephemeris; from astropy.time import Time; t=Time(jd,format='jd')
-    for b,r in(('mercury',120),('venus',300),('mars',120),('jupiter',900),('saturn',400),('uranus',120),('neptune',120),('moon',7200)):
-        p=get_body(b,t); v=uv(p.ra.deg,p.dec.deg)
-        if np.linalg.norm(v-u)*AS<r: return 'planet '+b
+    import bodies
+    P=bodies.seen_from(float(jd),obs)          # as seen from the observatory; the same circles as for survivors
+    for b,r in bodies.CIRCLES:
+        if np.linalg.norm(P[b]-u)*AS<=r: return 'planet '+b
     if JPL is not None:
         p=JPL[0](jd); p/=np.linalg.norm(p,axis=1,keepdims=True); s=np.linalg.norm(p-u,axis=1)*AS; v=np.array([np.interp(jd,JPL[1],a) for a in JPL[2][s<120]]); n=JPL[3][s<120][v<depth+1.2]
         return 'asteroid '+str(n[0]) if len(n) else ''

@@ -1,7 +1,7 @@
 """bodies.py : known bodies of the solar system at the place of a TRUE survivor, on three intervals (rules, part 2, point 3): the overlap of the two recorded exposures, and the same 24 hours earlier and later;
 each at its start, middle and end; at SkyBoT (asteroids, comets) and at JPL, planets and the Moon by our own computation. 27 answers. A hit, or an answer that is missing or incomplete after 24 hours: the survivor cannot count
 for 'found' and stays in the limit. ask(...) -> (may count, reasons, rows for the log). A service that does not answer raises Wait until 24 hours after its first failure; answers already given are kept in memo. Used by later.py, step extra"""
-import json,math,numbers,re,time,urllib.parse,urllib.request
+import functools,json,math,numbers,re,time,urllib.parse,urllib.request
 import numpy as np
 import horizons
 FIELD='exposure list of the archive, field expdate (middle of the exposure, UTC) and exptime (minutes)'
@@ -33,10 +33,10 @@ def may_count_for_found(recorded_ok, depth, answers):
                 elif depth_ok and d <= 120 and m <= depth + 1.2:
                     reasons.append(f"skybot hit interval {a['interval']}")
             elif a["service"] == "jpl":
-                s = b.get("sigma_arcsec")
+                s = b.get("sigma3_arcsec")          # Horizons gives 3 sigma, not one
                 if not (_finite(d) and d >= 0 and _finite(m) and _finite(s) and s >= 0):
                     reasons.append(f"jpl missing/invalid field interval {a['interval']}")
-                elif depth_ok and d <= 120 + 3 * s and m <= depth + 1.2:
+                elif depth_ok and d <= 120 + s and m <= depth + 1.2:
                     reasons.append(f"jpl hit interval {a['interval']}")
             else:
                 c = b.get("circle_arcsec")
@@ -74,8 +74,9 @@ def skybot(u,jd,obs):
 def jpl(u,jd,obs,depth):
     """every body that JPL names within 20 arcmin and up to depth + 2.5, with its place and 3-sigma from Horizons at that moment. None: no usable or no complete answer"""
     from astropy.time import Time
-    r,d=radec(u); h=r/15; s=lambda x:f'{int(x):02d}-{int(x*60%60):02d}-{x*3600%60:05.2f}'
-    q=dict([('mpc-code',obs),('obs-time',Time(jd,format='jd').strftime('%Y-%m-%d_%H:%M:%S')),('mag-required','true'),('two-pass','true'),('suppress-first-pass','true'),('fov-ra-center',s(h)),('fov-ra-hwidth',f'{min(.34/max(math.cos(math.radians(d)),.02),20):.3f}'),('fov-dec-center',('M' if d<0 else '')+s(abs(d))),('fov-dec-hwidth','0.34'),('vmag-lim',f'{depth+2.5:.1f}')])
+    r,d=radec(u); s=horizons.sexa; cd=math.cos(math.radians(d))
+    if cd<.02: return None          # within 1.1 degrees of a pole the field of 20 arcmin cannot be asked for in one piece: no answer, so no 'found'
+    q=dict([('mpc-code',obs),('obs-time',Time(jd,format='jd').strftime('%Y-%m-%d_%H:%M:%S')),('mag-required','true'),('two-pass','true'),('suppress-first-pass','true'),('fov-ra-center',s(r/15,24)),('fov-ra-hwidth',f'{.34/cd:.3f}'),('fov-dec-center',('M' if d<0 else '')+s(abs(d))),('fov-dec-hwidth','0.34'),('vmag-lim',f'{depth+2.5:.1f}')])
     try:
         st,t=web('https://ssd-api.jpl.nasa.gov/sb_ident.api?'+urllib.parse.urlencode(q),900); J=json.loads(t); L=J.get('data_second_pass') or []
         if st!=200 or 'summary' not in J: return None
@@ -83,27 +84,42 @@ def jpl(u,jd,obs,depth):
         if int(J.get('n_second_pass',-1))!=len(L) or not L: return None
         o=[]
         for x in L:
-            nm=x[0].strip(); m=re.match(r'(\d+) ',nm); g=re.search(r'\(([^)]+)\)',nm); c=re.match(r'([CP]/\S+ \S+|\d+P)',nm); cmd=f'DES={c[1]};CAP;' if c else m[1]+';' if m else f'DES={g[1]};' if g else nm+';'
-            a,b,v,sa,sb=horizons.place(cmd,jd,obs); e=math.hypot(((a-r+180)%360-180)*math.cos(math.radians(d)),b-d)*3600; o.append(dict(name=nm,dist_arcsec=float(e),mag=float(v) if v==v else num(re.sub('[^0-9.]','',str(x[6]))),sigma_arcsec=float(max(sa,sb)) if sa==sa and sb==sb else float('nan')))
+            nm=x[0].strip(); a,b,v,sa,sb=horizons.place(horizons.command(nm),jd,obs); e=math.hypot(((a-r+180)%360-180)*cd,b-d)*3600; s3=max(sa,sb)
+            if not e<=1900+(s3 if s3==s3 else 0): return None          # named in a box of 1,224 arcsec half width, but Horizons puts it elsewhere: not the same body
+            o.append(dict(name=nm,dist_arcsec=float(e),mag=float(v) if v==v else num(re.sub('[^0-9.]','',str(x[6]))),sigma3_arcsec=float(s3) if sa==sa and sb==sb else float('nan')))
         return o
     except Exception: return None
 CIRCLES=(('mercury',120.),('venus',300.),('mars',120.),('jupiter',900.),('saturn',400.),('uranus',120.),('neptune',120.),('moon',7200.))
-def planets(u,jd):
-    from astropy.coordinates import get_body
-    from astropy.time import Time
-    o=[]
-    for b,c in CIRCLES:
-        p=get_body(b,Time(jd,format='jd')); a,d=p.ra.rad,p.dec.rad; v=np.array([math.cos(d)*math.cos(a),math.cos(d)*math.sin(a),math.sin(d)]); o.append(dict(name=b,dist_arcsec=float(2*math.degrees(math.asin(min(1.,np.linalg.norm(v-np.asarray(u))/2)))*3600),circle_arcsec=c))
+SITE={'074':(26.4058,-29.038087,1406.57),'801':(288.4423,42.5054007,182.742),'H06':(254.4713,32.9032388,2232.38)}          # east longitude, latitude, metres: the places of these codes at JPL. H06 stands for both New Mexico stations, about 130 km away: at most 75 arcsec for the Moon, whose circle is 7,200
+@functools.lru_cache(64)
+def seen_from(jd,obs):
+    """{body: unit vector} as seen from the observatory (not from the middle of the Earth: for the Moon that is up to 3,500 arcsec), with the time the light needs, in the frame of the star places"""
+    from astropy.coordinates import EarthLocation,get_body_barycentric
+    from astropy.time import Time,TimeDelta
+    from astropy.utils import iers
+    import astropy.units as un
+    iers.conf.auto_download=False; iers.conf.iers_degraded_accuracy='ignore'; t=Time(jd,format='jd'); lo,la,h=SITE[obs]; km=lambda b,t: get_body_barycentric(b,t).xyz.to_value(un.km)
+    me=km('earth',t)+EarthLocation.from_geodetic(lo*un.deg,la*un.deg,h*un.m).get_gcrs(t).cartesian.xyz.to_value(un.km); o={}
+    for b,_ in CIRCLES:
+        v=km(b,t)-me
+        for _ in range(3): v=km(b,t-TimeDelta(np.linalg.norm(v)/299792.458,format='sec'))-me
+        o[b]=v/np.linalg.norm(v)
     return o
+def planets(u,jd,obs):
+    """None: no usable answer (an unknown observatory, or our own computation failed)"""
+    try: P=seen_from(float(jd),obs)
+    except Exception: return None
+    o=[dict(name=b,dist_arcsec=float(2*math.degrees(math.asin(min(1.,np.linalg.norm(P[b]-np.asarray(u))/2)))*3600),circle_arcsec=c) for b,c in CIRCLES]; return o if all(_finite(x['dist_arcsec']) for x in o) else None
 def ask(u,times,obs,depth,memo,now=time.time):
     """u: place (unit vector). times: jd_A, jd_B, dur_A, dur_B of the pair. depth: the fainter depth of the two plates. memo: a dict that the caller saves"""
     I=interval(*times)
     if I is None: return False,['no recorded interval/time zone'],[]
+    if len(u)!=3 or not all(_finite(x) for x in u) or abs(math.sqrt(sum(x*x for x in u))-1)>1e-6: return False,['the place is not a unit vector'],[]
     A=[]; rows=[]; late=[]
     for k in(-1,0,1):
         for ep,jd in zip(('start','middle','end'),I):
             jd+=k
-            for sv,f in(('skybot',lambda: skybot(u,jd,obs)),('jpl',lambda: jpl(u,jd,obs,depth)),('planet_moon',lambda: planets(u,jd))):
+            for sv,f in(('skybot',lambda: skybot(u,jd,obs)),('jpl',lambda: jpl(u,jd,obs,depth)),('planet_moon',lambda: planets(u,jd,obs))):
                 key=(sv,k,ep,round(jd,7),tuple(round(float(x),9) for x in u),obs,round(float(depth),3))
                 if key not in memo:
                     z=f()

@@ -13,7 +13,7 @@ def gate(way,code,out,ok):
 try:
     [os.makedirs(D+x) for x in('p','g')]; subprocess.run([sys.executable,'-B',C+'test_realfile.py'],env={**os.environ,'RF_KEEP':D+'p'},check=True,stdout=subprocess.DEVNULL); assert os.path.exists(D+'p/stars.npy')
     for way in WAY:
-        c=D+'c_'+way; make(PC if way=='practice' else C,c); assert gate_run.passed(D+'none',c+'/',way); print(way+':'); gate(way,c,D+'o_'+way,True); g=D+f'o_{way}/GATE_RUN.txt'; assert gate_run.passed(g,c+'/',way)=='' and 'did not pass' in gate_run.passed(g,c+'/','practice' if way=='contest' else 'contest'); open(c+'/core.py','a').write('# changed\n'); assert 'core.py' in gate_run.passed(g,c+'/',way); print(way+': gate passed; a changed program needs a new one'); shutil.rmtree(D+'o_'+way)
+        c=D+'c_'+way; make(PC if way=='practice' else C,c); assert gate_run.passed(D+'none',c+'/',way); print(way+':'); gate(way,c,D+'o_'+way,True); g=D+f'o_{way}/GATE_RUN.txt'; assert gate_run.passed(g,c+'/',way)=='' and 'did not pass' in gate_run.passed(g,c+'/','practice' if way=='contest' else 'contest'); t=open(c+'/gate_run.py').read(); open(c+'/gate_run.py','a').write('# changed\n'); assert 'gate_run.py' in gate_run.passed(g,c+'/',way); open(c+'/gate_run.py','w').write(t); assert gate_run.passed(g,c+'/',way)==''; open(c+'/core.py','a').write('# changed\n'); assert 'core.py' in gate_run.passed(g,c+'/',way); print(way+': gate passed; a changed program needs a new one'); shutil.rmtree(D+'o_'+way)
     if 'contest' in WAY: make(C,D+'c_old',old=True); t=gate('contest',D+'c_old',D+'o_old',False); assert 'not subscriptable' in t and 'GATE contest FAILED' in t; print('the fault of 25 December: the gate stops it')
     print('ALL OK')
 finally: shutil.rmtree(D)

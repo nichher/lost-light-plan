@@ -8,10 +8,11 @@ RUN_ORDER_PLATE_COLUMNS=('A','B')  # the two plate columns of run_order.csv; emp
 class Refused(SystemExit): pass
 def why(now=None,start=True):
     """'' if the plates of the list are open, else the reason why not"""
-    try: listcheck(closed())
-    except Refused as e: return str(e)
     f=HERE+'POSTED'
     if not os.path.exists(f) or not os.path.exists(HERE+'CODE_SHA256'): return 'the plan is not frozen: no freeze entry here'
+    if codecheck(): return 'code differs from the posted SHA-256 list'          # also for run.py and later.py, which ask only posted()
+    try: listcheck(closed())
+    except Refused as e: return str(e)
     try: v=freezevalues.freeze(f); freezevalues.against(v,code_sha256=freezevalues.sha(HERE+'CODE_SHA256'),run_order_sha256=freezevalues.sha(HERE+'run_order.csv'),closed_plates_sha256=freezevalues.sha(HERE+'closed_plates.txt'))
     except SystemExit as e: return 'the freeze entry does not fit: '+str(e)
     if start and (time.time() if now is None else now)<freezevalues.unix(v['run_start_utc']): return 'the run starts on '+v['run_start_utc']+' at 00:00 UTC'

@@ -27,7 +27,7 @@ def sky(nh):
     h=[]; W_=[p['area']*float(limit.rate(hide.B0,p['lim'],60.)) for p in P]; Q=hide.plan(g.bytes(16).hex().encode(),[p['name'] for p in P],W_,kind=dict(S=nh,U=nh,F=nh),ncopy=nh*3//5,per=5); by={p['name']:p for p in P}
     for c in Q.values():
         for f in c['flashes']: p=by[c['pair']]; s,r=f['shape'],f['d']; o=bool(g.random()<p['film'] and g.random()<found(s,r,PS[p['j']])); e=bool(o and g.random()<keep(s,r,p['j'])); h.append(dict(pair=p['name'],shape=s,mag=p['lim']-r,rel=-r,matched=o,left=o,live=o,eye=e,lim_ok=e,pi=c['pi'],q=f['q'],d=r))
-    seal.put(dict(undecided=(0,1),hidden=h,copies=60,decoys=0),H+'tally2.bin',KR); q=subprocess.run([sys.executable,'-B','summary.py',K+'/l.csv'],capture_output=True,text=True)
+    seal.put(dict(undecided=(0,1),hidden=h,copies=60,decoys=0,kind=(1.,{})),H+'tally2.bin',KR); q=subprocess.run([sys.executable,'-B','summary.py',K+'/l.csv'],capture_output=True,text=True)
     if 'LIMIT (95' not in q.stdout: sys.exit(q.stderr[-900:])
     lo=eval(re.search(r'slope 0.43: F (\{.*?\})',q.stdout)[1].replace('np.float64','')); o={}; DIAG.append([lo[s]/KEEP[s] for s in KEEP])
     for s in KEEP:
@@ -42,5 +42,5 @@ try:
             for b in BS: v=np.array([q[s,b] for q in z]); m,e=v[:,0].mean(),v[:,0].std(ddof=1)/M**.5; print(f'  {s} slope {b:.2f}: mean {m:.3f} +- {e:.3f}, scatter of one sky {v[:,0].std(ddof=1):.3f}; X5 / truth mean {v[:,1].mean():.3f}, X5 above the truth in {(v[:,1]>1).mean():.0%}'); ok&=(nh==80) or abs(m-1)<max(.03,3*e)
         d=np.array(DIAG); DIAG.clear(); print('  loss after the automatic steps, F / truth:',', '.join(f'{k} {a:.3f} +- {b:.3f} (one sky {c:.3f})' for k,a,b,c in zip(KEEP,d.mean(0),d.std(0,ddof=1)/M**.5,d.std(0,ddof=1))))
         sys.stdout.flush()
-    print('ALL OK' if ok else 'X IS WRONG')
+    print('ALL OK' if ok else 'X IS WRONG'); ok or sys.exit(1)
 finally: shutil.rmtree(K)
