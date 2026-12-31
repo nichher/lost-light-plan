@@ -28,9 +28,9 @@ try: go(M,lambda:86399.); raise SystemExit('did not wait')
 except b.Wait: assert not C
 may,why,_=go(M,lambda:86400.); assert not may and 'failed/incomplete jpl' in why[0]
 world(); assert go(M,lambda:90000.)[0]          # it answered late: the answer counts
-b.skybot,b.jpl,b.planets,_=REAL; row=' 4 | Vesta | 1 | 2 | MB | 6.5 | 0.1 | %s | 0 | 0 |'; H='# Flag: 1\n# Ticket: 1\n'
+b.skybot,b.jpl,b.planets,_=REAL; row=' 4 | Vesta | 1 | 2 | MB | 6.5 | 0.1 | %s | 0 | 0 |'; H='# Flag: 1\n# Ticket: 1\n# Num | Name | RA(h) | DE(deg) | Class | Mv | Err(arcsec) | d(arcsec) | dRA(arcsec/h) | dDEC(arcsec/h) | Dg(ua) | Dh(ua) \n'          # as SkyBoT wrote it on 31 December 2026
 def ans(st,t): b.web=lambda *a:(st,t); return b.skybot(U,2433129.9,'074')
-assert ans(204,'')==[] and ans(200,'') is None and ans(200,'# Flag: -1\nerror') is None and ans(200,'# Flag: 1\n') is None and ans(500,H+row%'1') is None and ans(200,H+'4 | Ves') is None; assert ans(200,H+'\n'.join(row%k for k in(10,20,30,40,50))+'\n')[4]['dist_arcsec']==50.; z=ans(200,H+(row%'9').replace('6.5','-')); assert z[0]['mag']!=z[0]['mag']
+assert ans(204,'')==[] and ans(200,'') is None and ans(200,'# Flag: -1\nerror') is None and ans(200,'# Flag: 1\n') is None and ans(200,'# Flag: 0\n') is None and ans(200,H) is None and ans(200,H.replace('Flag: 1','Flag: 0')+row%'1') is None and ans(200,H.replace(' Err(arcsec) |','')+row%'1') is None and ans(500,H+row%'1') is None and ans(200,H+'4 | Ves') is None; assert ans(200,H+'\n'.join(row%k for k in(10,20,30,40,50))+'\n')[4]['dist_arcsec']==50.; z=ans(200,H+(row%'9').replace('6.5','-')); assert z[0]['mag']!=z[0]['mag']
 def jp(st,j): b.web=lambda *a:(st,json.dumps(j)); return b.jpl(U,2433129.9,'074',12.)
 assert jp(200,dict(summary={},warning='no matching records'))==[] and jp(200,dict(summary={})) is None and jp(200,dict(error='x')) is None and jp(200,dict(summary={},n_second_pass=3,data_second_pass=[['4 Vesta (A807 FA)']])) is None
 # names: exactly this body or nobody

@@ -58,13 +58,13 @@ def num(x):
 def web(url,timeout):
     a=urllib.request.urlopen(url,timeout=timeout); return a.status,a.read().decode()
 def skybot(u,jd,obs):
-    """every asteroid and comet within 300 arcsec, none left out. A body without magnitude or distance stays in the answer with nan, so that it refuses. None: no usable answer"""
-    r,d=radec(u); q=urllib.parse.urlencode({'-ep':f'{jd:.6f}','-ra':f'{r:.6f}','-dec':f'{d:.6f}','-rs':300,'-mime':'text','-output':'basic','-observer':obs,'-refsys':'EQJ2000','-objFilter':'101','-from':'plate-pair-study'})
+    """every asteroid and comet within 300 arcsec, none left out (`-filter` 0: SkyBoT by itself leaves out bodies whose place is uncertain by 120 arcsec or more). A body without magnitude or distance stays in the answer with nan, so that it refuses. None: no usable answer"""
+    r,d=radec(u); q=urllib.parse.urlencode({'-ep':f'{jd:.6f}','-ra':f'{r:.6f}','-dec':f'{d:.6f}','-rs':300,'-mime':'text','-output':'basic','-observer':obs,'-refsys':'EQJ2000','-objFilter':'101','-filter':0,'-from':'plate-pair-study'})
     try: st,t=web('https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?'+q,120)
     except Exception: return None
     if st==204 and not t.strip(): return []
     f=re.search(r'# Flag: *(-?\d+)',t); L=[l for l in t.splitlines() if l.strip() and not l.startswith('#')]
-    if st!=200 or not f or int(f[1])<0 or (int(f[1])==0)!=(not L): return None
+    if st!=200 or not f or int(f[1])!=1 or not L or [y.strip() for y in t.split('# Num',1)[-1].splitlines()[0].split('|')][5:8]!=['Mv','Err(arcsec)','d(arcsec)']: return None          # flag 1 = answered; the columns are checked by their names. "Nothing there" is the empty page alone
     o=[]
     for l in L:
         x=[y.strip() for y in l.split('|')]

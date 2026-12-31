@@ -28,7 +28,7 @@ def deep(ra,de,rad=40):
             out.append((-2.5*np.log10(f) if f>0 else 99.,round(s[k].min(),1) if k.any() else 99,var))
     return out
 def skybot(ra,de,jd,obs,rs=600,tries=2):
-    p=urllib.parse.urlencode({'-ep':f'{jd:.5f}','-ra':f'{ra:.5f}','-dec':f'{de:.5f}','-rs':rs,'-mime':'text','-output':'basic','-observer':obs,'-refsys':'EQJ2000','-objFilter':'101','-from':'plate-pair-study'})
+    p=urllib.parse.urlencode({'-ep':f'{jd:.5f}','-ra':f'{ra:.5f}','-dec':f'{de:.5f}','-rs':rs,'-mime':'text','-output':'basic','-observer':obs,'-refsys':'EQJ2000','-objFilter':'101','-filter':0,'-from':'plate-pair-study'})
     fl=None
     for k in range(tries):                       # the service drops out now and then (Flag -1)
         try:
@@ -36,11 +36,11 @@ def skybot(ra,de,jd,obs,rs=600,tries=2):
             if a.status==204 and not t: return []          # seen on 30 December 2026: 'nothing there' is an empty answer with status 204. Asteroids and comets only (101): with the planets (111) the service fails for 1949, and we compute planets ourselves
         except Exception as e: t=''
         fl=re.search(r'# Flag: *(-?\d+)',t)
-        if fl and int(fl[1])>=0: break
+        if fl and int(fl[1])==1: break
         time.sleep(10*(k+1))
-    if not fl or int(fl[1])<0: return 'ERR'
+    if not fl or int(fl[1])!=1: return 'ERR'
     rows=[[y.strip() for y in l.split('|')] for l in t.splitlines() if l and not l.startswith('#')]
-    return sorted([(float(x[7]),x[1],float(x[5])) for x in rows if len(x)>7 and x[5] not in('','-')],key=lambda z:z[2])[:3]      # (distance arcsec, name, V)
+    return sorted([(float(x[7]),x[1],float(x[5])) for x in rows if len(x)>7 and x[5] not in('','-')],key=lambda z:z[2])      # (distance arcsec, name, V), all of them (until version 6.5 only the three brightest)
 def simbad(ra,de,r=45):
     q=f"SELECT main_id,otype_txt,DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',{ra},{de}))*3600 d FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra},{de},{r/3600})) ORDER BY d"
     try: return urllib.request.urlopen('https://simbad.cds.unistra.fr/simbad/sim-tap/sync?'+urllib.parse.urlencode(dict(request='doQuery',lang='adql',format='csv',query=q)),timeout=60).read().decode().splitlines()[1:4]

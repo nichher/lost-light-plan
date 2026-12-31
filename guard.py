@@ -1,8 +1,8 @@
 """No plate of the list may be asked for before the freeze. `closed_plates.txt`: 'new' = the 4,200 plates of run_order.csv, 'never' = every other plate that is closed for good (struck pairs, pairs of New Mexico used before, plates touched in practice), 'open' = a plate that may be opened (named one by one; a plate that does not stand in the file is not opened).
 What opens the 'new' plates: the file POSTED in this folder = a copy of the public freeze entry, saved from the public page by Nick (never by a program), see freezevalues.py. All of this must hold:
- the entry agrees with itself (run start = the day after the time that the host printed; both rounds by the formula; at least 72 hours from the last change to the registration, and every invited reviewer commented on this version or 7 days since the last change (rules part 9; the program checks the evidence in the entry, a person checks it against the page); registration before the entry); its code_sha256 is the SHA-256 of CODE_SHA256 here; its run_order_sha256 is that of run_order.csv here and its closed_plates_sha256 that of closed_plates.txt here; for a 'new' plate the run start (00:00 UTC) has come; and no file named in CODE_SHA256 has changed, checked before the list is read.
+ the entry agrees with itself (run start = the day after the time that the host printed; both rounds by the formula; at least 72 hours from the last change to the registration, and every invited reviewer commented on this version or 7 days since the last change (rules part 9; the program checks the evidence in the entry, a person checks it against the page); registration before the entry); its code_sha256 is the SHA-256 of CODE_SHA256 here; its run_order_sha256 is that of run_order.csv here and its closed_plates_sha256 that of closed_plates.txt here; its gate_sha256 is that of GATE_RUN.txt here, its numpy version is the one in use, its chain hash and public key are those of drand_check.py; for a 'new' plate the run start (00:00 UTC) has come; and no file named in CODE_SHA256 has changed, checked before the list is read.
 WHAT IT CANNOT DO: it reads a file on our own machine. It cannot see whether the entry is really public. That is on Nick, who saves the page and names himself in it, and anybody can compare: the entry is public with the time of its host."""
-import os,re,csv,time,freezevalues
+import os,re,csv,time,numpy,freezevalues,drand_check
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'
 RUN_ORDER_PLATE_COLUMNS=('A','B')  # the two plate columns of run_order.csv; empty refuses
 class Refused(SystemExit): pass
@@ -13,7 +13,7 @@ def why(now=None,start=True):
     if codecheck(): return 'code differs from the posted SHA-256 list'          # also for run.py and later.py, which ask only posted()
     try: listcheck(closed())
     except Refused as e: return str(e)
-    try: v=freezevalues.freeze(f); freezevalues.against(v,code_sha256=freezevalues.sha(HERE+'CODE_SHA256'),run_order_sha256=freezevalues.sha(HERE+'run_order.csv'),closed_plates_sha256=freezevalues.sha(HERE+'closed_plates.txt'))
+    try: v=freezevalues.freeze(f); freezevalues.against(v,code_sha256=freezevalues.sha(HERE+'CODE_SHA256'),run_order_sha256=freezevalues.sha(HERE+'run_order.csv'),closed_plates_sha256=freezevalues.sha(HERE+'closed_plates.txt'),gate_sha256=freezevalues.sha(HERE+'GATE_RUN.txt') if os.path.exists(HERE+'GATE_RUN.txt') else 'no gate record',numpy=numpy.__version__,chain_hash=drand_check.CHAIN,public_key=drand_check.KEY)
     except SystemExit as e: return 'the freeze entry does not fit: '+str(e)
     if start and (time.time() if now is None else now)<freezevalues.unix(v['run_start_utc']): return 'the run starts on '+v['run_start_utc']+' at 00:00 UTC'
     return ''
@@ -23,7 +23,7 @@ def start():
     return freezevalues.freeze(HERE+'POSTED')['run_start_utc']
 def codecheck():
     """every file named in CODE_SHA256 must be unchanged, and the programs that open plates must be named in it"""
-    return freezevalues.codecheck(HERE,('guard.py','freezevalues.py'))
+    return freezevalues.codecheck(HERE,('drand_check.py','freezevalues.py','guard.py'))
 def closed():
     """closed_plates.txt, read afresh at every asking (never at import): one form only, `new|never|open PLATE` a line, no plate twice, no empty line. A list that cannot be read whole opens nothing"""
     try: lines=open(HERE+'closed_plates.txt',encoding='utf-8').read().splitlines()
