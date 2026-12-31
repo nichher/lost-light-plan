@@ -52,3 +52,5 @@ zones_sha256 =
 END LOST LIGHT VALUES (this line without these words)
 
 Dates: YYYY-MM-DDThh:mm:ssZ; run_start_utc: YYYY-MM-DD.
+
+What the two times mean: entry_time_utc is the time that the host prints for the entry. From then on the plates of the list may be opened, once the copy (POSTED) is saved and everything in it fits. run_start_utc is day 0 of the calendar, the UTC day after the entry; it opens nothing. Version 6.4 waited for the next 00:00 UTC. What the change costs: nobody outside has a gap in which to see the entry before the first plate is opened.

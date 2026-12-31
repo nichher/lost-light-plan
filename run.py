@@ -9,7 +9,7 @@
   One search uses one thread. --workers 4 is enough: the line is slower than four searches. At most 6.
 LAPTOP START, once: its Python 3.14 cannot build the package 'sep'. So:  uv venv --python 3.12 ~/ll && uv pip install --python ~/ll/bin/python -r requirements.txt   and start everything with ~/ll/bin/python (PY=~/ll/bin/python for run.sh). Then:  ~/ll/bin/python run.py run_order.csv OUT TMP --laptop
 - When the goal is reached the list is at its end: N never grows beyond it.
-The list of the plan needs the file POSTED (guard.py): before that, not one plate is fetched."""
+The list of the plan needs the file POSTED, and the time of the freeze entry in it must have come (guard.py): before that, not one plate is fetched."""
 import sys,os,csv,json,time,threading,subprocess,hashlib,fcntl,calendar,urllib.error
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'
 class Broken(Exception): pass
