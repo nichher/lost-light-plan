@@ -1,5 +1,5 @@
 """freezevalues.py : reads the values of a PUBLIC entry (freeze entry, answers entry) and checks the files here against them. Used by guard.py and hide.py.
-  freezevalues.py check FILE         reads a copy of the freeze entry, works out the run start and both rounds a second time, compares every hash with the files here
+  freezevalues.py check FILE         reads a copy of the freeze entry, works out day 0 and both rounds a second time, compares every hash with the files here
 The file is a copy of the public page (ResearchHub, or the public repository if that place was down), saved by a PERSON from the page itself, never written by a program of ours. For the planting it is saved again from the page on that day; the copy made at the freeze is not enough.
 Read are lines `name = value` between the lines `BEGIN LOST LIGHT VALUES` and `END LOST LIGHT VALUES`, and three lines that the person adds under them from what the page shows: `entry_url`, `entry_time_utc` (time printed by the host, 2027-01-10T15:04:05Z), `copied_by`. A name that is missing, unknown, there twice, or has a value of the wrong form: refused."""
 import re,sys,os,json,time,calendar,hashlib
@@ -39,7 +39,7 @@ def round_at(t,genesis=GENESIS,period=PERIOD):
     """number of the first round that comes out at or after the Unix time t (round 1 comes out at `genesis`)"""
     return 1+max(0,-((genesis-t)//period) if t>genesis else 0)
 def dates(start):
-    """run start YYYY-MM-DD (00:00 UTC, the first moment of day 0) -> times and rounds of the public number: noon UTC of day 19 and of day 22"""
+    """day 0 as YYYY-MM-DD (from 00:00 UTC; plates may be opened before it, from the freeze entry on) -> times and rounds of the public number: noon UTC of day 19 and of day 22"""
     o={}
     for k,d in(('main',19),('fallback',22)): t=unix(start)+d*86400+43200; o[k+'_time_utc']=utc(t); o[k+'_round']=str(round_at(t))
     return o
@@ -68,7 +68,7 @@ def read(f,want):
 def freeze(f):
     """the freeze entry with everything that follows from its own numbers"""
     v=read(f,FREEZE); start=utc(unix(v['entry_time_utc'])//86400*86400+86400)[:10]
-    if v['run_start_utc']!=start: sys.exit(f"the entry came out on {v['entry_time_utc'][:10]}, so the run starts on {start}; the entry says {v['run_start_utc']}. Such an entry does not count: a new one is needed")
+    if v['run_start_utc']!=start: sys.exit(f"the entry came out on {v['entry_time_utc'][:10]}, so day 0 is {start}; the entry says {v['run_start_utc']}. Such an entry does not count: a new one is needed")
     for k,x in dates(start).items():
         if v[k]!=x: sys.exit(f'{k} in the entry is {v[k]}, by the formula it is {x}')
     reg,last=unix(v['registration_time_utc']),unix(v['last_change_utc'])

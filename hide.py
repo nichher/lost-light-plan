@@ -1,7 +1,7 @@
 """Hidden planted flashes. Nobody knows where they are before the main answers are hashed: the final seed mixes a secret (32 random bytes made and kept by Kitty, an AI; its labelled hash is posted in the freeze entry)
 with a public random number (drand, network "quicknet") that comes out after the main answers are hashed.
   hide.py commit SEEDFILE                 prints the labelled hash to be posted (run by Kitty). SEEDFILE: one line, 64 hex characters
-  hide.py post RUNSTART SEEDHASH          before the freeze entry, YYYY-MM-DD: writes posted.json and prints its values as they go into the entry: SHA-256 of CODE_SHA256, chain hash, public key, both rounds, the labelled hash, numpy version. An existing posted.json is NEVER replaced
+  hide.py post DAY0 SEEDHASH              before the freeze entry; DAY0 = the UTC day after it, YYYY-MM-DD: writes posted.json and prints its values as they go into the entry: SHA-256 of CODE_SHA256, chain hash, public key, both rounds, the labelled hash, numpy version. An existing posted.json is NEVER replaced
   (later.py LIST basis                    after the main viewing, before the main round: basis.csv = the pairs that count with their exposure; zones.enc = places to keep free. Their hashes are posted together with the hash of the main answers)
   hide.py fetch main|fallback FOLDER      asks all known sources for the round, keeps every reply in FOLDER, writes fetch_log.csv (time, source, answer, SHA-256). A copy from ANY other source may be put into FOLDER by hand
   hide.py copies LIST.csv MAIN KEYS SEEDFILE|none main|fallback FOLDER FREEZE_ENTRY ANSWERS_ENTRY     -> copies.csv (80 random names: 60 planted copies, 20 empty ones) and the closed plan KEYS/hidden/plan.enc; prints its SHA-256, and the SHA-256 of the plan written out as text (plan_text, appendix B), which anybody can work out again
@@ -93,7 +93,7 @@ if __name__=='__main__':
         bad=freezevalues.codecheck(HERE,REQUIRED)
         if bad: sys.exit('code differs from CODE_SHA256: '+', '.join(bad))
         try: h=open(HERE+'posted.json','x')
-        except FileExistsError: sys.exit('posted.json exists already: it is never replaced. If the freeze entry did not come out on the day before the run start, a person moves the old file away and says so in the new entry')
+        except FileExistsError: sys.exit('posted.json exists already: it is never replaced. If the freeze entry did not come out on the UTC day before day 0 (`run_start_utc`), a person moves the old file away and says so in the new entry')
         with h: json.dump(b,h,indent=1)
         print('\n'.join(f'{k} = {v}' for k,v in(('code_sha256',b['code_sha256']),('secret_hash',b['secret_hash']),('secret_made_with','python3 hide.py commit SEEDFILE'),('chain_hash',b['chain_hash']),('public_key',b['public_key']),('numpy',b['numpy']),('run_start_utc',sys.argv[2]),('main_round',b['main_round']),('main_time_utc',b['main_time']),('fallback_round',b['fallback_round']),('fallback_time_utc',b['fallback_time']))))
     if sys.argv[1]=='fetch':

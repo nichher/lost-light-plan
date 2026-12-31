@@ -15,7 +15,7 @@ def passed(gate,C,way):
     if f'numpy {NUMPY}' not in L[0]: return f'the gate ran with another numpy than {NUMPY}'
     d=sorted(f for f in set(h)|set(n) if h.get(f)!=n.get(f)); return 'programs changed since the gate run: '+' '.join(d) if d else ''
 def world(W,pids):
-    """guard.py opens nothing before the freeze, and the gate comes before the freeze. So the gate works in its own copy of the folder with an INVENTED freeze entry, dated 2099: there the two used plates stand as 'open'; the plates of the contest open only at the run start, which lies in 2099, so here never. Checked at once, and taken away at the end"""
+    """guard.py opens nothing before the freeze, and the gate comes before the freeze. So the gate works in its own copy of the folder with an INVENTED freeze entry, dated 2099: there the two used plates stand as 'open'; the plates of the contest open only at the time of the freeze entry, which lies in 2099, so here never. Checked at once, and taken away at the end"""
     import freezevalues as f
     L=open(W+'closed_plates.txt').read().splitlines(); assert not any(l.split()[1] in pids for l in L),'the used pair stands in closed_plates.txt'
     new=[l.split()[1] for l in L if l.startswith('new ')]; open(W+'closed_plates.txt','w').write('\n'.join(L+['open '+p for p in pids])+'\n')

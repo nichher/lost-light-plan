@@ -12,7 +12,7 @@
   copies2   reads the second answers, then the archive nights for the copies
   tally2    opens the secret plan -> tally2.bin
 Before all this, for the real list:
-  fixn      later.py run_order.csv fixn RUNSTART : fixes N (settings.py) from file names only. Every other step refuses to run before
+  fixn      later.py run_order.csv fixn DAY0 : fixes N (settings.py) from file names only. Every other step refuses to run before
 Then summary.py."""
 import sys,os,json,csv,hashlib,secrets,functools,numpy as np,pandas as pd
 from core import *
@@ -28,10 +28,10 @@ if PLAN:
     if os.path.exists(NF): NFIX=int(open(NF).read().split()[0]); keep=set(L.name[:NFIX]); done=[r for r in done if r.name in keep]
     elif step not in('fixn','none'): sys.exit('N is not fixed yet: run `later.py LIST fixn` first. Nobody looks at any result before that')
 if step=='fixn':
-    # later.py run_order.csv fixn RUNSTART : N = pairs tried in unbroken order (a pair given up after three tries counts as tried). Reads only file names, never a result
+    # later.py run_order.csv fixn DAY0 (`run_start_utc` of the freeze entry) : N = pairs tried in unbroken order (a pair given up after three tries counts as tried). Reads only file names, never a result
     if list(L.name)!=[r['name'] for r in settings.pairs()]: sys.exit('this is not the list of the plan')
     if os.path.exists(NF): sys.exit('N is fixed already: '+open(NF).read())
-    if PLAN and guard.posted() and sys.argv[3]!=guard.start(): sys.exit('the freeze entry says that the run started on '+guard.start())
+    if PLAN and guard.posted() and sys.argv[3]!=guard.start(): sys.exit('the freeze entry says that day 0 is '+guard.start())
     f=H+'failed.txt'; t=[l.split()[1] for l in open(f)] if os.path.exists(f) else []; n=settings.count({r.name for r in done},{x for x in t if t.count(x)>=3}); now=datetime.datetime.now(datetime.timezone.utc); last=datetime.datetime.strptime(sys.argv[3],'%Y-%m-%d').replace(tzinfo=datetime.timezone.utc)+datetime.timedelta(days=settings.LASTDAY+1)
     if n<settings.GOAL and now<last: sys.exit(f'{n} pairs tried in order; the goal is {settings.GOAL} and the last search day is not over. N stays open')
     if n<settings.BASE: sys.exit(f'only {n} pairs tried in order, fewer than {settings.BASE}: under this plan there is no result, neither found nor ruled out')
