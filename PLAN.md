@@ -121,4 +121,4 @@ Every pair shares at least 30 minutes of exposure (the middle pair: 61 minutes).
 
 **A question to the organisers.** How do we register the sample's checksum? If there is no form for it, we register it by posting it as a comment under this plan. The search starts right after the freeze entry.
 
-**Full rules, list of pairs and programs:** https://github.com/nichher/lost-light-plan (SHA-256 of `RULES_v6.6.md`: `f628980bd766a1cc4cf2383e2ec556f1a929926a6a78f148299d03c4a352dc45`)
+**Full rules, list of pairs and programs:** https://github.com/nichher/lost-light-plan (SHA-256 of `RULES_v6.6.md`: `c0754a5d4bec673f1696bdbc34531022fae06c7efc82dba89a5b957886efbf24`)

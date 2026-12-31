@@ -78,7 +78,7 @@
 61. **The search starts at the freeze entry, not at the next 00:00 UTC** (N; **looser**). `guard.py` opens the plates of the list from the time that the host prints for the entry, once the copy of the entry is saved and everything in it fits. Day 0 (`run_start_utc`) stays the UTC day after the entry, so the last search day, both rounds of the public number and all later days are the same as before; the hours before day 0 are added to the search. 6.4 and all drafts waited for the next day. What it costs: nobody outside has a gap in which to see the entry before the first plate is opened.
 
 ## Still open, and said so
-- **The gate has passed with the programs of this version** (used pair T186, numpy 2.4.6, 31 December 2026, 02:09:56 UTC; SHA-256 of its record `GATE_RUN.txt`: `6b964a849c15187f5e377b9bf378cebd7b0e7186a5b013d2b30e2eb3d7dc140a`). If a program changes, it is run again. `CODE_SHA256.draft` stays a draft until the freeze.
+- **The gate has passed with the programs of this version** (used pair T186, numpy 2.4.6, 31 December 2026, 03:54:19 UTC; SHA-256 of its record `GATE_RUN.txt`: `0f80639a96c7a980fb1e411cf8f582c17d5c4bb37cb77cfef9a26c2ea3fc8b62`). If a program changes, it is run again. `CODE_SHA256.draft` stays a draft until the freeze.
 - **The secret does not exist yet.** Kitty makes it after the registration.
 - How the checksum is registered with the contest: asked, not answered.
 - The viewers were tested once, on used plates. No independent test of them is planned.
