@@ -2,7 +2,7 @@
 
 Plan for Project Lost Light: a search for short flashes on 2,100 simultaneous Harvard plate pairs, 1945 to 1953. Nicholas Hernandez, with AI assistants.
 
-**Status: version 6.6, open for comments, not frozen.** No scan or picture of a plate on the list has been asked for on record; two exceptions are named in `DISCLOSURE.md`. The rules may change only until the sample's checksum is registered with the contest. Each change is posted with its date and reason.
+**Status: version 6.6, open for comments, not frozen.** No scan or picture of a plate on the list is on record as asked for. Two things that could touch plates on the list, nine sealed brightness lists of eight stars and small squares that could have been asked for in early practice, are named in `DISCLOSURE.md`. The rules may change only until the sample's checksum is registered with the contest. Each change is posted with its date and reason.
 
 - `PLAN.md`: the plan, posted on ResearchHub on 26 December 2026, corrected on 30 December.
 - `RULES_v6.6.md`: the full rules (appendix). `CHANGES_v6.6.md`: what changed since version 6.4, which was public, and what we had said wrongly.

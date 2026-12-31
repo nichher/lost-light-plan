@@ -121,4 +121,4 @@ Every pair shares at least 30 minutes of exposure (the middle pair: 61 minutes).
 
 **A question to the organisers.** How do we register the sample's checksum, and may we do so as soon as every invited reviewer has commented on the version as it stands, the 72 hours have run out and every comment has its answer? We would like to start the day after.
 
-**Full rules, list of pairs and programs:** https://github.com/nichher/lost-light-plan (SHA-256 of `RULES_v6.6.md`: `e057969755cb5908f047ee81061911ffbf48cb61ddb0d36d4bef8607833bb6c2`)
+**Full rules, list of pairs and programs:** https://github.com/nichher/lost-light-plan (SHA-256 of `RULES_v6.6.md`: `feccf692f6dee9d2392d17addc45c877a6f0f1375ac17655c38c77299f0c2cdd`)

@@ -1,6 +1,6 @@
 Form of the freeze entry (rules, part 9). Nothing in it is filled in yet. The entry is posted as a comment under the plan. `hide.py post` and `freeze.py make --final` print the lines that a program can know.
 
-In words, above the block: the plan is frozen; what changed since the last version; no scan or picture of a plate of the list was asked for; the two exceptions (brightness lists of eight stars, small squares in early practice).
+In words, above the block: the plan is frozen; what changed since the last version; no scan or picture of a plate of the list is on record as asked for; the two things that could touch plates of the list (sealed brightness lists of eight stars, small squares in early practice).
 
 BEGIN LOST LIGHT VALUES
 rules_sha256 = 
